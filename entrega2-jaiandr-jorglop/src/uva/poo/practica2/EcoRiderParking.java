@@ -272,6 +272,7 @@ public class EcoRiderParking {
 	 * false en caso contrario (saldo insuficiente, plaza ocupada/inoperativa, o ID no encontrado)
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 */
+	//FALTA AÑADIR LO DEL PRECIO
 	public boolean alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");

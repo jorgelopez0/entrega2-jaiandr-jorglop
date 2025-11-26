@@ -65,7 +65,7 @@ public class EcoRiderCity {
 	}
 	
 	/**
-	 * Modifica la cantidad establecida para la fianza
+	 * Modifica la cantidad establecida para la fianza.
 	 * @param fianza La nueva cantidad de la fianza
 	 * @throws IllegalArgumentException si la fianza es 0 o menor que 0
 	 */
@@ -74,14 +74,17 @@ public class EcoRiderCity {
 			throw new IllegalArgumentException("La fianza no puede ser ni 0 ni menor que 0");
 		}
 		this.fianza = fianza;
+		for(int i = 0; i <= aparcamientos.size(); i++) {
+			aparcamientos.get(i).setFianzaAparcamiento(fianza);
+		}
 	}
 	
 	/**
-	 * Devuelve la lista de todos los aparcamientos en la ciudad
+	 * Devuelve una copia de la lista de todos los aparcamientos en la ciudad
 	 * @return Un ArrayList de los aparcamientos en la ciudad
 	 */
 	public ArrayList<EcoRiderParking> getAparcamientos(){
-		return aparcamientos;
+		return new ArrayList <> (aparcamientos);
 	}
 	
 	/**

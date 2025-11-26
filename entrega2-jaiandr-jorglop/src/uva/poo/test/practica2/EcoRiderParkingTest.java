@@ -7,8 +7,6 @@ import  org.junit.Test;
 
 import fabricante.externo.tarjetas.TarjetaMonedero;
 
-import static org.junit.Assert.*;
-
 import java.util.ArrayList;
 
 import org.junit.Before;
@@ -177,22 +175,6 @@ public class EcoRiderParkingTest {
     @Test
     public void testgetReservadas() {
     	assertEquals(1, aparcamiento.getReservadas());
-    }
-    @Test
-    public void testsetId() {
-    	aparcamiento.setId("A001");
-        assertEquals("A001", aparcamiento.getId());
-
-    }
-    
-    @Test(expected = IllegalArgumentException.class)
-    public void testsetIdNulo() {
-    	aparcamiento.setId(null);
-    }
-    
-    @Test(expected = IllegalArgumentException.class)
-    public void testsetIdVacio() {
-    	aparcamiento.setId("");
     }
 
     @Test

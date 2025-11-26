@@ -72,17 +72,6 @@ public class EcoRiderParking {
 		return id;
 	}
 	
-	/**
-	 * Modifica el identificador del aparcamiento
-	 * @param id El nuevo ID del aparcamiento
-	 * @throws IllegalArgumentException si el ID es nulo o vacio
-	 */	
-	public void setId(String id) {
-		if (id == null || id.trim().isEmpty()) {
-	        throw new IllegalArgumentException("ID no puede ser nulo o vacio.");
-	    }
-		this.id = id;
-	}
 	
 	/**
 	 * Devuelve el nombre del aparcamiento
@@ -141,7 +130,7 @@ public class EcoRiderParking {
 	}
 	
 	/**
-	 * Modifica la cantidad de plazas que se amplian en cada ampliacion
+	 * Modifica la cantidad de plazas que se amplian en cada ampliacion.
 	 * @param bloqueExpansion El nuevo tamano del bloque de expansion
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo
 	 */
@@ -150,6 +139,22 @@ public class EcoRiderParking {
 			throw new IllegalArgumentException("El bloque de expansion es negativo.");
 		}
 		this.bloqueExpansion = bloqueExpansion;
+	}
+	
+	/**
+	 * Devuelve la fianza del aparcamiento
+	 * @return double de la cantidad de la fianza
+	 */
+	public double getFianza() {
+		return fianza;
+	}
+	
+	/**
+	 * Modifica la fianza del aparcamiento
+	 * @param fianza
+	 */
+	public void setFianzaAparcamiento(double fianza) {
+		this.fianza = fianza;
 	}
 	
 	/**
@@ -256,7 +261,7 @@ public class EcoRiderParking {
 				return plaza.getEstado();
 			}
 		 }
-		return null;
+		 throw new IllegalArgumentException("El ID no esta en la lista");
 	}
 	
 	/**
@@ -331,7 +336,7 @@ public class EcoRiderParking {
 		if(coordenadas == null) {
 			throw new IllegalArgumentException("Las coordenadas de referencia son nulas");
 		}
-		double R = 6371000; //Radio de la tierra en metros
+		double radioTierra = 6371000; //Radio de la tierra en metros
 		double lat1Rad = Math.toRadians(this.coordenadas.getLatitudGD());
 	    double lat2Rad = Math.toRadians(coordenadas.getLatitudGD());
 		double dLat = Math.toRadians(coordenadas.getLatitudGD() - this.coordenadas.getLatitudGD());
@@ -339,7 +344,7 @@ public class EcoRiderParking {
 		double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + 
 	               Math.cos(lat1Rad) * Math.cos(lat2Rad) * (Math.sin(dLon / 2) * Math.sin(dLon / 2));
 		double c = 2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
-		return R*c;
+		return radioTierra*c;
 	}
 	
 	/**

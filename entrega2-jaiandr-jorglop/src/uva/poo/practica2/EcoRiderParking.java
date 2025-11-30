@@ -20,6 +20,7 @@ public class EcoRiderParking {
 	private int bloqueExpansion;
 	private ArrayList<Plaza> plazas;
 	private double fianza;
+	private double precio;
 	
 	/**
 	 * Construye el parking en una localizacion especifica con un numero inicial de plazas
@@ -35,7 +36,7 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo
 	 * @throws IllegalArgumentException si las plazas iniciales son negativas
 	 */
-	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasIniciales, double fianza){
+	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasIniciales, double fianza, double precio) {
 		if (id == null || id.trim().isEmpty() || nombre == null || nombre.trim().isEmpty() || direccion == null || direccion.trim().isEmpty()) {
 	        throw new IllegalArgumentException("ID, nombre y direccion no pueden ser nulos o vacios.");
 	    }
@@ -56,6 +57,7 @@ public class EcoRiderParking {
 		this.bloqueExpansion = bloqueExpansion;
 		this.fianza = fianza;
 		this.plazas = new ArrayList<>();
+		this.precio = precio;
 		for(int i = 0; i < plazasIniciales; i++) {
 			String idPlaza = "P" + (i + 1);
 			Plaza plaza = new Plaza(idPlaza,EstadoPlaza.DISPONIBLE);
@@ -286,10 +288,11 @@ public class EcoRiderParking {
 				EstadoPlaza estado = plaza.getEstado();
 				if(estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.RESERVADA) {
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					if (tarjetaCliente.getSaldoActual() < this.fianza) {
+					if (tarjetaCliente.getSaldoActual() < this.fianza+this.precio) {
 				        return false; 
 				    }else {
 						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
+						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, precio);
 						plaza.setOcupada();
 						return true;
 				    }

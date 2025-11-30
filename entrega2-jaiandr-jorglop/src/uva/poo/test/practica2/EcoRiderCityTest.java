@@ -26,30 +26,32 @@ public class EcoRiderCityTest {
 	private EcoRiderParking parkingSoloInoperativo;
 	private EcoRiderParking parkingBusqueda;
 	private double fianza;
+	private double precio;
  
 	@Before
 	public void setUp() {
 		coordsDefault = new Coordenadas(10.0, 20.0);
 		fianza = 5.50;
+		precio = 10.0;
 		// P1: Operativo (10 disponibles, 0 inoperativas)
-		parkingOperativo = new EcoRiderParking("ID1", "P1", "Dir1", coordsDefault, 5, 10, fianza);
+		parkingOperativo = new EcoRiderParking("ID1", "P1", "Dir1", coordsDefault, 5, 10, fianza, precio);
 		// Todas las 10 plazas estan DISPONIBLES.
 
 		// P2: Completo (0 disponibles, 10 ocupadas, 0 inoperativas)
-		parkingCompleto = new EcoRiderParking("ID2", "P2", "Dir2", coordsDefault, 5, 10, fianza);
+		parkingCompleto = new EcoRiderParking("ID2", "P2", "Dir2", coordsDefault, 5, 10, fianza, precio);
 		for (Plaza plaza : parkingCompleto.getPlazas()) {
 			plaza.setOcupada();
 		}
 		
 		// P3: Inoperativo Parcial (5 disponibles, 5 inoperativas)
-		parkingParcialmenteInoperativo = new EcoRiderParking("ID3", "P3", "Dir3", coordsDefault, 5, 10, fianza);
+		parkingParcialmenteInoperativo = new EcoRiderParking("ID3", "P3", "Dir3", coordsDefault, 5, 10, fianza, precio);
 		ArrayList<Plaza> plazasP3 = parkingParcialmenteInoperativo.getPlazas();
 		for (int i = 0; i < plazasP3.size()-1; i++) {
 			plazasP3.get(i).setInoperativa();
 		}
 
 		// P4: Totalmente Inoperativo (0 disponibles, 10 inoperativas)
-		parkingSoloInoperativo = new EcoRiderParking("ID4", "P4", "Dir4", coordsDefault, 5, 10, fianza);
+		parkingSoloInoperativo = new EcoRiderParking("ID4", "P4", "Dir4", coordsDefault, 5, 10, fianza, precio);
 		ArrayList<Plaza> plazasP4 = parkingSoloInoperativo.getPlazas();
 		for (int i = 0; i < parkingSoloInoperativo.getTotalPlazas(); i++) {
 			plazasP4.get(i).setInoperativa();
@@ -57,7 +59,7 @@ public class EcoRiderCityTest {
 
 		// P5: Parking con coordenadas especificas para prueba de busqueda
 		Coordenadas coordsBusqueda = new Coordenadas(50.0, 50.0);
-		parkingBusqueda = new EcoRiderParking("ID5", "Target", "DirT", coordsBusqueda, 5, 1, fianza);
+		parkingBusqueda = new EcoRiderParking("ID5", "Target", "DirT", coordsBusqueda, 5, 1, fianza, precio);
 	}
 	
 	// -----------------------------------------------------------------

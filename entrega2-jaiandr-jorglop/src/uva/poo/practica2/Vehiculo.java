@@ -1,6 +1,6 @@
 package uva.poo.practica2;
 
-abstract class Vehiculo {
+public abstract class Vehiculo {
 	private String id;
 	private String marca;
 	private String modelo;

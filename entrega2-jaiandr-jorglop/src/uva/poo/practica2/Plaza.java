@@ -24,6 +24,12 @@ public abstract class Plaza {
 	}
 	
 	/**
+	 * Indica si la plaza tiene un cargador.
+	 * @return true si la plaza incluye un cargador, false en caso contrario.
+	 */
+	public abstract boolean tieneCargador();
+	
+	/**
 	 * Devuelve el id de la plaza
 	 * @return El identificador de la plaza
 	 */
@@ -96,14 +102,5 @@ public abstract class Plaza {
 	public void setInoperativa() {
 		this.estado = EstadoPlaza.INOPERATIVA;
 	}
-	
-	/**
-	 * Indica si la plaza tiene un cargador.
-	 * @return true si la plaza incluye un cargador, false en caso contrario.
-	 */
-	public abstract boolean tieneCargador() {
-		
-	}
-	
 	
 }

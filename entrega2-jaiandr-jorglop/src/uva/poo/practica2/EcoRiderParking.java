@@ -29,14 +29,15 @@ public class EcoRiderParking {
 	 * @param direccion Direccion postal del aparcamiento
 	 * @param coordenadas Posicion GPS (latitud y longitud) del aparcamiento
 	 * @param bloqueExpansion Cantidad de plazas a anadir cuando se amplia el aparcamiento
-	 * @param plazasIniciales Numero inicial de plazas en el aparcamiento
+	 * @param plazasSinCargador Numero inicial de plazas en el aparcamiento sin cargador
+	 * @param plazasConCargador  Numero inicial de plazas en el aparcamiento con cargador
 	 * @param fianza Cantidad de dinero que se requiere como fianza por el alquiler
 	 * @throws IllegalArgumentException si el ID, nombre o direccion son nulos o vacios
 	 * @throws IllegalArgumentException si las coordenadas son nulas
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo
 	 * @throws IllegalArgumentException si las plazas iniciales son negativas
 	 */
-	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasIniciales, double fianza, double precio) {
+	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasSinCargador, int plazasConCargador, double fianza, double precio) {
 		if (id == null || id.trim().isEmpty() || nombre == null || nombre.trim().isEmpty() || direccion == null || direccion.trim().isEmpty()) {
 	        throw new IllegalArgumentException("ID, nombre y direccion no pueden ser nulos o vacios.");
 	    }
@@ -46,7 +47,7 @@ public class EcoRiderParking {
 	    if (bloqueExpansion < 0) {
 	        throw new IllegalArgumentException("El bloque de expansion debe ser un valor positivo.");
 	    }
-	    if (plazasIniciales < 0) {
+	    if (plazasSinCargador < 0 | plazasConCargador < 0) {
 	        throw new IllegalArgumentException("Las plazas iniciales no pueden ser negativas.");
 	    }
 	   
@@ -58,9 +59,18 @@ public class EcoRiderParking {
 		this.fianza = fianza;
 		this.plazas = new ArrayList<>();
 		this.precio = precio;
-		for(int i = 0; i < plazasIniciales; i++) {
-			String idPlaza = "P" + (i + 1);
-			Plaza plaza = new Plaza(idPlaza,EstadoPlaza.DISPONIBLE);
+		for(int i = 0; i < plazasSinCargador; i++) {
+			String idPlaza = "P_SC" + (i + 1);
+			PlazaSinCargador plaza = new PlazaSinCargador(idPlaza,EstadoPlaza.DISPONIBLE);
+			plazas.add(plaza);
+		}
+	
+		for(int i = 0; i < plazasConCargador; i++) {
+			String idPlaza = "P_CC" + (plazasSinCargador + i + 1);
+			String idCargador = "C_defecto";
+			Cargador cargadorDefecto = new Cargador(idCargador,TipoCorriente.ALTERNA,0,0);
+			
+			Plaza plaza = new PlazaConCargador(idPlaza,EstadoPlaza.DISPONIBLE,cargadorDefecto);
 			plazas.add(plaza);
 		}
 	
@@ -172,7 +182,9 @@ public class EcoRiderParking {
 	 * @return Un nuevo ArrayList que contiene todas las plazas
 	 */
 	public ArrayList<Plaza> getPlazas() {
-		return new ArrayList<>(plazas);
+		ArrayList<Plaza> plazas = new ArrayList<>();
+		// meter aqui todas las plazas
+		return plazas;
 	}
 	
 	/**
@@ -372,7 +384,7 @@ public class EcoRiderParking {
 		int plazasActuales = plazas.size();
 		for(int i = 0; i < bloqueExpansion; i++) {
 			String nuevoID = "P" + (plazasActuales + i + 1);
-			Plaza plazaNueva = new Plaza(nuevoID, EstadoPlaza.DISPONIBLE);
+			Plaza plazaNueva = new PlazaSinCargador(nuevoID, EstadoPlaza.DISPONIBLE);
 			plazas.add(plazaNueva);
 		}
 		

@@ -4,8 +4,7 @@ package uva.poo.practica2;
  * @author jaiandr, jorglop.
  *
  */
-//DEBE SER UNA CLASE ABSTRACTA
-public class Plaza {
+public abstract class Plaza {
 	
 	private String id;
 	private EstadoPlaza estado;
@@ -96,6 +95,14 @@ public class Plaza {
 	 */
 	public void setInoperativa() {
 		this.estado = EstadoPlaza.INOPERATIVA;
+	}
+	
+	/**
+	 * Indica si la plaza tiene un cargador.
+	 * @return true si la plaza incluye un cargador, false en caso contrario.
+	 */
+	public abstract boolean tieneCargador() {
+		
 	}
 	
 	

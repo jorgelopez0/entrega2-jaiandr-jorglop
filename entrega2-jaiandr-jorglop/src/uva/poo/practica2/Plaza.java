@@ -4,6 +4,7 @@ package uva.poo.practica2;
  * @author jaiandr, jorglop.
  *
  */
+//DEBE SER UNA CLASE ABSTRACTA
 public class Plaza {
 	
 	private String id;

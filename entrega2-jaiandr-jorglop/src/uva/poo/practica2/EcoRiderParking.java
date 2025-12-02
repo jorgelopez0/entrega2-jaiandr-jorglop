@@ -1,7 +1,5 @@
 package uva.poo.practica2;
 
-
-
 import java.util.ArrayList;
 
 
@@ -50,7 +48,7 @@ public class EcoRiderParking {
 	    if (plazasSinCargador < 0 | plazasConCargador < 0) {
 	        throw new IllegalArgumentException("Las plazas iniciales no pueden ser negativas.");
 	    }
-	   
+	    
 		this.id = id;
 		this.nombre = nombre;
 		this.direccion = direccion;
@@ -68,12 +66,11 @@ public class EcoRiderParking {
 		for(int i = 0; i < plazasConCargador; i++) {
 			String idPlaza = "P_CC" + (plazasSinCargador + i + 1);
 			String idCargador = "C_defecto";
-			Cargador cargadorDefecto = new Cargador(idCargador,TipoCorriente.ALTERNA,0,0);
+			Cargador cargadorDefecto = new Cargador(idCargador,TipoCorriente.ALTERNA,0,0,TipoCargador.RAPIDO);
 			
 			Plaza plaza = new PlazaConCargador(idPlaza,EstadoPlaza.DISPONIBLE,cargadorDefecto);
 			plazas.add(plaza);
 		}
-	
 	}
 	
 	/**

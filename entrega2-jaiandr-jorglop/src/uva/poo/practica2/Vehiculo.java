@@ -71,4 +71,7 @@ public abstract class Vehiculo {
 		}
 		this.kmTotales = kmTotales;
 	}
+	
+	//TODO: toString, equals, clone
+
 }

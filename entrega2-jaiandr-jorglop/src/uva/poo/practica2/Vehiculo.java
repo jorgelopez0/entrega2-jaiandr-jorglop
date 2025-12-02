@@ -53,4 +53,22 @@ public abstract class Vehiculo {
 	public double getKmTotales() {
 		return kmTotales;
 	}
+	
+	//setters
+	public void setKmPorAlquiler(double kmPorAlquiler) {
+		if(kmPorAlquiler <= 0) {
+			throw new IllegalArgumentException("Los kilometros alquilados son 0 o negativos");
+		}
+		this.kmPorAlquiler = kmPorAlquiler;
+	}
+	
+	public void setKmTotales(double kmTotales) {
+		if(kmTotales < 0) {
+			throw new IllegalArgumentException("Los kilometros totales son negativos");
+		}
+		if(kmTotales < this.kmTotales) {
+			throw new IllegalAccessError("Los kilometros totales son menores de los que ya habia");
+		}
+		this.kmTotales = kmTotales;
+	}
 }

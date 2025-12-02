@@ -1,5 +1,9 @@
 package uva.poo.practica2;
-
+/**
+ * Representa un vehiculo en una plaza.
+ * @author @author jaiandr, jorglop.
+ *
+ */
 public abstract class Vehiculo {
 	private String id;
 	private String marca;
@@ -11,6 +15,8 @@ public abstract class Vehiculo {
 	
 	
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmPorAlquiler, double kmTotales){
+		//TODO: Poner excepciones cuando la inician en null o negativo
+		
 		this.id = id;
 		this.marca = marca;
 		this.matricula = matricula;
@@ -19,5 +25,32 @@ public abstract class Vehiculo {
 		this.kmPorAlquiler = kmPorAlquiler;
 		this.kmTotales = kmTotales;
 	}
-
+	//getters
+	public String getId() {
+		return id;
+	}
+	
+	public String getMarca() {
+		return marca;
+	}
+	
+	public String getModelo() {
+		return modelo;
+	}
+	
+	public String getMatricula() {
+		return matricula;	
+	}
+	
+	public double getKmAutonomia() {
+		return kmAutonomia;
+	}
+	
+	public double getKmPorAlquiler() {
+		return kmPorAlquiler;
+	}
+	
+	public double getKmTotales() {
+		return kmTotales;
+	}
 }

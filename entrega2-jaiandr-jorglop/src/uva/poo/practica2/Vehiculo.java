@@ -20,13 +20,13 @@ public abstract class Vehiculo {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
 		}
 		if(kmAutonomia < 0) {
-			throw new IllegalArgumentException("Los kilometros de Autonomia deben de ser un valor positivo");
+			throw new IllegalArgumentException("Los kilometros de Autonomia deben de ser un valor positivo.");
 		}
 		if(kmPorAlquiler < 0) {
-			throw new IllegalArgumentException("Los kilometros por Alquiler deben de ser un valor positivo");
+			throw new IllegalArgumentException("Los kilometros por Alquiler deben de ser un valor positivo.");
 		}
 		if(kmTotales < 0) {
-			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo");
+			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo.");
 		}
 		
 		this.id = id;

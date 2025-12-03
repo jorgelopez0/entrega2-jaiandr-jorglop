@@ -6,16 +6,28 @@ public class GasolineVehicle extends Vehiculo{
 	private double consumoMedioLitrosPor100Km;
 	private double lNivelCombustibleActual;
 	
-	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmAutonomia,
-			 double kmPorAlquiler, double kmTotales, double LconsumoMedioKm100) {
+	public GasolineVehicle(String id, String marca, String modelo, String matricula,
+			 double kmPorAlquiler, double kmTotales, double lConsumoMedio100Km) {
+		super(id, marca, modelo, matricula, calcularAutonomia(lConsumoMedio100Km), kmPorAlquiler, kmTotales);
 		
-		super(id, marca, modelo, matricula, kmAutonomia, kmPorAlquiler, kmTotales);
-		
-		kmAutonomia = (LDEPOSITO/LconsumoMedioKm100)*100;
-		if (LconsumoMedioKm100 <= 0) {
+		this.consumoMedioLitrosPor100Km = lConsumoMedio100Km;
+        this.lNivelCombustibleActual = LDEPOSITO;
+	}
+	public double getConsumoMedioLitrosPor100Km() {
+        return consumoMedioLitrosPor100Km;
+    }
+
+    public double getLNivelCombustibleActual() {
+        return lNivelCombustibleActual;
+    }	
+	//TODO: toString, equals, clone
+	private static double calcularAutonomia(double consumoMedio) {
+		if (consumoMedio <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
-		this.consumoMedioLitrosPor100Km = LconsumoMedioKm100;
+		return  (LDEPOSITO / consumoMedio) * 100;
 	}
-	//TODO: toString, equals, clone
+	public void rellenarDeposito() {
+		this.lNivelCombustibleActual = LDEPOSITO;
+	}
 }

@@ -13,6 +13,18 @@ public abstract class ElectricVehicle extends Vehiculo {
         this.kwConsumoMedio100Km = kwConsumoMedio100Km;
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
+	public double getKwCapacidadBateria() {
+		return kwCapacidadBateria;
+	}
+	
+	public double getKwConsumoMedio100Km() {
+		return kwConsumoMedio100Km;
+	}
+	
+	public double gertPorcentajeCargaBateria() {
+		return porcentajeCargaBateria;
+	}
+	//TODO: temas de finanzas
 	//TODO: toString, equals, clone
 	private static double calcularAutonomia(double kwCapacidadBateria,double consumoMedio) {
 		if (consumoMedio <= 0) {

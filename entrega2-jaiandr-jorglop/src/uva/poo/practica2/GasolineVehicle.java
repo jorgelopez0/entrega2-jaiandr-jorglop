@@ -19,7 +19,8 @@ public class GasolineVehicle extends Vehiculo{
 
     public double getLNivelCombustibleActual() {
         return lNivelCombustibleActual;
-    }	
+    }
+	//TODO: temas de finanzas
 	//TODO: toString, equals, clone
 	private static double calcularAutonomia(double consumoMedio) {
 		if (consumoMedio <= 0) {

@@ -15,7 +15,6 @@ public abstract class Vehiculo {
 	
 	
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmPorAlquiler, double kmTotales){
-		//TODO: Poner excepciones cuando la inician en null o negativo
 		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
 		}

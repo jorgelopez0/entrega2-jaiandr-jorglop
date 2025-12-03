@@ -181,5 +181,6 @@ public class EcoRiderCity {
 		return cercanos;
 	}
 
+	//TODO: toString, equals, clone
 
 }

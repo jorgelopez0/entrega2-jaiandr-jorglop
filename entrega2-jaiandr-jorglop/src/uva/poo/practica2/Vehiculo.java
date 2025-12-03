@@ -16,6 +16,18 @@ public abstract class Vehiculo {
 	
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmPorAlquiler, double kmTotales){
 		//TODO: Poner excepciones cuando la inician en null o negativo
+		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
+			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
+		}
+		if(kmAutonomia < 0) {
+			throw new IllegalArgumentException("Los kilometros de Autonomia deben de ser un valor positivo");
+		}
+		if(kmPorAlquiler < 0) {
+			throw new IllegalArgumentException("Los kilometros por Alquiler deben de ser un valor positivo");
+		}
+		if(kmTotales < 0) {
+			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo");
+		}
 		
 		this.id = id;
 		this.marca = marca;
@@ -25,6 +37,7 @@ public abstract class Vehiculo {
 		this.kmPorAlquiler = kmPorAlquiler;
 		this.kmTotales = kmTotales;
 	}
+	//TODO: temas de Fianza
 	//getters
 	public String getId() {
 		return id;

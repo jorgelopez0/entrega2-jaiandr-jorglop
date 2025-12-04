@@ -8,6 +8,7 @@ public abstract class Plaza {
 	
 	private String id;
 	private EstadoPlaza estado;
+	private Vehiculo vehiculoAparcado;
 	
 	/** 
 	 * Construye la plaza
@@ -21,6 +22,7 @@ public abstract class Plaza {
 		}
 		this.id = id;
 		this.estado = estado;
+		this.vehiculoAparcado = null;
 	}
 	
 	/**
@@ -103,4 +105,19 @@ public abstract class Plaza {
 		this.estado = EstadoPlaza.INOPERATIVA;
 	}
 	
+	/**
+	 * Devuelve el vehículo que está aparcado en la plaza.
+	 * @return El objeto Vehiculo, o null si la plaza está vacía.
+	 */
+	public Vehiculo getVehiculoAparcado() {
+	    return vehiculoAparcado;
+	}
+
+	/**
+	 * Establece el vehículo que aparca en la plaza.
+	 * @param vehiculo El vehículo a aparcar. Puede ser null para indicar que la plaza se libera.
+	 */
+	public void setVehiculoAparcado(Vehiculo vehiculo) {
+	    this.vehiculoAparcado = vehiculo;
+	}
 }

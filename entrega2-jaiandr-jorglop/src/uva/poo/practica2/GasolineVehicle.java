@@ -31,4 +31,9 @@ public class GasolineVehicle extends Vehiculo{
 	public void rellenarDeposito() {
 		this.lNivelCombustibleActual = LDEPOSITO;
 	}
+	
+	@Override
+	public boolean esElectrico() {
+		return false;
+	}
 }

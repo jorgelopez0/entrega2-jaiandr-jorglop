@@ -37,6 +37,8 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmTotales = kmTotales;
 	}
 	
+	public abstract boolean esElectrico();
+	
 	/**
 	 * Devuelve el id del vehiculo
 	 * @return El identificador del vehiculo

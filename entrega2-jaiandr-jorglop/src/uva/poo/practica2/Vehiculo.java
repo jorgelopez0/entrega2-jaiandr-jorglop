@@ -4,7 +4,7 @@ package uva.poo.practica2;
  * @author @author jaiandr, jorglop.
  *
  */
-public abstract class Vehiculo {
+public abstract class Vehiculo implements Cloneable{
 	private String id;
 	private String marca;
 	private String modelo;
@@ -36,37 +36,67 @@ public abstract class Vehiculo {
 		this.kmPorAlquiler = kmPorAlquiler;
 		this.kmTotales = kmTotales;
 	}
-	//TODO: temas de Fianza
-	//getters
+	
+	/**
+	 * Devuelve el id del vehiculo
+	 * @return El identificador del vehiculo
+	 */
 	public String getId() {
 		return id;
 	}
 	
+	/**
+	 * Devuelve la marca del vehiculo
+	 * @return La del vehiculo
+	 */
 	public String getMarca() {
 		return marca;
 	}
 	
+	/**
+	 * Devuelve el modelo del vehiculo
+	 * @return El modelo del vehiculo
+	 */
 	public String getModelo() {
 		return modelo;
 	}
 	
+	/**
+	 * Devuelve la matricula del vehiculo
+	 * @return La matricula del vehiculo
+	 */
 	public String getMatricula() {
 		return matricula;	
 	}
 	
+	/**
+	 * Devuelve la autonomia del vehiculo
+	 * @return La autonomia del vehiculo
+	 */
 	public double getKmAutonomia() {
 		return kmAutonomia;
 	}
 	
+	/**
+	 * Devuelve los kilometros hechos en el ultimo alquiler del vehiculo
+	 * @return Los kilometros en el ultimo alquiler del vehiculo
+	 */
 	public double getKmPorAlquiler() {
 		return kmPorAlquiler;
 	}
 	
+	/**
+	 * Devuelve los kilometros totales del vehiculo
+	 * @return Los kilometros totales del vehiculo
+	 */
 	public double getKmTotales() {
 		return kmTotales;
 	}
 	
-	//setters
+	/**
+	 * Modifica los kilometros realizados por el vehiculo en el ultimo alquiler
+	 * @param kmPorAlquiler
+	 */
 	public void setKmPorAlquiler(double kmPorAlquiler) {
 		if(kmPorAlquiler <= 0) {
 			throw new IllegalArgumentException("Los kilometros alquilados son 0 o negativos");
@@ -74,6 +104,10 @@ public abstract class Vehiculo {
 		this.kmPorAlquiler = kmPorAlquiler;
 	}
 	
+	/**
+	 * Modifica los kilometros totales recorridos por el vehiculo
+	 * @param kmTotales
+	 */
 	public void setKmTotales(double kmTotales) {
 		if(kmTotales < 0) {
 			throw new IllegalArgumentException("Los kilometros totales son negativos");
@@ -84,6 +118,43 @@ public abstract class Vehiculo {
 		this.kmTotales = kmTotales;
 	}
 	
-	//TODO: toString, equals, clone
+	/**
+     * Devuelve una representacion en cadena de la instancia de Vehiculo.
+     * @return String con los detalles basicos del vehiculo.
+     */
+	@Override
+	public String toString() {
+		return "Vehiculo [ID=" + id + ", Marca=" + ", Modelo=" + modelo + 
+				", Matricula=" + matricula + ", Autonomia=" + kmAutonomia + 
+				" km, KmTotales=" + kmTotales + " km]";
+	}
+	
+	/**
+     * Crea y devuelve una copia exacta de este objeto Vehiculo.
+     * @return Una instancia clonada de Vehiculo.
+     */
+	@Override
+	public Vehiculo clone() {
+		try {
+			return (Vehiculo) super.clone();
+		}catch(CloneNotSupportedException e) {
+			throw new AssertionError();
+		}
+	}
+	
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if(obj == null) {
+			return false;
+		}
+		if(getClass() != obj.getClass()) {
+			return false;
+		}
+		
+		Vehiculo otro = (Vehiculo) obj;
+		return matricula.equals(otro.matricula);
+	}
 
 }

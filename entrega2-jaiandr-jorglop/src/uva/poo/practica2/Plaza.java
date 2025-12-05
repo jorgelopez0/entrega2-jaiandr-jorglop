@@ -26,7 +26,7 @@ public abstract class Plaza {
 	}
 	
 	/**
-	 * Indica si la plaza tiene un cargador.
+	 * Funcion abstracta que indica si la plaza tiene un cargador.
 	 * @return true si la plaza incluye un cargador, false en caso contrario.
 	 */
 	public abstract boolean tieneCargador();

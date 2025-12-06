@@ -1,5 +1,9 @@
 package uva.poo.practica2;
-
+/**
+ * 
+ * @author jaiandr, jorglop.
+ *
+ */
 public class PlazaSinCargador extends Plaza{
 	
 	public PlazaSinCargador(String id, EstadoPlaza estado) {

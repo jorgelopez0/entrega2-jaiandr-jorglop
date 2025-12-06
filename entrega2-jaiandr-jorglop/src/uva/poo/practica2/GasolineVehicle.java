@@ -27,6 +27,7 @@ public class GasolineVehicle extends Vehiculo{
     }
 	//TODO: temas de finanzas
 	//TODO: toString, equals, clone
+
 	private static double calcularAutonomia(double consumoMedio) {
 		if (consumoMedio <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");

@@ -3,7 +3,7 @@ package uva.poo.practica2;
 import java.util.ArrayList;
 /**
  * Representa un vehiculo en una plaza.
- * @author @author jaiandr, jorglop.
+ * @author jaiandr, jorglop.
  *
  */
 public abstract class Vehiculo{
@@ -37,6 +37,7 @@ public abstract class Vehiculo{
 	}
 	
 	public abstract boolean esElectrico();
+	
 	
 	/**
 	 * Devuelve el id del vehiculo

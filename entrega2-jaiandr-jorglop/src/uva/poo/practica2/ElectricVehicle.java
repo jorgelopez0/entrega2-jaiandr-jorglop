@@ -1,4 +1,9 @@
 package uva.poo.practica2;
+/**
+ * Representa un vehiculo electrico Coche o Moto
+ * @author jaiandr, jorglop.
+ *
+ */
 
 public abstract class ElectricVehicle extends Vehiculo {
 	private double kwCapacidadBateria;

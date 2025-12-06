@@ -145,6 +145,12 @@ public abstract class Vehiculo{
 		}
 	}
 	
+	/**
+     * Indica si algun otro objeto es "igual a" este.
+     * Se considera que dos vehiculos son iguales si tienen la misma matricula.
+     * @param obj Objeto de referencia con el que comparar.
+     * @return true si este objeto es el mismo que el argumento obj; false en caso contrario.
+     */
 	public boolean equals(Object obj) {
 		if (this == obj) {
 			return true;

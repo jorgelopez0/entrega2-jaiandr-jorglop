@@ -13,7 +13,7 @@ public abstract class Plaza {
 	/** 
 	 * Construye la plaza vacia, sin vehiculo
 	 * @param id El identificador unico de la plaza
-	 * @param estado El estado inicial de la plaza (DISPONIBLE, OCUPADA, etc.)
+	 * @param estado El estado inicial de la plaza (DISPONIBLE, RESERVADA, etc.)
 	 * @throws IllegalArgumentException si el ID es nulo o vacio
 	 */
 	public Plaza(String id, EstadoPlaza estado) {
@@ -28,12 +28,18 @@ public abstract class Plaza {
 	/** 
 	 * Construye la plaza con vehiculo
 	 * @param id El identificador unico de la plaza
-	 * @param estado El estado inicial de la plaza (DISPONIBLE, OCUPADA, etc.)
+	 * @param estado El estado inicial de la plaza (Solo OCUPADA)
 	 * @throws IllegalArgumentException si el ID es nulo o vacio
 	 */
 	public Plaza(String id, EstadoPlaza estado, Vehiculo vehiculoAparcado) {
 		if(id == null || id.trim().isEmpty()) {
 			throw new IllegalArgumentException("El ID de la plaza no puede ser nulo o vacio.");
+		}
+		if(estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.INOPERATIVA || estado == EstadoPlaza.RESERVADA) {
+			throw new IllegalArgumentException("La Plaza debe estar ocupada");
+		}
+		if(vehiculoAparcado == null) {
+			throw new IllegalArgumentException("La Plaza requiere un vehiculo no nulo.");
 		}
 		this.id = id;
 		this.estado = estado;

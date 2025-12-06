@@ -7,7 +7,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	
 	public ElectricVehicle(String id, String marca, String modelo, String matricula,
 							double kmPorAlquiler, double kmTotales, double kwCapacidadBateria, double kwConsumoMedio100Km, double porcentajeCargaBateria) {
-		super(id, marca, modelo, matricula, calcularAutonomia(kwCapacidadBateria, kwConsumoMedio100Km), kmPorAlquiler, kmTotales);
+		super(id, marca, modelo, matricula, calcularAutonomia(kwCapacidadBateria, kwConsumoMedio100Km), kmTotales);
 		
 		this.kwCapacidadBateria = kwCapacidadBateria;
         this.kwConsumoMedio100Km = kwConsumoMedio100Km;

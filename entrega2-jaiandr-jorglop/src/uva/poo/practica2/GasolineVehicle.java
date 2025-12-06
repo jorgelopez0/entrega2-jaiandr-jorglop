@@ -8,7 +8,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	public GasolineVehicle(String id, String marca, String modelo, String matricula,
 			 double kmPorAlquiler, double kmTotales, double lConsumoMedio100Km) {
-		super(id, marca, modelo, matricula, calcularAutonomia(lConsumoMedio100Km), kmPorAlquiler, kmTotales);
+		super(id, marca, modelo, matricula, calcularAutonomia(lConsumoMedio100Km), kmTotales);
 		
 		this.consumoMedioLitrosPor100Km = lConsumoMedio100Km;
         this.lNivelCombustibleActual = LDEPOSITO;

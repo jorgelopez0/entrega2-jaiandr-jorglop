@@ -1,5 +1,9 @@
 package uva.poo.practica2;
-
+/**
+ * Representa un Coche Electrico
+ * @author jaiandr, jorglop.
+ *
+ */
 public class ElectricCar extends ElectricVehicle{
 
 	

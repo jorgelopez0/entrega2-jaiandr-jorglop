@@ -1,4 +1,9 @@
 package uva.poo.practica2;
+/**
+ * Representa una Moto Electrica
+ * @author jaiandr, jorglop.
+ *
+ */
 
 public class ElectricMoto extends ElectricVehicle{
 
@@ -6,7 +11,6 @@ public class ElectricMoto extends ElectricVehicle{
 			double kmTotales, double kwCapacidadBateria, double kwConsumoMedio100Km, double porcentajeCargaBateria) {
 		super(id, marca, modelo, matricula, kmAutonomia, kmTotales, kwCapacidadBateria, kwConsumoMedio100Km,
 				porcentajeCargaBateria);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override

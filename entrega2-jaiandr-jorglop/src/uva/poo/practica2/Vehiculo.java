@@ -4,7 +4,7 @@ package uva.poo.practica2;
  * @author @author jaiandr, jorglop.
  *
  */
-public abstract class Vehiculo implements Cloneable{
+public abstract class Vehiculo{
 	private String id;
 	private String marca;
 	private String modelo;

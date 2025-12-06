@@ -1,4 +1,6 @@
 package uva.poo.practica2;
+
+import java.util.ArrayList;
 /**
  * Representa un vehiculo en una plaza.
  * @author @author jaiandr, jorglop.
@@ -10,19 +12,16 @@ public abstract class Vehiculo{
 	private String modelo;
 	private String matricula;
 	private double kmAutonomia;
-	private double kmPorAlquiler;
+	private ArrayList<Double> kmPorAlquiler;
 	private double kmTotales;
 	
 	
-	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmPorAlquiler, double kmTotales){
+	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales){
 		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
 		}
 		if(kmAutonomia < 0) {
 			throw new IllegalArgumentException("Los kilometros de Autonomia deben de ser un valor positivo.");
-		}
-		if(kmPorAlquiler < 0) {
-			throw new IllegalArgumentException("Los kilometros por Alquiler deben de ser un valor positivo.");
 		}
 		if(kmTotales < 0) {
 			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo.");
@@ -33,7 +32,7 @@ public abstract class Vehiculo{
 		this.matricula = matricula;
 		this.modelo = modelo;
 		this.kmAutonomia = kmAutonomia;
-		this.kmPorAlquiler = kmPorAlquiler;
+		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
 	
@@ -80,11 +79,15 @@ public abstract class Vehiculo{
 	}
 	
 	/**
-	 * Devuelve los kilometros hechos en el ultimo alquiler del vehiculo
+	 * Devuelve una lista de los kilometros hechos en los alquileres del vehiculo
 	 * @return Los kilometros en el ultimo alquiler del vehiculo
 	 */
-	public double getKmPorAlquiler() {
-		return kmPorAlquiler;
+	public ArrayList<Double> getKmPorAlquiler() {
+		ArrayList<Double> lista = new ArrayList<>();
+		for(int i = 0; i < this.kmPorAlquiler.size(); i++) {
+			lista.add(kmPorAlquiler.get(i));
+		}
+		return lista;
 	}
 	
 	/**

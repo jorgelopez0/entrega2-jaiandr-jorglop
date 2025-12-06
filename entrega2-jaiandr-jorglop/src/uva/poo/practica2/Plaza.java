@@ -20,6 +20,9 @@ public abstract class Plaza {
 		if(id == null || id.trim().isEmpty()) {
 			throw new IllegalArgumentException("El ID de la plaza no puede ser nulo o vacio.");
 		}
+		if(estado == EstadoPlaza.OCUPADA) {
+			throw new IllegalArgumentException("La Plaza debe estar ocupada");
+		}
 		this.id = id;
 		this.estado = estado;
 		this.vehiculoAparcado = null;

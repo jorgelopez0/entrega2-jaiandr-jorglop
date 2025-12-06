@@ -151,6 +151,7 @@ public abstract class Vehiculo{
      * @param obj Objeto de referencia con el que comparar.
      * @return true si este objeto es el mismo que el argumento obj; false en caso contrario.
      */
+	@Override
 	public boolean equals(Object obj) {
 		if (this == obj) {
 			return true;

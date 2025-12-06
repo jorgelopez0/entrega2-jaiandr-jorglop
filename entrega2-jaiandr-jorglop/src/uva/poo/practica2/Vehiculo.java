@@ -99,14 +99,12 @@ public abstract class Vehiculo{
 	}
 	
 	/**
-	 * Modifica los kilometros realizados por el vehiculo en el ultimo alquiler
-	 * @param kmPorAlquiler
+	 * Introduce un nuevo alquiler la lista de los kilometros realizados por alquiler del vehiculo y suma los km a los km totales
+	 * @param kmRecorridos
 	 */
-	public void setKmPorAlquiler(double kmPorAlquiler) {
-		if(kmPorAlquiler <= 0) {
-			throw new IllegalArgumentException("Los kilometros alquilados son 0 o negativos");
-		}
-		this.kmPorAlquiler = kmPorAlquiler;
+	public void nuevoAlquiler(double kmRecorridos) {
+		this.kmPorAlquiler.add(kmRecorridos);
+		this.kmTotales = kmRecorridos + this.kmTotales;
 	}
 	
 	/**

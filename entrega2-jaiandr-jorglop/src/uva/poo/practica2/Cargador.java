@@ -10,9 +10,8 @@ public class Cargador {
 	private TipoCorriente corriente;
 	private double potenciaRecarga;
 	private double tarifaPorKWh;
-	private TipoCargador tipo;
 	
-	public Cargador(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh, TipoCargador tipo ) {
+	public Cargador(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh) {
 		if(id == null || id.trim().isEmpty()) {
 			throw new IllegalArgumentException("El ID del cargador no puede ser nulo o vacio.");
 		}
@@ -20,7 +19,6 @@ public class Cargador {
 		this.corriente = corriente;
 		this.potenciaRecarga = potenciaRecarga;
 		this.tarifaPorKWh = tarifaPorKWh;
-		this.tipo = tipo;
 	}
 	
 	/**
@@ -94,7 +92,7 @@ public class Cargador {
 	/**
 	 * Devuelve el tipo de cargador del cargador
 	 * @return el tipo de cargador del cargador
-	 */
+	 *
 	public TipoCargador getTipo() {
 		return tipo;
 	}
@@ -102,8 +100,8 @@ public class Cargador {
 	/**
 	 * Modifica el tipo de cargador del cargador
 	 * @param tipo de cargador del cargador (RAPIDO o SEMIRRAPIDO)
-	 */
+	 *
 	public void setTipo(TipoCargador tipo) {
 		this.tipo = tipo;
-	}
+	}*/
 }

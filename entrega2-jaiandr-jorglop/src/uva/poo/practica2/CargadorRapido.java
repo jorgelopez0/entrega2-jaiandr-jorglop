@@ -1,5 +1,9 @@
 package uva.poo.practica2;
-
+/**
+ * Representa un cargador de tipo rapido
+ * @author jaiandr, jorglop.
+ *
+ */
 public class CargadorRapido extends Cargador{
 
 	/**
@@ -20,5 +24,4 @@ public class CargadorRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores rapidos es siempre mayor a 22 kw");
 		}
 	}
-
 }

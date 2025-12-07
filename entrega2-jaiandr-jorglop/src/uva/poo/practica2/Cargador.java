@@ -4,7 +4,7 @@ package uva.poo.practica2;
  * @author jaiandr, jorglop.
  *
  */
-public class Cargador {
+public abstract class Cargador {
 
 	private String id;
 	private TipoCorriente corriente;

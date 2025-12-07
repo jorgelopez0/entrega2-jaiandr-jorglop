@@ -18,7 +18,7 @@ public class EcoRiderParking {
 	private int bloqueExpansion;
 	private ArrayList<Plaza> plazas;
 	private double fianza;
-	private double precio;
+	private double tasaAlquiler;
 	
 	/**
 	 * Construye el parking en una localizacion especifica con un numero inicial de plazas
@@ -35,7 +35,7 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo
 	 * @throws IllegalArgumentException si las plazas iniciales son negativas
 	 */
-	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasSinCargador, int plazasConCargador, double fianza, double precio) {
+	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasSinCargador, int plazasConCargador, double fianza, double tasaAlquiler) {
 		if (id == null || id.trim().isEmpty() || nombre == null || nombre.trim().isEmpty() || direccion == null || direccion.trim().isEmpty()) {
 	        throw new IllegalArgumentException("ID, nombre y direccion no pueden ser nulos o vacios.");
 	    }
@@ -56,7 +56,7 @@ public class EcoRiderParking {
 		this.bloqueExpansion = bloqueExpansion;
 		this.fianza = fianza;
 		this.plazas = new ArrayList<>();
-		this.precio = precio;
+		this.tasaAlquiler = tasaAlquiler;
 		for(int i = 0; i < plazasSinCargador; i++) {
 			String idPlaza = "P_SC" + (i + 1);
 			PlazaSinCargador plaza = new PlazaSinCargador(idPlaza,EstadoPlaza.DISPONIBLE);
@@ -282,6 +282,7 @@ public class EcoRiderParking {
 	 * @return true si el alquiler fue exitoso (la plaza estaba DISPONIBLE o RESERVADA y el saldo es suficiente),
 	 * false en caso contrario (saldo insuficiente, plaza ocupada/inoperativa, o ID no encontrado)
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
+	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 */
 	public boolean alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
@@ -296,11 +297,10 @@ public class EcoRiderParking {
 				EstadoPlaza estado = plaza.getEstado();
 				if(estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.RESERVADA) {
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					if (tarjetaCliente.getSaldoActual() < this.fianza+this.precio) {
+					if (tarjetaCliente.getSaldoActual() < this.fianza) {
 				        return false; 
 				    }else {
 						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
-						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, precio);
 						plaza.setOcupada();
 						return true;
 				    }
@@ -317,18 +317,29 @@ public class EcoRiderParking {
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
 	 * @return true si la devolucion fue exitosa, false en caso contrario.
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
+	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 */
 	public boolean devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");
 		}
+		if (tarjetaCliente == null) {
+	        throw new IllegalArgumentException("La tarjeta del cliente no puede ser nula.");
+	    }
 		for(int i = 0; i < plazas.size(); i++) {
 			Plaza plaza = plazas.get(i);
 			if(plaza.getId().equals(idPlaza)){
 				EstadoPlaza estado = plaza.getEstado();
 				if(estado == EstadoPlaza.OCUPADA) {
-					String credencialdeDescarga = "A156Bv09_1zXo894";
-					tarjetaCliente.recargaSaldo(credencialdeDescarga, fianza);
+					String credencialdeDescarga = "6Z1y00Nm31aA-571";
+					if (tarjetaCliente.getSaldoActual() < this.tasaAlquiler) {
+				        return false; 
+				    }else {
+						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, this.tasaAlquiler);
+						plaza.setOcupada();
+				    }
+					String credencialdeCarga = "A156Bv09_1zXo894";
+					tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
 					plaza.setDisponible();
 					return true;
 				}

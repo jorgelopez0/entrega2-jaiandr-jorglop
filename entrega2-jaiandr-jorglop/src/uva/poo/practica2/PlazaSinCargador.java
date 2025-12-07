@@ -15,15 +15,19 @@ public class PlazaSinCargador extends Plaza{
 		super(id, estado);
 	}
 	
-	/** El vehiculo debe ser a gasolina no puede ser electrico
+	/**
 	 * Construye una plaza sin cargador pero con vehiculo
-	 * 
+	 * El vehiculo debe ser a gasolina no puede ser electrico
 	 * @param id
 	 * @param estado
 	 * @param vehiculo
+	 * @throws IllegalArgumentException si el vehiculo es electrico porque en la plaza no hay cargador
 	 */
 	public PlazaSinCargador(String id, EstadoPlaza estado, Vehiculo vehiculo) {
 		super(id,estado,vehiculo);
+		if(vehiculo.esElectrico()) {
+			throw new IllegalArgumentException("El vehiculo debe ser a gasolina no puede ser electrico porque no hay cargador");
+		}
 	}
 
 	@Override

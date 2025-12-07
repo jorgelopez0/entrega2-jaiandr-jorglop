@@ -24,12 +24,14 @@ public class PlazaConCargador extends Plaza{
         this.cargador = cargador;
 	}
 	
-	/** El vehiculo puede ser electrico y tambien de gasolina
+	/**
 	 * Construye una plaza con cargador y con vehiculo
+	 * El vehiculo puede ser electrico y tambien de gasolina
 	 * @param id
 	 * @param estado
 	 * @param cargador
 	 * @param vehiculo
+	 * @throws IllegalArgumentException si el cargador es nulo
 	 */
 	public PlazaConCargador(String id, EstadoPlaza estado, Cargador cargador, Vehiculo vehiculo) {
 		super(id, estado, vehiculo);

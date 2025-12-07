@@ -12,14 +12,10 @@ public class CargadorSemiRapido extends Cargador{
 	 * @param corriente
 	 * @param potenciaRecarga
 	 * @param tarifaPorKWh
-	 * @throws si la corriente es alterna
 	 * @throws si la potencia es mayor a 22 kw
 	 */
-	public CargadorSemiRapido(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh) {
-		super(id, corriente, potenciaRecarga, tarifaPorKWh);
-		if(corriente == TipoCorriente.CONTINUA) {
-			throw new IllegalArgumentException("La corriente de los cargadores rapidos es siempre continua");
-		}
+	public CargadorSemiRapido(String id, double potenciaRecarga, double tarifaPorKWh) {
+		super(id, TipoCorriente.ALTERNA, potenciaRecarga, tarifaPorKWh);
 		if(potenciaRecarga >= 22) {
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores rapidos es siempre mayor a 22 kw");
 		}

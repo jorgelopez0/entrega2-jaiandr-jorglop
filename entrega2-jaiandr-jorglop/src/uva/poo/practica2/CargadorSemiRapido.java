@@ -15,8 +15,8 @@ public class CargadorSemiRapido extends Cargador{
 	 */
 	public CargadorSemiRapido(String id, double potenciaRecarga, double tarifaPorKWh) {
 		super(id, TipoCorriente.ALTERNA, potenciaRecarga, tarifaPorKWh);
-		if(potenciaRecarga > 22) {
-			throw new IllegalArgumentException("La potencia de recarga de los cargadores semirapidos es siempre menor o igual a 22 kw");
+		if(potenciaRecarga < 3.7 || potenciaRecarga > 22) {
+			throw new IllegalArgumentException("La potencia de recarga de los cargadores semirapidos es siempre menor o igual a 22 kw y mayor o igual que 3.7 kw");
 		}
 	}
 }

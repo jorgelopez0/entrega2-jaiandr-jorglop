@@ -9,7 +9,6 @@ public class CargadorRapido extends Cargador{
 	/**
 	 * Construye un cargador rapido con corriente continua y potencia mayor a 22 kw
 	 * @param id
-	 * @param corriente
 	 * @param potenciaRecarga
 	 * @param tarifaPorKWh
 	 * @throws si la potencia es menor o igual a 22 kw

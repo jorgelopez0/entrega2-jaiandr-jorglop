@@ -66,7 +66,7 @@ public class EcoRiderParking {
 		for(int i = 0; i < plazasConCargador; i++) {
 			String idPlaza = "P_CC" + (plazasSinCargador + i + 1);
 			String idCargador = "C_defecto";
-			Cargador cargadorDefecto = new CargadorSemiRapido(idCargador,TipoCorriente.ALTERNA,0,0);
+			Cargador cargadorDefecto = new CargadorSemiRapido(idCargador,22,5);
 			
 			Plaza plaza = new PlazaConCargador(idPlaza,EstadoPlaza.DISPONIBLE,cargadorDefecto);
 			plazas.add(plaza);

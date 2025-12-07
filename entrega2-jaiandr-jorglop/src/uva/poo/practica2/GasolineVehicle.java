@@ -1,7 +1,7 @@
 package uva.poo.practica2;
 /**
  * Representa un Coche a Gasolina
- * @author jaiandr, jorglop.
+ * @author jaiandr, jorglop
  */
 
 public class GasolineVehicle extends Vehiculo{

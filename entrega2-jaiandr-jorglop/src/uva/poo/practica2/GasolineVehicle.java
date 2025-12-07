@@ -8,7 +8,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	public static final double LDEPOSITO = 45.0;
 	private double litrosConsumoMedioPor100km;
-	private double lNivelCombustibleActual;
+	private double litrosNivelCombustibleActual;
 	
 	/**
 	 * Construye un vehiculo de gasolina
@@ -23,7 +23,7 @@ public class GasolineVehicle extends Vehiculo{
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales, double litrosConsumoMedioPor100km) {
 		super(id, marca, modelo, matricula, calcularAutonomia(litrosConsumoMedioPor100km), kmTotales);
 		this.litrosConsumoMedioPor100km = litrosConsumoMedioPor100km;
-        this.lNivelCombustibleActual = LDEPOSITO;
+        this.litrosNivelCombustibleActual = LDEPOSITO;
 	}
 	
 	/**
@@ -39,7 +39,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @return el nivel de combustible actual del vehiculo
 	 */
     public double getLNivelCombustibleActual() {
-        return lNivelCombustibleActual;
+        return litrosNivelCombustibleActual;
     }
 	//TODO: temas de finanzas
 	//TODO: toString, equals, clone
@@ -60,7 +60,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar
 	 */
 	public void rellenarDeposito() {
-		this.lNivelCombustibleActual = LDEPOSITO;
+		this.litrosNivelCombustibleActual = LDEPOSITO;
 	}
 	
 	/**

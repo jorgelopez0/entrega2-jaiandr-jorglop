@@ -7,7 +7,7 @@ package uva.poo.practica2;
 public class GasolineVehicle extends Vehiculo{
 	
 	public static final double LDEPOSITO = 45.0;
-	private double consumoMedioLitrosPor100Km;
+	private double litrosConsumoMedioPor100km;
 	private double lNivelCombustibleActual;
 	
 	/**
@@ -20,11 +20,9 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param kmTotales
 	 * @param lConsumoMedio100Km
 	 */
-	public GasolineVehicle(String id, String marca, String modelo, String matricula,
-			 double kmPorAlquiler, double kmTotales, double lConsumoMedio100Km) {
-		super(id, marca, modelo, matricula, calcularAutonomia(lConsumoMedio100Km), kmTotales);
-		
-		this.consumoMedioLitrosPor100Km = lConsumoMedio100Km;
+	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales, double litrosConsumoMedioPor100km) {
+		super(id, marca, modelo, matricula, calcularAutonomia(litrosConsumoMedioPor100km), kmTotales);
+		this.litrosConsumoMedioPor100km = litrosConsumoMedioPor100km;
         this.lNivelCombustibleActual = LDEPOSITO;
 	}
 	
@@ -33,7 +31,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @return  el consumo medio del vehiculo por 100km
 	 */
 	public double getConsumoMedioLitrosPor100Km() {
-        return consumoMedioLitrosPor100Km;
+        return litrosConsumoMedioPor100km;
     }
 
 	/**
@@ -47,7 +45,7 @@ public class GasolineVehicle extends Vehiculo{
 	//TODO: toString, equals, clone
 
     /**
-     * Devuelve la automia del vehiculo calculada como la capacidad entre el consumo medio multiplicado por 100
+     * Devuelve la automia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
      * @param consumoMedio
      * @return la autonomia del vehiculo
      */
@@ -55,7 +53,7 @@ public class GasolineVehicle extends Vehiculo{
 		if (consumoMedio <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
-		return  (LDEPOSITO / consumoMedio) * 100;
+		return  (LDEPOSITO /consumoMedio) * 100;
 	}
 	
 	/**

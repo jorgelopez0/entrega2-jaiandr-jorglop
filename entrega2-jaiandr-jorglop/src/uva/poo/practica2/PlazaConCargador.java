@@ -1,9 +1,21 @@
 package uva.poo.practica2;
 
+/**
+ * Representa una plaza con cargador
+ * @author jaiandr, jorglop
+ *
+ */
+
 public class PlazaConCargador extends Plaza{
 	
 	private Cargador cargador;
 	
+	/**
+	 * Construye una plaza con cargador y sin vehiculo
+	 * @param id
+	 * @param estado
+	 * @param cargador
+	 */
 	public PlazaConCargador(String id, EstadoPlaza estado, Cargador cargador) {
 		super(id, estado);
 		if (cargador == null) {
@@ -12,6 +24,13 @@ public class PlazaConCargador extends Plaza{
         this.cargador = cargador;
 	}
 	
+	/** El vehiculo puede ser electrico y tambien de gasolina
+	 * Construye una plaza con cargador y con vehiculo
+	 * @param id
+	 * @param estado
+	 * @param cargador
+	 * @param vehiculo
+	 */
 	public PlazaConCargador(String id, EstadoPlaza estado, Cargador cargador, Vehiculo vehiculo) {
 		super(id, estado, vehiculo);
 		if (cargador == null) {
@@ -20,11 +39,18 @@ public class PlazaConCargador extends Plaza{
         this.cargador = cargador;
 	}
 
+	/**
+	 * Indica que la plaza tiene cargador
+	 */
 	@Override
 	public boolean tieneCargador() {
 		return true;
 	}
 	
+	/**
+	 * Devuelve el cargador de la plaza
+	 * @return el cargador de la plaza
+	 */
 	public Cargador getCargador() {
 		return cargador;
 	}

@@ -15,7 +15,18 @@ public abstract class Vehiculo{
 	private ArrayList<Double> kmPorAlquiler;
 	private double kmTotales;
 	
-	
+	/**
+	 * Construye un vehiculo ya sea de gasolina o electrico
+	 * @param id
+	 * @param marca
+	 * @param modelo
+	 * @param matricula
+	 * @param kmAutonomia
+	 * @param kmTotales
+	 * @throws IllegalArgumentException si el id, marca o matricula son nulos o vacios
+	 * @throws IllegalArgumentException si los kilometros de autonomia son menores a 0
+	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
+	 */
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales){
 		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
@@ -111,6 +122,8 @@ public abstract class Vehiculo{
 	/**
 	 * Modifica los kilometros totales recorridos por el vehiculo
 	 * @param kmTotales
+	 * @throws IllegalArgumentException si los nuevos kilometros totales son menores a 0
+	 * @throws IllegalArgumentException si los kilometros totales nuevos son inferiores a los anteriores
 	 */
 	public void setKmTotales(double kmTotales) {
 		if(kmTotales < 0) {

@@ -70,4 +70,10 @@ public class GasolineVehicle extends Vehiculo{
 	public boolean esElectrico() {
 		return false;
 	}
+	
+	@Override
+	public double getFianzaAPagar(double fianza) {
+		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
+		return fianza;
+	}
 }

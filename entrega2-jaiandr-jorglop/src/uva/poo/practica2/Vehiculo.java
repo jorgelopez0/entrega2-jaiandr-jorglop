@@ -48,7 +48,7 @@ public abstract class Vehiculo{
 	}
 	
 	public abstract boolean esElectrico();
-	
+	public abstract double getFianzaAPagar(double fianza);
 	
 	/**
 	 * Devuelve el id del vehiculo

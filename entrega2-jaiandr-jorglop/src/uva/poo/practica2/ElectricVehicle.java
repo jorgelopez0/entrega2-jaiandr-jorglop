@@ -73,6 +73,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 		return  (kwCapacidadBateria / consumoMedio) * 100;
 	}
 	
-	//TODO: temas de finanzas
+	
 	//TODO: toString, equals, clone
 }

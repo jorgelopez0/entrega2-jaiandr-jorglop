@@ -20,4 +20,9 @@ public class ElectricMoto extends ElectricVehicle{
 		return true;
 	}
 
+	@Override
+	public double getFianzaAPagar(double fianza) {
+		fianza -= fianza*0.1;
+		return fianza;
+	}
 }

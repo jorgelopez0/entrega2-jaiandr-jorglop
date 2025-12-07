@@ -19,5 +19,11 @@ public class ElectricCar extends ElectricVehicle{
 	public boolean esElectrico() {
 		return true;
 	}
+	
+	@Override
+	public double getFianzaAPagar(double fianza) {
+		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
+		return fianza;
+	}
 
 }

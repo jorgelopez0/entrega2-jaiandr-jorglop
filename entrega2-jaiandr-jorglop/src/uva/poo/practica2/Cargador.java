@@ -11,9 +11,25 @@ public abstract class Cargador {
 	private double potenciaRecarga;
 	private double tarifaPorKWh;
 	
+	/**
+	 * Construye un cargador de cualquier tipo rapido o semirapido
+	 * @param id
+	 * @param corriente
+	 * @param potenciaRecarga
+	 * @param tarifaPorKWh
+	 * @throws si el id es nulo o vacio
+	 * @throws si la potencia de recarga es menor a 3.7 kw
+	 * @throws si la tarifa por kwH es menor o igual a 0
+	 */
 	public Cargador(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh) {
 		if(id == null || id.trim().isEmpty()) {
 			throw new IllegalArgumentException("El ID del cargador no puede ser nulo o vacio.");
+		}
+		if(potenciaRecarga < 3.7) {
+			throw new IllegalArgumentException("La potencia de Recarga nunca es menor a 3.7 kw");
+		}
+		if(tarifaPorKWh <= 0) {
+			throw new IllegalArgumentException("La tarifa no puede ser menor o igual a 0");
 		}
 		this.id = id;
 		this.corriente = corriente;

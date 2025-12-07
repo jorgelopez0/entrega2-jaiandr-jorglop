@@ -11,6 +11,8 @@ public class ElectricCar extends ElectricVehicle{
 			double kwCapacidadBateria, double kwConsumoMedio100Km, double porcentajeCargaBateria) {
 		super(id, marca, modelo, matricula, kmAutonomia, kmTotales, kwCapacidadBateria, kwConsumoMedio100Km,
 				porcentajeCargaBateria);
+		// Capacidad de bateria entre 30 y 65 kw
+		// Potencia de recarga con corriente continua: 100kwH y alterna: inferior a 9kwH
 	}
 
 	@Override

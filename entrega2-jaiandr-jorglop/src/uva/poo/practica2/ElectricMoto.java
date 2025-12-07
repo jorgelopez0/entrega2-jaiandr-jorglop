@@ -11,6 +11,8 @@ public class ElectricMoto extends ElectricVehicle{
 			double kmTotales, double kwCapacidadBateria, double kwConsumoMedio100Km, double porcentajeCargaBateria) {
 		super(id, marca, modelo, matricula, kmAutonomia, kmTotales, kwCapacidadBateria, kwConsumoMedio100Km,
 				porcentajeCargaBateria);
+		// Capacidad de bateria entre 4 y 11 kw
+		// Potencia de recarga de 6,9 kwH con corriente alterna
 	}
 
 	@Override

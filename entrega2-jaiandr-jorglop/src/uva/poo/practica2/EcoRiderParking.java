@@ -1,7 +1,7 @@
 package uva.poo.practica2;
 
 import java.util.ArrayList;
-
+import java.util.Objects;
 
 import fabricante.externo.tarjetas.TarjetaMonedero;
 
@@ -395,6 +395,46 @@ public class EcoRiderParking {
 			Plaza plazaNueva = new PlazaSinCargador(nuevoID, EstadoPlaza.DISPONIBLE);
 			plazas.add(plazaNueva);
 		}
-		
 	}
+	
+	/**
+     * Devuelve una representación en cadena del objeto EcoRiderParking.
+     * @return Una cadena informativa del estado del aparcamiento.
+     */
+    @Override
+    public String toString() {
+        return "EcoRiderParking{" +
+               "id='" + id + '\'' +
+               ", nombre='" + nombre + '\'' +
+               ", direccion='" + direccion + '\'' +
+               ", coordenadas=" + coordenadas + 
+               ", numTotalPlazas=" + plazas.size() +
+               ", bloqueExpansion=" + bloqueExpansion +
+               ", fianza=" + fianza + " €" +
+               ", tasaAlquiler=" + tasaAlquiler + " €/h" +
+               '}';
+    }
+    
+    /**
+     * Compara este aparcamiento con otro objeto. Dos aparcamientos son iguales si tienen el mismo ID.
+     * @param obj El objeto a comparar.
+     * @return true si los objetos son iguales, false en caso contrario.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        // 1. Referencia al mismo objeto
+        if (this == obj) {
+            return true;
+        }
+        // 2. Objeto nulo o de otra clase
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        // 3. Conversión de tipo
+        EcoRiderParking other = (EcoRiderParking) obj;
+        
+        // 4. Comparación por el atributo clave (ID)
+        return Objects.equals(id, other.id); 
+    }
+  
 }

@@ -170,5 +170,12 @@ public class Coordenadas {
 	    return gms;
     }
 
-	
+    /**
+     * Devuelve una representación en cadena de la posición GPS en Grados Decimales (GD).
+     * @return Una cadena que muestra la Latitud y Longitud.
+     */
+    @Override
+    public String toString() {
+        return "Lat: " + this.latitud + " GD, Long: " + this.longitud + " GD";
+    }
 }

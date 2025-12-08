@@ -6,7 +6,7 @@ import java.util.ArrayList;
  * @author jaiandr, jorglop.
  *
  */
-public abstract class Vehiculo{
+public abstract class Vehiculo implements Cloneable{
 	private String id;
 	private String marca;
 	private String modelo;
@@ -21,10 +21,8 @@ public abstract class Vehiculo{
 	 * @param marca
 	 * @param modelo
 	 * @param matricula
-	 * @param kmAutonomia
 	 * @param kmTotales
 	 * @throws IllegalArgumentException si el id, marca o matricula son nulos o vacios
-	 * @throws IllegalArgumentException si los kilometros de autonomia son menores a 0
 	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
 	 */
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
@@ -161,7 +159,7 @@ public abstract class Vehiculo{
      */
 	@Override
 	public String toString() {
-		return "Vehiculo [ID=" + id + ", Marca=" + ", Modelo=" + modelo + 
+		return "Vehiculo [ID=" + id + ", Marca=" + marca + ", Modelo=" + modelo + 
 				", Matricula=" + matricula + ", Autonomia=" + kmAutonomia + 
 				" km, KmTotales=" + kmTotales + " km]";
 	}

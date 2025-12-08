@@ -16,9 +16,8 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param marca
 	 * @param modelo
 	 * @param matricula
-	 * @param kmPorAlquiler
 	 * @param kmTotales
-	 * @param lConsumoMedio100Km
+	 * @param consumoMedioPor100kmLitros
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
 			double consumoMedioPor100kmLitros) {
@@ -42,7 +41,7 @@ public class GasolineVehicle extends Vehiculo{
     public double getLNivelCombustibleActual() {
         return litrosNivelCombustibleActual;
     }
-	//TODO: temas de finanzas
+
 	//TODO: toString, equals, clone
 
     /**
@@ -52,9 +51,6 @@ public class GasolineVehicle extends Vehiculo{
      */
     @Override
 	public double calcularAutonomia() {
-		if (consumoMedioPor100kmLitros <= 0) {
-            throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
-        }
 		return  (CAPACIDAD_DEPOSITO /consumoMedioPor100kmLitros) * 100;
 	}
 	

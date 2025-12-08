@@ -5,8 +5,6 @@ package uva.poo.practica2;
  *
  */
 public abstract class ElectricVehicle extends Vehiculo {
-	private double capacidadBateriaKW;
-	private double kwConsumoMedio100Km;
 	private double porcentajeCargaBateria;
 	
 	/**
@@ -15,10 +13,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 * @param marca
 	 * @param modelo
 	 * @param matricula
-	 * @param kmAutonomia
 	 * @param kmTotales
-	 * @param capacidadBateriaKW
-	 * @param kwConsumoMedio100Km
 	 * @param porcentajeCargaBateria
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
@@ -26,22 +21,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 		super(id, marca, modelo, matricula, kmTotales);
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 
-	}
-	
-	/**
-	 * Devuelve la capacidad de la bateria en kw
-	 * @return la capacidad de la bateria en kw
-	 */
-	public double getCapacidadBateriaKW() {
-		return capacidadBateriaKW;
-	}
-	
-	/** 
-	 * Devuelve el consumo medio a los 100 km en kw
-	 * @return el consumo medio a los 100 km en kw
-	 */
-	public double getKwConsumoMedio100Km() {
-		return kwConsumoMedio100Km;
 	}
 	
 	/**

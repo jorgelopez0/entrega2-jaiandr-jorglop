@@ -1,6 +1,8 @@
 package uva.poo.practica2;
 
 import java.util.ArrayList;
+
+import java.util.Objects;
 /**
  * Representa un vehiculo en una plaza.
  * @author jaiandr, jorglop.
@@ -26,7 +28,8 @@ public abstract class Vehiculo implements Cloneable{
 	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
 	 */
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
-		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
+		if( id == null || marca == null || modelo == null || matricula == null ||
+				id.trim().isEmpty()|| marca.trim().isEmpty()|| modelo.trim().isEmpty()|| matricula.trim().isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
 		}
 		if(kmTotales < 0) {
@@ -37,9 +40,13 @@ public abstract class Vehiculo implements Cloneable{
 		this.marca = marca;
 		this.matricula = matricula;
 		this.modelo = modelo;
-		this.kmAutonomia = calcularAutonomia();
+		this.kmAutonomia = 0.0;
 		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
+	}
+	
+	protected void setKmAutonomia(double kmAutonomia) {
+		this.kmAutonomia = kmAutonomia;
 	}
 	/**
 	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
@@ -171,7 +178,9 @@ public abstract class Vehiculo implements Cloneable{
 	@Override
 	public Vehiculo clone() {
 		try {
-			return (Vehiculo) super.clone();
+			Vehiculo clon = (Vehiculo) super.clone();
+			clon.kmPorAlquiler = new ArrayList<>(this.kmPorAlquiler);
+			return clon;
 		}catch(CloneNotSupportedException e) {
 			throw new AssertionError();
 		}
@@ -191,12 +200,16 @@ public abstract class Vehiculo implements Cloneable{
 		if(obj == null) {
 			return false;
 		}
-		if(getClass() != obj.getClass()) {
+		if(!(obj instanceof Vehiculo)) {
 			return false;
 		}
 		
 		Vehiculo otro = (Vehiculo) obj;
-		return matricula.equals(otro.matricula);
+		return Objects.equals(this.matricula, otro.matricula);
 	}
 
+	@Override
+	public int hashCode() {
+	    return Objects.hash(matricula);
+	}
 }

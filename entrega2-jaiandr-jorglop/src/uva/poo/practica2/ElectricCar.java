@@ -21,6 +21,8 @@ public class ElectricCar extends ElectricVehicle{
 		this.capacidadBateriaKW = capacidadBateriaKW; 
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 		// Potencia de recarga con corriente continua: 100kwH y alterna: inferior a 9kwH
+		
+		super.setKmAutonomia(calcularAutonomia());
 	}
 
 	@Override

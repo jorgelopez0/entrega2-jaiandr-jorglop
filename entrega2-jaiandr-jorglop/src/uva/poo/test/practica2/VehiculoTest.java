@@ -12,7 +12,7 @@ public class VehiculoTest {
 
 	@Test
 	public void vehiculoValido() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000.0,7.0);
 		assertNotNull(vehiculo);
 		assertEquals("ID",vehiculo.getId());
 		assertEquals("marca",vehiculo.getMarca());
@@ -53,12 +53,12 @@ public class VehiculoTest {
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorMatriculaNulo() {
-		new GasolineVehicle(null,"marca","modelo",null,100000,7);
+		new GasolineVehicle("id","marca","modelo",null,100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorMatriculaVacio() {
-		new GasolineVehicle("","marca","modelo","",100000,7);
+		new GasolineVehicle("id","marca","modelo","",100000,7);
     }
 	
 	
@@ -139,7 +139,7 @@ public class VehiculoTest {
 		assertEquals(1, vehiculo.getKmPorAlquiler().size());
 		assertEquals(10.5, vehiculo.getKmPorAlquiler().get(0), 0.001);
 
-		// 2. Añadir un segundo alquiler
+		// Añadir un segundo alquiler
 		vehiculo.nuevoAlquiler(50.0);
 		
 		// Verificar Km Totales: 100010.5 + 50.0 = 100060.5

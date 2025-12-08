@@ -22,6 +22,8 @@ public class ElectricMoto extends ElectricVehicle{
 		this.capacidadBateriaKW = capacidadBateriaKW;
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 		// Potencia de recarga de 6,9 kwH con corriente alterna
+		
+		super.setKmAutonomia(calcularAutonomia());
 	}
 
 	@Override

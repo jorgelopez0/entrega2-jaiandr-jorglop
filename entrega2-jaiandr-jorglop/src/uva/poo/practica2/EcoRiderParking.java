@@ -453,4 +453,5 @@ public class EcoRiderParking {
         return Objects.equals(id, other.id); 
     }
   
+    //falta clone
 }

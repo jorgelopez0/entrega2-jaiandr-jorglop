@@ -27,6 +27,8 @@ public class GasolineVehicle extends Vehiculo{
 		}
 		this.consumoMedioPor100KmLitros = consumoMedioPor100KmLitros;
         this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
+        
+        super.setKmAutonomia(calcularAutonomia());
 	}
 	
 	/**
@@ -54,7 +56,8 @@ public class GasolineVehicle extends Vehiculo{
      */
     @Override
 	public double calcularAutonomia() {
-		return  (CAPACIDAD_DEPOSITO /consumoMedioPor100KmLitros) * 100;
+		double autonomia = (CAPACIDAD_DEPOSITO /this.consumoMedioPor100KmLitros) * 100;
+    	return autonomia;
 	}
 	
 	/**

@@ -53,6 +53,20 @@ public abstract class Vehiculo{
 	public abstract boolean esElectrico();
 	
 	/**
+	 * Funcion para calcular los km de autonomia del vehiculo
+	 * @param consumoMedio
+	 * @return la autonomia del vehiculo en km
+	 */
+	public abstract double calcularAutonomia(double consumoMedio);
+	
+	/**
+	 * Funcion para obtener el valor del alquiler
+	 * @param tasaAlquiler
+	 * @return el valor del alquiler
+	 */
+	public abstract double getPagoAlquiler(double tasaAlquiler);
+	
+	/**
 	 * Devuelve la fianza a pagar correspondiente a cada vehiculo
 	 * @param fianza
 	 * @return la fianza a pagar correspondiente a cada vehiculo
@@ -139,7 +153,7 @@ public abstract class Vehiculo{
 			throw new IllegalArgumentException("Los kilometros totales son negativos");
 		}
 		if(kmTotales < this.kmTotales) {
-			throw new IllegalAccessError("Los kilometros totales son menores de los que ya habia");
+			throw new IllegalArgumentException("Los kilometros totales son menores de los que ya habia");
 		}
 		this.kmTotales = kmTotales;
 	}

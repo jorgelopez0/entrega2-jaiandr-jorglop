@@ -183,19 +183,33 @@ public class VehiculoTest {
     }
 	
 	@Test
-    public void testEquals() {
-        // Dos vehículos con la misma matrícula deben ser iguales
-        Vehiculo v1 = new GasolineVehicle("ID1", "marcaA", "modeloX", "ABC-1234", 10000, 6);
-        Vehiculo v2 = new ElectricCar("ID2", "marcaB", "modeloY", "ABC-1234", 5000, 80, 50, 0.2); // Misma matrícula, distinto tipo
-        Vehiculo v3 = new GasolineVehicle("ID3", "marcaC", "modeloZ", "DEF-5678", 20000, 8);
-
-        // Igualdad: v1 y v2 tienen la misma matrícula
-        assertTrue("Vehículos con la misma matrícula deberían ser iguales", v1.equals(v2));
+    public void testEqualsYHashCode() {
+        // La autonomía y el consumo no importan para la igualdad, solo la matrícula.
+        Vehiculo v1 = new GasolineVehicle("ID1", "marcaA", "modeloX", "ABC-1234", 10000, 6.0);
+        Vehiculo v2 = new ElectricCar("ID2", "marcaB", "modeloY", "ABC-1234", 5000, 80, 50, 0.2); 
+        Vehiculo v3 = new GasolineVehicle("ID3", "marcaC", "modeloZ", "DEF-5678", 20000, 8.0);
         
-        // No igualdad
+        // --- Test de Equals ---
+
+        // 1. Igualdad (Misma Matrícula, Distinto Tipo, Distintos Km)
+        assertTrue("Vehículos con la misma matrícula deberían ser iguales (Gasolina vs Eléctrico)", v1.equals(v2));
+        
+        // 2. No igualdad (Diferente Matrícula)
         assertFalse("Vehículos con diferente matrícula no deberían ser iguales", v1.equals(v3));
+        
+        // 3. Casos especiales (Null y Objeto no relacionado)
         assertFalse("Comparación con nulo", v1.equals(null));
         assertFalse("Comparación con otro objeto de otra clase", v1.equals("ABC-1234"));
+        
+        // --- Test de HashCode ---
+        
+        // 4. Los objetos iguales deben tener el mismo HashCode (Regla de equals/hashCode)
+        assertEquals("Objetos iguales deben tener el mismo hashCode", v1.hashCode(), v2.hashCode());
+        
+        // 5. HashCodes diferentes (aunque no obligatorio, es ideal)
+        assertNotEquals("Objetos diferentes deberían tener diferentes hashCodes", v1.hashCode(), v3.hashCode());
+        
+        assertTrue("Comparación con la misma referencia de objeto", v1.equals(v1));
     }
 	
 	@Test

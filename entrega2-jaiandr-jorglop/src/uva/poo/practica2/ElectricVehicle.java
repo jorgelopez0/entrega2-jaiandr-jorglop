@@ -20,19 +20,15 @@ public abstract class ElectricVehicle extends Vehiculo {
 		double porcentajeCargaBateria) {
 		super(id, marca, modelo, matricula, kmTotales);
         this.porcentajeCargaBateria = porcentajeCargaBateria;
-
 	}
 	
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual
 	 * @return el porcentaje de carga de la bateria actual
 	 */
-	public double gertPorcentajeCargaBateria() {
+	public double getPorcentajeCargaBateria() {
 		return porcentajeCargaBateria;
 	}
-	
-	
-	
 	
 	//TODO: toString, equals, clone
 }

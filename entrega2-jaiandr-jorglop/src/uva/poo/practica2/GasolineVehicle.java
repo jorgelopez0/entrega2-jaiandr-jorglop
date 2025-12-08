@@ -7,7 +7,7 @@ package uva.poo.practica2;
 public class GasolineVehicle extends Vehiculo{
 	
 	public static final int CAPACIDAD_DEPOSITO = 45;
-	private double consumoMedioPor100kmLitros;
+	private double consumoMedioPor100KmLitros;
 	private double litrosNivelCombustibleActual;
 	
 	/**
@@ -20,9 +20,12 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param consumoMedioPor100kmLitros
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
-			double consumoMedioPor100kmLitros) {
+			double consumoMedioPor100KmLitros) {
 		super(id, marca, modelo, matricula, kmTotales);
-		this.consumoMedioPor100kmLitros = consumoMedioPor100kmLitros;
+		if(consumoMedioPor100KmLitros <= 0) {
+			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
+		}
+		this.consumoMedioPor100KmLitros = consumoMedioPor100KmLitros;
         this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
 	}
 	
@@ -31,7 +34,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @return  el consumo medio del vehiculo por 100km
 	 */
 	public double getConsumoMedioLitrosPor100Km() {
-        return consumoMedioPor100kmLitros;
+        return consumoMedioPor100KmLitros;
     }
 
 	/**
@@ -51,7 +54,7 @@ public class GasolineVehicle extends Vehiculo{
      */
     @Override
 	public double calcularAutonomia() {
-		return  (CAPACIDAD_DEPOSITO /consumoMedioPor100kmLitros) * 100;
+		return  (CAPACIDAD_DEPOSITO /consumoMedioPor100KmLitros) * 100;
 	}
 	
 	/**

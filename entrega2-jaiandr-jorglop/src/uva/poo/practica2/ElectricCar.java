@@ -12,9 +12,14 @@ public class ElectricCar extends ElectricVehicle{
 	public ElectricCar(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
 		super(id, marca, modelo, matricula, kmTotales, porcentajeCargaBateria);
+		if(capacidadBateriaKW < 30 || capacidadBateriaKW > 65) {
+			throw new IllegalArgumentException("La capacidad de la bateria de los coches esta entre 30 y 65 kw");
+		}
+		if(consumoMedio100KmKW <= 0) {
+			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
+		}
 		this.capacidadBateriaKW = capacidadBateriaKW; 
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
-		// Capacidad de bateria entre 30 y 65 kw
 		// Potencia de recarga con corriente continua: 100kwH y alterna: inferior a 9kwH
 	}
 

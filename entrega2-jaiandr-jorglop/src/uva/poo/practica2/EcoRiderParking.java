@@ -276,6 +276,22 @@ public class EcoRiderParking {
 	}
 	
 	/**
+	 * Devuelve la tasa de alquiler relacionada al parking
+	 * @return la tasa de alquiler relacionada al parking
+	 */
+	public double getTasaAlquiler() {
+		return tasaAlquiler;
+	}
+
+	/**
+	 * Modifica la tasa de alquiler relacionada al parking
+	 * @param tasaAlquiler
+	 */
+	public void setTasaAlquiler(double tasaAlquiler) {
+		this.tasaAlquiler = tasaAlquiler;
+	}
+
+	/**
 	 * Intenta alquilar un vehiculo en la plaza especificada, descontando la fianza de la tarjeta del cliente
 	 * @param idPlaza El identificador de la plaza donde se intenta alquilar
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza

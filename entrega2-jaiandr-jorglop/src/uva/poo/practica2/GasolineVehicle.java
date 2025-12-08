@@ -6,8 +6,8 @@ package uva.poo.practica2;
 
 public class GasolineVehicle extends Vehiculo{
 	
-	public static final double LDEPOSITO = 45.0;
-	private double litrosConsumoMedioPor100km;
+	public static final int CAPACIDAD_DEPOSITO = 45;
+	private double consumoMedioPor100kmLitros;
 	private double litrosNivelCombustibleActual;
 	
 	/**
@@ -20,10 +20,11 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param kmTotales
 	 * @param lConsumoMedio100Km
 	 */
-	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales, double litrosConsumoMedioPor100km) {
-		super(id, marca, modelo, matricula, kmAutonomia, kmTotales);
-		this.litrosConsumoMedioPor100km = litrosConsumoMedioPor100km;
-        this.litrosNivelCombustibleActual = LDEPOSITO;
+	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
+			double consumoMedioPor100kmLitros) {
+		super(id, marca, modelo, matricula, kmTotales);
+		this.consumoMedioPor100kmLitros = consumoMedioPor100kmLitros;
+        this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
 	}
 	
 	/**
@@ -31,7 +32,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @return  el consumo medio del vehiculo por 100km
 	 */
 	public double getConsumoMedioLitrosPor100Km() {
-        return litrosConsumoMedioPor100km;
+        return consumoMedioPor100kmLitros;
     }
 
 	/**
@@ -50,18 +51,18 @@ public class GasolineVehicle extends Vehiculo{
      * @return la autonomia del vehiculo
      */
     @Override
-	public double calcularAutonomia(double consumoMedio) {
-		if (consumoMedio <= 0) {
+	public double calcularAutonomia() {
+		if (consumoMedioPor100kmLitros <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
-		return  (LDEPOSITO /consumoMedio) * 100;
+		return  (CAPACIDAD_DEPOSITO /consumoMedioPor100kmLitros) * 100;
 	}
 	
 	/**
 	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar
 	 */
 	public void rellenarDeposito() {
-		this.litrosNivelCombustibleActual = LDEPOSITO;
+		this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
 	}
 	
 	/**
@@ -82,5 +83,10 @@ public class GasolineVehicle extends Vehiculo{
 	public double getPagoAlquiler(double tasaAlquiler) {
 		
 		return 0.0;
+	}
+	
+	@Override
+	public GasolineVehicle clone() {
+	    return (GasolineVehicle) super.clone();
 	}
 }

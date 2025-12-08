@@ -8,11 +8,13 @@ package uva.poo.practica2;
 public class ElectricMoto extends ElectricVehicle{
 
 	private double capacidadBateriaKW;
+	private double consumoMedio100KmKW;
 	
-	public ElectricMoto(String id, String marca, String modelo, String matricula, double kmAutonomia,
-			double kmTotales, double kwConsumoMedio100Km, double porcentajeCargaBateria, double capacidadBateriaKW) {
-		super(id, marca, modelo, matricula, kmAutonomia, kmTotales, kwConsumoMedio100Km, porcentajeCargaBateria);
+	public ElectricMoto(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales,
+			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
+		super(id, marca, modelo, matricula,kmTotales, porcentajeCargaBateria);
 		this.capacidadBateriaKW = capacidadBateriaKW;
+		this.consumoMedio100KmKW = consumoMedio100KmKW;
 		// Capacidad de bateria entre 4 y 11 kw
 		// Potencia de recarga de 6,9 kwH con corriente alterna
 	}
@@ -30,11 +32,11 @@ public class ElectricMoto extends ElectricVehicle{
 	 * @throws IllegalArgumentException si el consumo medio es menor o igual a 0
 	 * @throws IllegalArgumentException si la capacidad de la bateria es menor o igual a 0
 	 */
-	public double calcularAutonomia(double consumoMedio) {
-		if (consumoMedio <= 0) {
+	public double calcularAutonomia() {
+		if (consumoMedio100KmKW <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
-		return  (this.capacidadBateriaKW / consumoMedio) * 100;
+		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
 	}
 
 
@@ -48,5 +50,10 @@ public class ElectricMoto extends ElectricVehicle{
 	public double getPagoAlquiler(double tasaAlquiler) {
 		
 		return 0.0;
+	}
+	
+	@Override
+	public ElectricMoto clone() {
+	    return (ElectricMoto) super.clone();
 	}
 }

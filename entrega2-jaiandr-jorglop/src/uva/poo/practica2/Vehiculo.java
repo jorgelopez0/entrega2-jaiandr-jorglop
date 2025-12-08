@@ -27,12 +27,9 @@ public abstract class Vehiculo{
 	 * @throws IllegalArgumentException si los kilometros de autonomia son menores a 0
 	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
 	 */
-	public Vehiculo(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales){
+	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
 		if( id == null || marca == null || matricula == null || id.isEmpty()|| marca.isEmpty()|| matricula.isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
-		}
-		if(kmAutonomia < 0) {
-			throw new IllegalArgumentException("Los kilometros de Autonomia deben de ser un valor positivo.");
 		}
 		if(kmTotales < 0) {
 			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo.");
@@ -42,7 +39,7 @@ public abstract class Vehiculo{
 		this.marca = marca;
 		this.matricula = matricula;
 		this.modelo = modelo;
-		this.kmAutonomia = kmAutonomia;
+		this.kmAutonomia = calcularAutonomia();
 		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
@@ -57,7 +54,7 @@ public abstract class Vehiculo{
 	 * @param consumoMedio
 	 * @return la autonomia del vehiculo en km
 	 */
-	public abstract double calcularAutonomia(double consumoMedio);
+	public abstract double calcularAutonomia();
 	
 	/**
 	 * Funcion para obtener el valor del alquiler

@@ -21,12 +21,9 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 * @param kwConsumoMedio100Km
 	 * @param porcentajeCargaBateria
 	 */
-	public ElectricVehicle(String id, String marca, String modelo, String matricula,
-							double kmAutonomia, double kmTotales, double kwConsumoMedio100Km, double porcentajeCargaBateria) {
-		super(id, marca, modelo, matricula, kmAutonomia, kmTotales);
-		
-		
-        this.kwConsumoMedio100Km = kwConsumoMedio100Km;
+	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
+		double porcentajeCargaBateria) {
+		super(id, marca, modelo, matricula, kmTotales);
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 
 	}

@@ -10,7 +10,7 @@ public class VehiculoTest {
 
 	@Test
 	public void vehiculoValido() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",vehiculo.calcularAutonomia(7),100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",800,100000,7);
 		assertNotNull(vehiculo);
 		assertEquals("ID",vehiculo.getId());
 		assertEquals("marca",vehiculo.getMarca());

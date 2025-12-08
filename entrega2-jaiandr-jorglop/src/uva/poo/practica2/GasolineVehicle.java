@@ -21,7 +21,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param lConsumoMedio100Km
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmAutonomia, double kmTotales, double litrosConsumoMedioPor100km) {
-		super(id, marca, modelo, matricula, calcularAutonomia(litrosConsumoMedioPor100km), kmTotales);
+		super(id, marca, modelo, matricula, kmAutonomia, kmTotales);
 		this.litrosConsumoMedioPor100km = litrosConsumoMedioPor100km;
         this.litrosNivelCombustibleActual = LDEPOSITO;
 	}
@@ -49,7 +49,8 @@ public class GasolineVehicle extends Vehiculo{
      * @param consumoMedio
      * @return la autonomia del vehiculo
      */
-	private static double calcularAutonomia(double consumoMedio) {
+    @Override
+	public double calcularAutonomia(double consumoMedio) {
 		if (consumoMedio <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
@@ -75,5 +76,11 @@ public class GasolineVehicle extends Vehiculo{
 	public double getFianzaAPagar(double fianza) {
 		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
 		return fianza;
+	}
+	
+	@Override
+	public double getPagoAlquiler(double tasaAlquiler) {
+		
+		return 0.0;
 	}
 }

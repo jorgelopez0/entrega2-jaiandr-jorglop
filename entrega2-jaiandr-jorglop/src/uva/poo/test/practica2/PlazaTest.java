@@ -35,13 +35,11 @@ public class PlazaTest {
 	
 	@Test(expected = IllegalArgumentException.class)
 	public void testInicializacionInvalidadIdNulo() {
-		//Asumiendo que el constructor lanza IllegalArgumentException si el ID es nulo
 		new PlazaSinCargador(null, EstadoPlaza.DISPONIBLE);
 	}
 	
 	@Test(expected = IllegalArgumentException.class)
 	public void testInicializacionInvalidaIdVacio() {
-		//Asumiendo que el constructor lanza IllegalArgumentException si el ID es vacio
 		new PlazaSinCargador(" ",EstadoPlaza.DISPONIBLE);
 	}
 	

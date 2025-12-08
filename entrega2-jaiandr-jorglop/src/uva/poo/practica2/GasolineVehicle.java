@@ -7,6 +7,7 @@ package uva.poo.practica2;
 public class GasolineVehicle extends Vehiculo{
 	
 	public static final int CAPACIDAD_DEPOSITO = 45;
+	public static final double IMPORTE_POR_LITRO_GASOLINA = 1.5;
 	private double consumoMedioPor100KmLitros;
 	private double litrosNivelCombustibleActual;
 	
@@ -47,8 +48,6 @@ public class GasolineVehicle extends Vehiculo{
         return litrosNivelCombustibleActual;
     }
 
-	//TODO: toString, equals, clone
-
     /**
      * Devuelve la automia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
      * @param consumoMedio
@@ -61,14 +60,18 @@ public class GasolineVehicle extends Vehiculo{
 	}
 	
 	/**
-	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar
+	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar y devuelve los litros gastados
+	 * @return los litros gastados
 	 */
-	public void rellenarDeposito() {
+	public double rellenarDeposito() {
+		double litrosGastados = CAPACIDAD_DEPOSITO - litrosNivelCombustibleActual;
 		this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
+		return litrosGastados;
 	}
 	
 	/**
 	 * Comprueba que el vehiculo no es electrico
+	 * @return false
 	 */
 	@Override
 	public boolean esElectrico() {
@@ -83,12 +86,15 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-		
-		return 0.0;
+		double costeRecarga = IMPORTE_POR_LITRO_GASOLINA * rellenarDeposito();
+		double pagoAlquiler = costeRecarga + tasaAlquiler;
+		return pagoAlquiler;
 	}
 	
 	@Override
 	public GasolineVehicle clone() {
 	    return (GasolineVehicle) super.clone();
 	}
+	
+	//TODO: toString, equals, clone
 }

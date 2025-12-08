@@ -53,7 +53,7 @@ public class ElectricCar extends ElectricVehicle{
 
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-		
+		double costeRecarga;
 		return 0.0;
 	}
 	

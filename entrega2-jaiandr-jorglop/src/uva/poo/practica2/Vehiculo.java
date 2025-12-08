@@ -46,8 +46,17 @@ public abstract class Vehiculo{
 		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
-	
+	/**
+	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
+	 * @return true si es electrico, false si es de gasolina
+	 */
 	public abstract boolean esElectrico();
+	
+	/**
+	 * Devuelve la fianza a pagar correspondiente a cada vehiculo
+	 * @param fianza
+	 * @return la fianza a pagar correspondiente a cada vehiculo
+	 */
 	public abstract double getFianzaAPagar(double fianza);
 	
 	/**

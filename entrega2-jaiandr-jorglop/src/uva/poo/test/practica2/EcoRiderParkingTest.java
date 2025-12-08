@@ -31,7 +31,7 @@ public class EcoRiderParkingTest {
     private TarjetaMonedero tarjetaConSaldo;
     private TarjetaMonedero tarjetaSinSaldo;
     private double fianza;
-    private double precio;
+    private double tasaAlquiler;
 
     @Before
     public void setUp() {
@@ -45,13 +45,13 @@ public class EcoRiderParkingTest {
         int plazasInicialesSC = 5;
         int plazasInicialesCC = 5;
         fianza = 50.0;
-        precio = 100.0;
+        tasaAlquiler = 100.0;
         String credencialdecarga = "A156Bv09_1zXo894";
         tarjetaConSaldo = new TarjetaMonedero(credencialdecarga);
         tarjetaConSaldo.recargaSaldo(credencialdecarga, 100.0);
         tarjetaSinSaldo = new TarjetaMonedero(credencialdecarga);
         tarjetaSinSaldo.recargaSaldo(credencialdecarga, 10.0);
-        aparcamiento = new EcoRiderParking(idAparcamiento, nombreAparcamiento, direccionAparcamiento, coords1, bloqueExpansion, plazasInicialesSC, plazasInicialesCC, fianza, precio);
+        aparcamiento = new EcoRiderParking(idAparcamiento, nombreAparcamiento, direccionAparcamiento, coords1, bloqueExpansion, plazasInicialesSC, plazasInicialesCC, fianza, tasaAlquiler);
         
         Plaza p1 = aparcamiento.getPlazas().get(0); 
         Plaza p2 = aparcamiento.getPlazas().get(1); 
@@ -65,7 +65,7 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testParkingValido() {
-    	EcoRiderParking parking = new EcoRiderParking("ID","Nombre","Direccion",coords1,5, 10, 10, fianza, precio);
+    	EcoRiderParking parking = new EcoRiderParking("ID","Nombre","Direccion",coords1,5, 10, 10, fianza, tasaAlquiler);
     	assertNotNull(parking);
     	assertEquals("ID", parking.getId());
     	assertEquals("Nombre", parking.getNombre());
@@ -73,60 +73,63 @@ public class EcoRiderParkingTest {
     	assertEquals(coords1, parking.getCoordenadas());
     	assertEquals(5, parking.getBloqueExpansion());
     	assertEquals(10, parking.getTotalPlazas());
+    	assertEquals(fianza, parking.getFianza(),0.0001);
+    	assertEquals(tasaAlquiler, parking.getTasaAlquiler(),0.0001);
+    	
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdNulo() {
-        new EcoRiderParking(null, "Nombre", "Direccion Valida", coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking(null, "Nombre", "Direccion Valida", coords1, 5, 10, 10, fianza, tasaAlquiler);
 
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdVacio() {
-        new EcoRiderParking(" ", "Nombre", "Direccion Valida", coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking(" ", "Nombre", "Direccion Valida", coords1, 5, 10, 10, fianza, tasaAlquiler);
         
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorNombreNulo() {
-        new EcoRiderParking("A001", null, "Direccion", coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking("A001", null, "Direccion", coords1, 5, 10, 10, fianza, tasaAlquiler);
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorNombreVacio() {
-        new EcoRiderParking("ID", "", "Direccion Valida", coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking("ID", "", "Direccion Valida", coords1, 5, 10, 10, fianza, tasaAlquiler);
         
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorDireccionNula() {
-        new EcoRiderParking("A001", "Nombre", null, coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking("A001", "Nombre", null, coords1, 5, 10, 10, fianza, tasaAlquiler);
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorDireccionVacio() {
-        new EcoRiderParking("ID", "Nombre", "", coords1, 5, 10, 10, fianza, precio);
+        new EcoRiderParking("ID", "Nombre", "", coords1, 5, 10, 10, fianza, tasaAlquiler);
         
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorCoordenadasNulas() {
-        new EcoRiderParking("A001", "Nombre", "Direccion", null, 5, 10, 10, fianza, precio);
+        new EcoRiderParking("A001", "Nombre", "Direccion", null, 5, 10, 10, fianza, tasaAlquiler);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorBloqueExpansionNegativo() {
-    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, -3, 10, 10, fianza, precio);
+    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, -3, 10, 10, fianza, tasaAlquiler);
     }
 
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorPlazasInicialesSinCargadorNegativas() {
-    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, 3, -5, 10, fianza, precio);
+    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, 3, -5, 10, fianza, tasaAlquiler);
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorPlazasInicialesConCargadorNegativas() {
-    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, 3, 5, -10, fianza, precio);
+    	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, 3, 5, -10, fianza, tasaAlquiler);
     }
     
     @Test
@@ -362,7 +365,7 @@ public class EcoRiderParkingTest {
 
     @Test
     public void testDistanciaOtroParking() {
-        EcoRiderParking aparcamiento2 = new EcoRiderParking("P002", "Nombre", "Direccion", coords2, 5, 2, 10, fianza, precio);      
+        EcoRiderParking aparcamiento2 = new EcoRiderParking("P002", "Nombre", "Direccion", coords2, 5, 2, 10, fianza, tasaAlquiler);      
         double distanciaCalculada = aparcamiento.distanciaAlAparcamientoACoordenada(aparcamiento2);
         assertEquals(DISTANCIA_ESPERADA_MTS, distanciaCalculada, 1000);
     }

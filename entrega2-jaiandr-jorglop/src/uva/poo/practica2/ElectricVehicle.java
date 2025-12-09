@@ -5,7 +5,12 @@ package uva.poo.practica2;
  *
  */
 public abstract class ElectricVehicle extends Vehiculo {
+	
+	public static final double IMPORTE_POR_KW_DE_CONTINUA = 0;
+	public static final double IMPORTE_POR_KW_DE_ALTERNA = 0;
 	private double porcentajeCargaBateria;
+	private double kwcapacidadBateria;
+	private double consumoMediopor100KmKw;
 	
 	/**
 	 * Construye un vehiculo electrico ya sea coche o moto
@@ -17,9 +22,19 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 * @param porcentajeCargaBateria
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
-		double porcentajeCargaBateria) {
+		double porcentajeCargaBateria, double porce) {
 		super(id, marca, modelo, matricula, kmTotales);
         this.porcentajeCargaBateria = porcentajeCargaBateria;
+        this.kwcapacidadBateria = kwcapacidadBateria;
+        this.consumoMediopor100KmKw = consumoMediopor100KmKw;   
+	}
+	/**
+	 * Comprueba que el Vehioculo es electrico
+	 * @return true
+	 */
+	@Override
+	public boolean esElectrico() {
+	    return true;
 	}
 	
 	public ElectricVehicle(ElectricCar original) {

@@ -22,11 +22,19 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 * @param porcentajeCargaBateria
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
-		double porcentajeCargaBateria, double porce) {
+		double porcentajeCargaBateria) {
+		
 		super(id, marca, modelo, matricula, kmTotales);
+		if(consumoMediopor100KmKw <= 0) {
+			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
+		}
+		
         this.porcentajeCargaBateria = porcentajeCargaBateria;
         this.kwcapacidadBateria = kwcapacidadBateria;
         this.consumoMediopor100KmKw = consumoMediopor100KmKw;   
+        
+        super.setKmAutonomia(calcularAutonomia());
+
 	}
 	/**
 	 * Comprueba que el Vehioculo es electrico

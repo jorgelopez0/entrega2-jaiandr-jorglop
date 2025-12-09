@@ -65,7 +65,7 @@ public class ElectricCar extends ElectricVehicle{
 	
 	@Override
 	public String toString() {
-		return super.toString();
+		return super.toString() + " ";
 	}
 	
 	@Override

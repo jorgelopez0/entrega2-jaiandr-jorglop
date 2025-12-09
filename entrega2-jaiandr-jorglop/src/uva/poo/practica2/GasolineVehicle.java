@@ -87,7 +87,10 @@ public class GasolineVehicle extends Vehiculo{
 		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
 		return fianza;
 	}
-	
+	/**
+	 * 
+	 * @return 
+	 */
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
 		double costeRecarga = IMPORTE_POR_LITRO_GASOLINA * rellenarDeposito();

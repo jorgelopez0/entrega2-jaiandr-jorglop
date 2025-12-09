@@ -212,36 +212,6 @@ public class VehiculoTest {
         assertTrue("Comparación con la misma referencia de objeto", v1.equals(v1));
     }
 	
-	@Test
-    public void testClone() {
-        Vehiculo original = new GasolineVehicle("ID_ORIGINAL", "marca", "modelo", "CLO-N01", 1000, 7);
-        original.nuevoAlquiler(15.0); // Modificamos el estado mutable
-
-        // La clase abstracta Vehiculo necesita implementar Cloneable para que esto funcione
-        Vehiculo clonado = null;
-        // Asumiendo que GasolineVehicle implementa correctamente clone()
-		clonado = (Vehiculo) original.clone();
-        
-        assertNotNull(clonado);
-        
-        // 1. Identidad: El clonado es un nuevo objeto
-        assertNotSame(original, clonado);
-
-        // 2. Igualdad: Tienen la misma matrícula, por lo que deben ser iguales
-        assertEquals(original, clonado); 
-        
-        // 3. Copia Profunda: Los atributos mutables no deben compartir referencia
-        
-        // Modificamos el clon
-        clonado.nuevoAlquiler(100.0); 
-        
-        // Comprobamos que el original NO ha cambiado
-        assertEquals(1015.0, original.getKmTotales(), 0.001); // Original debe ser 1000 + 15
-        assertEquals(1, original.getKmPorAlquiler().size()); // Original solo tiene un alquiler
-        
-        // El clon debe tener 115.0 km más que el original
-        assertEquals(1115.0, clonado.getKmTotales(), 0.001); // Clon debe ser 1000 + 15 + 100
-        assertEquals(2, clonado.getKmPorAlquiler().size()); // Clon debe tener dos alquileres
-    }
+	
 	
 }

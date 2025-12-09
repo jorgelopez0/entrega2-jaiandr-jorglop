@@ -45,6 +45,19 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmTotales = kmTotales;
 	}
 	
+	public Vehiculo(Vehiculo original) {
+		if(original == null) {
+			throw new IllegalArgumentException("el objeto no puede ser nulo");
+		}
+		this.id = original.id;
+		this.kmAutonomia = original.kmAutonomia;
+		this.kmPorAlquiler = original.kmPorAlquiler;
+		this.kmTotales = original.kmTotales;
+		this.marca = original.marca;
+		this.modelo = original.modelo;
+		this.matricula = original.matricula;
+	}
+	
 	protected void setKmAutonomia(double kmAutonomia) {
 		this.kmAutonomia = kmAutonomia;
 	}
@@ -176,15 +189,7 @@ public abstract class Vehiculo implements Cloneable{
      * @return Una instancia clonada de Vehiculo.
      */
 	@Override
-	public Vehiculo clone() {
-		try {
-			Vehiculo clon = (Vehiculo) super.clone();
-			clon.kmPorAlquiler = new ArrayList<>(this.kmPorAlquiler);
-			return clon;
-		}catch(CloneNotSupportedException e) {
-			throw new AssertionError();
-		}
-	}
+	public abstract Vehiculo clone();
 	
 	/**
      * Indica si algun otro objeto es "igual a" este.

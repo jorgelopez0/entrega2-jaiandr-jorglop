@@ -19,6 +19,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param matricula
 	 * @param kmTotales
 	 * @param consumoMedioPor100kmLitros
+	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
 			double consumoMedioPor100KmLitros) {
@@ -32,6 +33,11 @@ public class GasolineVehicle extends Vehiculo{
         super.setKmAutonomia(calcularAutonomia());
 	}
 	
+	public GasolineVehicle(GasolineVehicle original) {
+		super(original);
+		this.consumoMedioPor100KmLitros = original.consumoMedioPor100KmLitros;
+        this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
+	}
 	/**
 	 * Devuelve el consumo medio del vehiculo por 100km 
 	 * @return  el consumo medio del vehiculo por 100km
@@ -92,9 +98,14 @@ public class GasolineVehicle extends Vehiculo{
 	}
 	
 	@Override
-	public GasolineVehicle clone() {
-	    return (GasolineVehicle) super.clone();
+	public String toString() {
+		return super.toString();
 	}
 	
-	//TODO: toString, equals, clone
+	@Override
+	public GasolineVehicle clone() {
+	    return new GasolineVehicle(this);
+	}
+	
+	//TODO: toString, equals
 }

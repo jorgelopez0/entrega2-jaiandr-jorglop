@@ -22,6 +22,16 @@ public abstract class ElectricVehicle extends Vehiculo {
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
 	
+	public ElectricVehicle(ElectricCar original) {
+		super(original);
+		//this.porcentajeCargaBateria = original.porcentajeCargaBateria;
+	}
+	
+	public ElectricVehicle(ElectricMoto original) {
+		super(original);
+		//this.porcentajeCargaBateria = original.porcentajeCargaBateria;
+	}
+
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual
 	 * @return el porcentaje de carga de la bateria actual

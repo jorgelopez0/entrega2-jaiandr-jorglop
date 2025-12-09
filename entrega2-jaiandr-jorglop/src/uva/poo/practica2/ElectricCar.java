@@ -24,6 +24,12 @@ public class ElectricCar extends ElectricVehicle{
 		
 		super.setKmAutonomia(calcularAutonomia());
 	}
+	
+	public ElectricCar(ElectricCar original) {
+		super(original);
+		this.capacidadBateriaKW = original.capacidadBateriaKW;
+		this.consumoMedio100KmKW = original.consumoMedio100KmKW;
+	}
 
 	@Override
 	public boolean esElectrico() {
@@ -53,12 +59,17 @@ public class ElectricCar extends ElectricVehicle{
 
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-		double costeRecarga;
+		//double costeRecarga;
 		return 0.0;
 	}
 	
 	@Override
+	public String toString() {
+		return super.toString();
+	}
+	
+	@Override
 	public ElectricCar clone() {
-	    return (ElectricCar) super.clone();
+	    return new ElectricCar(this);
 	}
 }

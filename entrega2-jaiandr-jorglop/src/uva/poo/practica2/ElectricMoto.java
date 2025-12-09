@@ -65,6 +65,13 @@ public class ElectricMoto extends ElectricVehicle{
 		return 0.0;
 	}
 	
+	
+	@Override
+	public String toString() {
+		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
+	+ consumoMedio100KmKW + " kw";
+	}
+	
 	@Override
 	public ElectricMoto clone() {
 	    return new ElectricMoto(this);

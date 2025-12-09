@@ -28,7 +28,7 @@ public abstract class Vehiculo implements Cloneable{
 	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
 	 */
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
-		if( id == null || marca == null || modelo == null || matricula == null ||
+		if(id == null || marca == null || modelo == null || matricula == null ||
 				id.trim().isEmpty()|| marca.trim().isEmpty()|| modelo.trim().isEmpty()|| matricula.trim().isEmpty()) {
 			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
 		}
@@ -198,18 +198,18 @@ public abstract class Vehiculo implements Cloneable{
      * @return true si este objeto es el mismo que el argumento obj; false en caso contrario.
      */
 	@Override
-	public boolean equals(Object obj) {
-		if (this == obj) {
+	public boolean equals(Object objeto) {
+		if (this == objeto) {
 			return true;
 		}
-		if(obj == null) {
+		if(objeto == null) {
 			return false;
 		}
-		if(!(obj instanceof Vehiculo)) {
+		if(!(objeto instanceof Vehiculo)) {
 			return false;
 		}
 		
-		Vehiculo otro = (Vehiculo) obj;
+		Vehiculo otro = (Vehiculo) objeto;
 		return Objects.equals(this.matricula, otro.matricula);
 	}
 

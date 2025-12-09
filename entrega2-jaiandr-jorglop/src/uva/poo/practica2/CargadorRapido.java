@@ -1,6 +1,6 @@
 package uva.poo.practica2;
 /**
- * Representa un cargador de tipo rapido
+ * Representa un cargador de carga rapida
  * @author jaiandr, jorglop.
  *
  */

@@ -23,6 +23,7 @@ public class GasolineVehicle extends Vehiculo{
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
 			double consumoMedioPor100KmLitros) {
+		
 		super(id, marca, modelo, matricula, kmTotales);
 		if(consumoMedioPor100KmLitros <= 0) {
 			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
@@ -83,13 +84,19 @@ public class GasolineVehicle extends Vehiculo{
 	public boolean esElectrico() {
 		return false;
 	}
-	
+	/**
+	 * Calcula la fianza que hay que pagar
+	 * @return la fianza a pagar
+	 */
 	@Override
 	public double getFianzaAPagar(double fianza) {
 		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
 		return fianza;
 	}
-	
+	/**
+	 * 
+	 * @return 
+	 */
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
 		double costeRecarga = IMPORTE_POR_LITRO_GASOLINA * rellenarDeposito();

@@ -9,8 +9,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public static final double IMPORTE_POR_KW_DE_CONTINUA = 0;
 	public static final double IMPORTE_POR_KW_DE_ALTERNA = 0;
 	private double porcentajeCargaBateria;
-	private double kwcapacidadBateria;
-	private double consumoMediopor100KmKw;
 	
 	/**
 	 * Construye un vehiculo electrico ya sea coche o moto
@@ -25,13 +23,8 @@ public abstract class ElectricVehicle extends Vehiculo {
 		double porcentajeCargaBateria) {
 		
 		super(id, marca, modelo, matricula, kmTotales);
-		if(consumoMediopor100KmKw <= 0) {
-			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
-		}
 		
         this.porcentajeCargaBateria = porcentajeCargaBateria;
-        this.kwcapacidadBateria = kwcapacidadBateria;
-        this.consumoMediopor100KmKw = consumoMediopor100KmKw;   
         
         super.setKmAutonomia(calcularAutonomia());
 

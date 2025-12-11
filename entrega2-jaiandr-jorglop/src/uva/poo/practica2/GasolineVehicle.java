@@ -1,4 +1,7 @@
 package uva.poo.practica2;
+
+import java.util.Objects;
+
 /**
  * Representa un Coche a Gasolina
  * @author jaiandr, jorglop.
@@ -37,7 +40,7 @@ public class GasolineVehicle extends Vehiculo{
 	public GasolineVehicle(GasolineVehicle original) {
 		super(original);
 		this.consumoMedioPor100KmLitros = original.consumoMedioPor100KmLitros;
-        this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
+		this.litrosNivelCombustibleActual = original.litrosNivelCombustibleActual;
 	}
 	/**
 	 * Devuelve el consumo medio del vehiculo por 100km 
@@ -118,6 +121,18 @@ public class GasolineVehicle extends Vehiculo{
 	public GasolineVehicle clone() {
 	    return new GasolineVehicle(this);
 	}
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        return true;
+    }
 	
-	//equals
 }

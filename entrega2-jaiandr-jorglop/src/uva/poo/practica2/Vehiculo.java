@@ -30,7 +30,7 @@ public abstract class Vehiculo implements Cloneable{
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
 		if(id == null || marca == null || modelo == null || matricula == null ||
 				id.trim().isEmpty()|| marca.trim().isEmpty()|| modelo.trim().isEmpty()|| matricula.trim().isEmpty()) {
-			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios");
+			throw new IllegalArgumentException("Id, marca y matricula no pueden ser nulos o vacios.");
 		}
 		if(kmTotales < 0) {
 			throw new IllegalArgumentException("Los kilometros totales deben de ser un valor positivo.");
@@ -44,10 +44,13 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
-	
+	/**
+	 * 
+	 * @param original
+	 */
 	public Vehiculo(Vehiculo original) {
 		if(original == null) {
-			throw new IllegalArgumentException("el objeto no puede ser nulo");
+			throw new IllegalArgumentException("El objeto no puede ser nulo.");
 		}
 		this.id = original.id;
 		this.kmAutonomia = original.kmAutonomia;
@@ -189,7 +192,7 @@ public abstract class Vehiculo implements Cloneable{
      * @return Una instancia clonada de Vehiculo.
      */
 	@Override
-	public abstract Vehiculo clone();
+	public abstract Vehiculo clone();	
 	
 	/**
      * Indica si algun otro objeto es "igual a" este.
@@ -198,18 +201,18 @@ public abstract class Vehiculo implements Cloneable{
      * @return true si este objeto es el mismo que el argumento obj; false en caso contrario.
      */
 	@Override
-	public boolean equals(Object objeto) {
-		if (this == objeto) {
+	public boolean equals(Object obj) {
+		if (this == obj) {
 			return true;
 		}
-		if(objeto == null) {
+		if(obj == null) {
 			return false;
 		}
-		if(!(objeto instanceof Vehiculo)) {
+		if(!(obj instanceof Vehiculo)) {
 			return false;
 		}
 		
-		Vehiculo otro = (Vehiculo) objeto;
+		Vehiculo otro = (Vehiculo) obj;
 		return Objects.equals(this.matricula, otro.matricula);
 	}
 

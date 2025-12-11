@@ -457,5 +457,8 @@ public class EcoRiderParking {
         return Objects.equals(id, other.id); 
     }
   
-    //falta clone
+    @Override
+    public EcoRiderParking clone() {
+        return new EcoRiderParking(this);
+    }
 }

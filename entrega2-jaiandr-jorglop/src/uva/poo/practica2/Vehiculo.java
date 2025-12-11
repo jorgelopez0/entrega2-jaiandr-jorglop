@@ -45,7 +45,7 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmTotales = kmTotales;
 	}
 	/**
-	 * 
+	 * Crea un clon del Vehiculo
 	 * @param original
 	 */
 	public Vehiculo(Vehiculo original) {

@@ -144,4 +144,6 @@ public abstract class Plaza {
 	public void setVehiculoAparcado(Vehiculo vehiculo) {
 	    this.vehiculoAparcado = vehiculo;
 	}
+	@Override
+    public abstract Plaza clone();
 }

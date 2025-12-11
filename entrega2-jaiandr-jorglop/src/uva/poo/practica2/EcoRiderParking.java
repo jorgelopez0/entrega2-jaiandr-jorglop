@@ -72,7 +72,27 @@ public class EcoRiderParking {
 			plazas.add(plaza);
 		}
 	}
-	
+	/**
+	 * Hace una copia del parking
+	 * @param original
+	 */
+	public EcoRiderParking(EcoRiderParking original) {
+		if(original == null) {
+			throw new IllegalArgumentException("El objeto no puede ser nulo.");
+		}
+		this.id = original.id;
+		this.nombre = original.nombre;
+		this.direccion = original.direccion;
+		this.coordenadas = original.coordenadas;
+		this.bloqueExpansion = original.bloqueExpansion;
+		this.fianza = original.fianza;
+		this.plazas = new ArrayList<>();
+		this.tasaAlquiler = original.tasaAlquiler;
+		for(int i = 0; i < original.plazas.size(); i++) {
+			Plaza plazaOriginal = original.plazas.get(i);
+			this.plazas.add((Plaza)plazaOriginal.clone());
+		}
+	}
 	/**
 	 * Devuelve el identificador unico del aparcamiento
 	 * @return El ID del aparcamiento

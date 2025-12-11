@@ -85,7 +85,9 @@ public class GasolineVehicle extends Vehiculo{
 		return false;
 	}
 	/**
-	 * Calcula la fianza que hay que pagar
+	 * Calcula la fianza que hay que pagar sumandole a la fianza inicial el porcentaje 
+	 * correstpondiente a este tipo de vehiculo
+	 * @param fianza la cantidad impuesta por EcoRiderSharing
 	 * @return la fianza a pagar
 	 */
 	@Override
@@ -94,8 +96,10 @@ public class GasolineVehicle extends Vehiculo{
 		return fianza;
 	}
 	/**
-	 * 
-	 * @return 
+	 * Devuelve el coste del alquiler para los vehiculos a gasolina, sumandole
+	 * a la tasa que impone el parking el coste de recarga correspondiente
+	 * @param tasaAlquiler la tasa que impone el parking
+	 * @return el coste del alquiler
 	 */
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {

@@ -30,12 +30,36 @@ public class ElectricCar extends ElectricVehicle{
 		this.capacidadBateriaKW = original.capacidadBateriaKW;
 		this.consumoMedio100KmKW = original.consumoMedio100KmKW;
 	}
+	
+	
+
+	public double getCapacidadBateriaKW() {
+		return capacidadBateriaKW;
+	}
+
+	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
+		this.capacidadBateriaKW = capacidadBateriaKW;
+	}
+
+	public double getConsumoMedio100KmKW() {
+		return consumoMedio100KmKW;
+	}
+
+	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
+		this.consumoMedio100KmKW = consumoMedio100KmKW;
+	}
 
 	@Override
 	public boolean esElectrico() {
 		return true;
 	}
 	
+	/**
+	 * Calcula la fianza que hay que pagar sumandole a la fianza inicial el porcentaje 
+	 * correstpondiente a este tipo de vehiculo
+	 * @param fianza la cantidad impuesta por EcoRiderSharing
+	 * @return la fianza a pagar
+	 */ 
 	@Override
 	public double getFianzaAPagar(double fianza) {
 		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
@@ -59,8 +83,9 @@ public class ElectricCar extends ElectricVehicle{
 
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-		//double costeRecarga;
-		return 0.0;
+		double costeRecarga = 0;
+		double alquiler = tasaAlquiler + costeRecarga;
+		return alquiler;
 	}
 	
 	@Override

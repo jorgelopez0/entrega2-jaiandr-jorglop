@@ -311,13 +311,14 @@ public class EcoRiderParking {
 			Plaza plaza = plazas.get(i);
 			if(plaza.getId().equals(idPlaza)){
 				EstadoPlaza estado = plaza.getEstado();
-				if(estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.RESERVADA) {
+				if((estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.RESERVADA)&&plaza.getVehiculoAparcado() != null) {
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
 					if (tarjetaCliente.getSaldoActual() < this.fianza) {
 				        return false; 
 				    }else {
 						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
 						plaza.setOcupada();
+						plaza.setVehiculoAparcado(null);
 						return true;
 				    }
 				
@@ -331,11 +332,12 @@ public class EcoRiderParking {
 	 * Devuelve un vehiculo en la plaza especificada, descargando el saldo del cliente con la fianza
 	 * @param idPlaza El identificador de la plaza donde se intenta devolver
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
+	 * @param vehiculo El vehiculo que se devuelve
 	 * @return true si la devolucion fue exitosa, false en caso contrario.
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 */
-	public boolean devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
+	public boolean devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, Vehiculo vehiculo) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");
 		}
@@ -347,11 +349,13 @@ public class EcoRiderParking {
 			if(plaza.getId().equals(idPlaza)){
 				EstadoPlaza estado = plaza.getEstado();
 				if(estado == EstadoPlaza.OCUPADA) {
+					plaza.setVehiculoAparcado(vehiculo);
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					if (tarjetaCliente.getSaldoActual() < this.tasaAlquiler) {
+					double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
+					if (tarjetaCliente.getSaldoActual() < alquiler) {
 				        return false; 
 				    }else {
-						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, this.tasaAlquiler);
+						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
 						plaza.setOcupada();
 				    }
 					String credencialdeCarga = "A156Bv09_1zXo894";

@@ -52,7 +52,12 @@ public class ElectricMoto extends ElectricVehicle{
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
 	}
 
-
+	/**
+	 * Calcula la fianza que hay que pagar sumandole a la fianza inicial el porcentaje 
+	 * correstpondiente a este tipo de vehiculo
+	 * @param fianza la cantidad impuesta por EcoRiderSharing
+	 * @return la fianza a pagar
+	 */
 	@Override
 	public double getFianzaAPagar(double fianza) {
 		fianza -= fianza*0.1;
@@ -61,8 +66,9 @@ public class ElectricMoto extends ElectricVehicle{
 	
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-		
-		return 0.0;
+		double costeRecarga = 0;
+		double alquiler = tasaAlquiler + costeRecarga;
+		return alquiler;
 	}
 	
 	

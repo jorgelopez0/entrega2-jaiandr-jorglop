@@ -178,4 +178,23 @@ public class Coordenadas {
     public String toString() {
         return "Lat: " + this.latitud + " GD, Long: " + this.longitud + " GD";
     }
+    @Override
+    public Coordenadas clone(){
+    	return new Coordenadas(this.longitud, this.latitud);
+    }
+    @Override
+    public boolean equals(Object obj) {
+    	if(this == null) {
+    		return false;
+    	}
+    	if(this == obj) {
+    		return true;
+    	}
+    	if (getClass() != obj.getClass()) {
+            return false;
+        }
+    	Coordenadas other = (Coordenadas) obj;
+    	return Double.compare(other.longitud, longitud) == 0 &&
+                Double.compare(other.latitud, latitud) == 0;
+    }
 }

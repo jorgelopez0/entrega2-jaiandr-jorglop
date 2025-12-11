@@ -75,7 +75,7 @@ public class ElectricCar extends ElectricVehicle{
 	 * @throws IllegalArgumentException si la capacidad de la bateria es menor o igual a 0
 	 */
 	public double calcularAutonomia() {
-		if (consumoMedio100KmKW <= 0) {
+		if (this.consumoMedio100KmKW <= 0) {
             throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
         }
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;

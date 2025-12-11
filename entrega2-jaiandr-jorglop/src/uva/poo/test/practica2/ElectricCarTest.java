@@ -3,7 +3,7 @@ package uva.poo.test.practica2;
 import static org.junit.Assert.*;
 import org.junit.Test;
 
-import uva.poo.practica2.ElectricCar;
+import uva.poo.practica2.*;
 
 public class ElectricCarTest {
 
@@ -15,26 +15,26 @@ public class ElectricCarTest {
     private static final double KMTOTALES_VALIDOS = 5000.0;
     private static final double PORCENTAJE_CARGA_VALIDO = 85.0;
     private static final double CAPACIDAD_VALIDA = 40.0;     // Entre 30 y 65
-    private static final double CONSUMO_VALIDO = 1.2;       // Mayor que 0
+    private static final double CONSUMO_VALIDO = 0.2;       // Mayor que 0
     private static final double FIANZA_BASE = 100.0;
 
     // --- Tests del Constructor y Validaciones ---
     
     @Test
     public void testConstructorValido() {
-        ElectricCar car = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+        ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
                                         KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
                                         CAPACIDAD_VALIDA, CONSUMO_VALIDO);
 
-        assertNotNull(car);
-        assertEquals(ID_VALIDO, car.getId());
-        assertEquals(CAPACIDAD_VALIDA, car.getCapacidadBateriaKW(), 0.001);
-        assertEquals(CONSUMO_VALIDO, car.getConsumoMedio100KmKW(), 0.001);
-        assertTrue(car.esElectrico());
+        assertNotNull(coche);
+        assertEquals(ID_VALIDO, coche.getId());
+        assertEquals(CAPACIDAD_VALIDA, coche.getCapacidadBateriaKW(), 0.001);
+        assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
+        assertTrue(coche.esElectrico());
         
         // Verifica que la autonomía se calculó y asignó correctamente
         // Autonomia = (40.0 / 0.2) * 100 = 20000.0 km
-        assertEquals(20000.0, car.getKmAutonomia(), 0.001);
+        assertEquals(20000.0, coche.getKmAutonomia(), 0.001);
     }
 
     @Test(expected = IllegalArgumentException.class)

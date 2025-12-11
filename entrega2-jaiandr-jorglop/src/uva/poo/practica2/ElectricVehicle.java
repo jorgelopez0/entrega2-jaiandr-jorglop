@@ -25,8 +25,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 		super(id, marca, modelo, matricula, kmTotales);
 		
         this.porcentajeCargaBateria = porcentajeCargaBateria;
-        
-        super.setKmAutonomia(calcularAutonomia());
 
 	}
 	/**

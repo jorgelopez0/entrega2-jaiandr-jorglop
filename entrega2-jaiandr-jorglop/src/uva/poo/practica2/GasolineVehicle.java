@@ -13,6 +13,7 @@ public class GasolineVehicle extends Vehiculo{
 	public static final double IMPORTE_POR_LITRO_GASOLINA = 1.5;
 	private double consumoMedioPor100KmLitros;
 	private double litrosNivelCombustibleActual;
+	private int numeroOcupantes;
 	
 	/**
 	 * Construye un vehiculo de gasolina
@@ -57,7 +58,18 @@ public class GasolineVehicle extends Vehiculo{
     public double getLNivelCombustibleActual() {
         return litrosNivelCombustibleActual;
     }
-
+    /**
+     * Establece el número de ocupantes del vehículo.
+     * @param numeroOcupantes Numero de personas (minimo 1)
+     * @throws IllegalArgumentException si es menor que 1
+     */
+    public void setNumeroOcupantes(int numeroOcupantes) {
+        if (numeroOcupantes < 1) {
+            throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
+        }
+        this.numeroOcupantes = numeroOcupantes;
+    }
+    
     /**
      * Devuelve la automia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
      * @param consumoMedio
@@ -121,6 +133,7 @@ public class GasolineVehicle extends Vehiculo{
 	public GasolineVehicle clone() {
 	    return new GasolineVehicle(this);
 	}
+	
 	@Override
     public boolean equals(Object obj) {
         if (this == obj) {

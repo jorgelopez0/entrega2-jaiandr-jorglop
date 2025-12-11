@@ -8,7 +8,8 @@ public class ElectricCar extends ElectricVehicle{
 
 	private double capacidadBateriaKW;
 	private double consumoMedio100KmKW;
-	
+	private int numeroOcupantes;
+
 	public ElectricCar(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
 		super(id, marca, modelo, matricula, kmTotales, porcentajeCargaBateria);
@@ -30,8 +31,6 @@ public class ElectricCar extends ElectricVehicle{
 		this.capacidadBateriaKW = original.capacidadBateriaKW;
 		this.consumoMedio100KmKW = original.consumoMedio100KmKW;
 	}
-	
-	
 
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
@@ -48,7 +47,17 @@ public class ElectricCar extends ElectricVehicle{
 	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 	}
-
+	/**
+     * Establece el número de ocupantes del vehículo.
+     * @param numeroOcupantes Numero de personas (minimo 1)
+     * @throws IllegalArgumentException si es menor que 1
+     */
+    public void setNumeroOcupantes(int numeroOcupantes) {
+        if (numeroOcupantes < 1) {
+            throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
+        }
+        this.numeroOcupantes = numeroOcupantes;
+    }
 	@Override
 	public boolean esElectrico() {
 		return true;
@@ -98,4 +107,18 @@ public class ElectricCar extends ElectricVehicle{
 	public ElectricCar clone() {
 	    return new ElectricCar(this);
 	}
+	
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        return true;
+    }
 }

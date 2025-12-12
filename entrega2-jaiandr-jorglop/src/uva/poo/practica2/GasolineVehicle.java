@@ -126,7 +126,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
 	public GasolineVehicle clone() {
-	    return null;
+	    return (GasolineVehicle) super.clone();
 	}
 	
 	@Override

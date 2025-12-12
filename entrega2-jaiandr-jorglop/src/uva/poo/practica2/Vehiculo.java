@@ -177,7 +177,16 @@ public abstract class Vehiculo implements Cloneable{
      * @return Una instancia clonada de Vehiculo.
      */
 	@Override
-	public abstract Vehiculo clone();	
+	public Vehiculo clone(){
+		Vehiculo copia = null;
+		try {
+			copia =(Vehiculo) super.clone();
+			copia.kmPorAlquiler = new ArrayList<>(this.kmPorAlquiler);
+		}catch(CloneNotSupportedException e){
+			//No sucede si la clase no es cloneable
+		}
+		return copia;
+	}
 	
 	/**
      * Indica si algun otro objeto es "igual a" este.
@@ -196,7 +205,6 @@ public abstract class Vehiculo implements Cloneable{
 		if(!(obj instanceof Vehiculo)) {
 			return false;
 		}
-		
 		Vehiculo otro = (Vehiculo) obj;
 		return Objects.equals(this.matricula, otro.matricula);
 	}

@@ -51,7 +51,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	}
 	@Override
 	public ElectricCar clone() {
-	    return null;
+	    return (ElectricCar) super.clone();
 	}
 	
 	@Override

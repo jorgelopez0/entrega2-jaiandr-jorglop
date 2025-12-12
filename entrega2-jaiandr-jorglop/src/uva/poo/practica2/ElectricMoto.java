@@ -26,12 +26,7 @@ public class ElectricMoto extends ElectricVehicle{
 		super.setKmAutonomia(calcularAutonomia());
 	}
 	
-	public ElectricMoto(ElectricMoto original) {
-		super(original);
-		this.capacidadBateriaKW = original.capacidadBateriaKW;
-		this.consumoMedio100KmKW = original.consumoMedio100KmKW;
-	}
-
+	
 	@Override
 	public boolean esElectrico() {
 		return true;
@@ -80,6 +75,6 @@ public class ElectricMoto extends ElectricVehicle{
 	
 	@Override
 	public ElectricMoto clone() {
-	    return new ElectricMoto(this);
+	    return null;
 	}
 }

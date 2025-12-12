@@ -4,7 +4,7 @@ package uva.poo.practica2;
  * @author jaiandr, jorglop.
  *
  */
-public abstract class Plaza {
+public abstract class Plaza implements Cloneable{
 	
 	private String id;
 	private EstadoPlaza estado;
@@ -145,5 +145,7 @@ public abstract class Plaza {
 	    this.vehiculoAparcado = vehiculo;
 	}
 	@Override
-    public abstract Plaza clone();
+    public Plaza clone() {
+		return null;
+	};
 }

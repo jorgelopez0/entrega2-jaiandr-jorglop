@@ -34,6 +34,5 @@ public class PlazaSinCargador extends Plaza{
 	public boolean tieneCargador() {
 		return false;
 	}
-	
-	public 
+	 
 }

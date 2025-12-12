@@ -38,11 +38,6 @@ public class GasolineVehicle extends Vehiculo{
         super.setKmAutonomia(calcularAutonomia());
 	}
 	
-	public GasolineVehicle(GasolineVehicle original) {
-		super(original);
-		this.consumoMedioPor100KmLitros = original.consumoMedioPor100KmLitros;
-		this.litrosNivelCombustibleActual = original.litrosNivelCombustibleActual;
-	}
 	/**
 	 * Devuelve el consumo medio del vehiculo por 100km 
 	 * @return  el consumo medio del vehiculo por 100km
@@ -107,7 +102,7 @@ public class GasolineVehicle extends Vehiculo{
 	 */
 	@Override
 	public double getFianzaAPagar(double fianza) {
-		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
+		fianza += (fianza*0.05)*numeroOcupantes; 
 		return fianza;
 	}
 	/**
@@ -131,7 +126,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
 	public GasolineVehicle clone() {
-	    return new GasolineVehicle(this);
+	    return null;
 	}
 	
 	@Override

@@ -19,12 +19,26 @@ public class CargadorSemiRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores semirapidos es siempre menor o igual a 22 kw y mayor o igual que 3.7 kw");
 		}
 	}
-	//TODO: equals, clone y toString
-
 	@Override
-	public Cargador clone() {
-		// TODO Auto-generated method stub
-		return null;
+	public String toString() {
+		return "CargadorSemiRapido [" +super.toString()+"]";
+	}
+	@Override
+	public CargadorSemiRapido clone() {
+		return (CargadorSemiRapido) super.clone();
+	}
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+      return true;
 	}
 	
 }

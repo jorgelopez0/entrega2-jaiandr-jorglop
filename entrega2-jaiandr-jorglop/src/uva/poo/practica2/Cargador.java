@@ -1,4 +1,7 @@
 package uva.poo.practica2;
+
+import java.util.ArrayList;
+
 /**
  * Representa un cargador que puede tener una plaza
  * @author jaiandr, jorglop.
@@ -110,7 +113,15 @@ public abstract class Cargador {
      * @return Una instancia clonada de Vehiculo.
      */
 	@Override
-	public abstract Cargador clone();
+	public Cargador clone() {
+		Cargador copia = null;
+		try {
+			copia =(Cargador) super.clone();
+		}catch(CloneNotSupportedException e){
+			//No sucede si la clase no es cloneable
+		}
+		return copia;
+	}
 	/**
      * Devuelve una representación en texto del cargador con sus caracteristicas
      * @return String con ID, tipo de corriente, potencia y tarifa
@@ -136,5 +147,5 @@ public abstract class Cargador {
         }
         Cargador otro = (Cargador) obj;
         return java.util.Objects.equals(this.id, otro.id);
-        }
+    }
 }

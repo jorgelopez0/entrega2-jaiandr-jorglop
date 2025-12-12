@@ -19,5 +19,26 @@ public class CargadorRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores rapidos es siempre mayor a 22 kw.");
 		}
 	}
-	//TODO: equals, clone y toString
+	@Override
+	public CargadorRapido clone() {
+		return (CargadorRapido) super.clone();
+	}
+	@Override
+	public String toString() {
+		return "CargadorRapido [" +super.toString()+"]";
+	}
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+      return true;
+	}
+	
 }

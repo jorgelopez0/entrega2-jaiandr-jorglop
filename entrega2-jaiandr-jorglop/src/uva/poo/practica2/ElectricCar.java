@@ -26,41 +26,61 @@ public class ElectricCar extends ElectricVehicle{
 		super.setKmAutonomia(calcularAutonomia());
 	}
 	
-
+	/**
+	 * Devuelve la capacidad de la bateria en kw
+	 * @return la capacidad de la bateria en kw
+	 */
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
 	}
 
+	/**
+	 * Modifica la capacidad de la bateria en kw
+	 * @param capacidadBateriaKW
+	 */
 	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
 		this.capacidadBateriaKW = capacidadBateriaKW;
 	}
 
+	/**
+	 * Devuelve el consumo medio cada 100 km en kw
+	 * @return el consumo medio cada 100 km en kw
+	 */
 	public double getConsumoMedio100KmKW() {
 		return consumoMedio100KmKW;
 	}
 
+	/**
+	 * Modifica el consumo medio cada 100 km en kw
+	 * @param consumoMedio100KmKW
+	 */
 	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 	}
+	
 	/**
-     * Establece el número de ocupantes del vehículo.
+     * Establece el numero de ocupantes del vehiculo.
      * @param numeroOcupantes Numero de personas (minimo 1)
-     * @throws IllegalArgumentException si es menor que 1
+     * @throws IllegalArgumentException si es menor que 1 o mayor que 5 (maximo en un coche)
      */
     public void setNumeroOcupantes(int numeroOcupantes) {
-        if (numeroOcupantes < 1) {
+        if (numeroOcupantes < 1 || numeroOcupantes > 5) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
         }
         this.numeroOcupantes = numeroOcupantes;
     }
+    
+    /**
+     * Indica que el vehiculo es electrico
+     */
 	@Override
 	public boolean esElectrico() {
 		return true;
 	}
 	
 	/**
-	 * Calcula la fianza que hay que pagar sumandole a la fianza inicial el porcentaje 
-	 * correstpondiente a este tipo de vehiculo
+	 * Hereda de Vehiculo y calcula la fianza que hay que pagar sumandole a la fianza 
+	 * inicial el porcentaje correstpondiente a este tipo de vehiculo
 	 * @param fianza la cantidad impuesta por EcoRiderSharing
 	 * @return la fianza a pagar
 	 */ 
@@ -84,7 +104,13 @@ public class ElectricCar extends ElectricVehicle{
         }
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
 	}
-
+	
+	/**
+	 * Hereda de Vehiculo y calcula el alquiler que hay que pagar sumandole a la tasa 
+	 * inicial el coste de recarga correspondiente a este tipo de vehiculo
+	 * @param alquiler la cantidad impuesta por EcoRiderSharing
+	 * @return la tasa a pagar
+	 */ 
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
 		double costeRecarga = 0;
@@ -92,17 +118,20 @@ public class ElectricCar extends ElectricVehicle{
 		return alquiler;
 	}
 	
+	/**
+	 * Crea un String con los datos de un coche electrico
+	 */
 	@Override
 	public String toString() {
 		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
 	+ consumoMedio100KmKW + " kw";
 	}
 	
-	@Override
-	public ElectricCar clone() {
-	    return null;
-	}
-	
+	/**
+	 * Verifica si otro objeto es igual a este
+	 * @param obj Un objeto cualquiera
+	 * @return true si el objeto es el mismo
+	 */
 	@Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -116,4 +145,13 @@ public class ElectricCar extends ElectricVehicle{
         }
         return true;
     }
+	
+	/**
+	 * Clone un objeto coche electrico
+	 * @return un objeto ElectricCar identico al original
+	 */
+	@Override
+	public ElectricCar clone() {
+	    return null;
+	}
 }

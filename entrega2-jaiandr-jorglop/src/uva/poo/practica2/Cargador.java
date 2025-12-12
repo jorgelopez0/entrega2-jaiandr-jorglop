@@ -106,18 +106,35 @@ public abstract class Cargador {
 	}
 	
 	/**
-	 * Devuelve el tipo de cargador del cargador
-	 * @return el tipo de cargador del cargador
-	 *
-	public TipoCargador getTipo() {
-		return tipo;
-	}
-
+     * Crea y devuelve una copia exacta de este objeto Vehiculo.
+     * @return Una instancia clonada de Vehiculo.
+     */
+	@Override
+	public abstract Cargador clone();
 	/**
-	 * Modifica el tipo de cargador del cargador
-	 * @param tipo de cargador del cargador (RAPIDO o SEMIRRAPIDO)
-	 *
-	public void setTipo(TipoCargador tipo) {
-		this.tipo = tipo;
-	}*/
+     * Devuelve una representación en texto del cargador con sus caracteristicas
+     * @return String con ID, tipo de corriente, potencia y tarifa
+     */
+    @Override
+    public String toString() {
+        return "Cargador [ID=" + id + 
+               ", Corriente=" + corriente + 
+               ", Potencia=" + potenciaRecarga + " kW" + 
+               ", Tarifa=" + tarifaPorKWh + " €"; 
+    }
+	
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        Cargador otro = (Cargador) obj;
+        return java.util.Objects.equals(this.id, otro.id);
+        }
 }

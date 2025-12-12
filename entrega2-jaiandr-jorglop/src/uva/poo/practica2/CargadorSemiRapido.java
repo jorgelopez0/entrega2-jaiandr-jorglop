@@ -19,4 +19,12 @@ public class CargadorSemiRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores semirapidos es siempre menor o igual a 22 kw y mayor o igual que 3.7 kw");
 		}
 	}
+	//TODO: equals, clone y toString
+
+	@Override
+	public Cargador clone() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

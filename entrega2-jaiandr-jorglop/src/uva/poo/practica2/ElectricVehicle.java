@@ -49,5 +49,22 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public String toString() {
 		return super.toString() + " Porcentaje de Bateria actual" + porcentajeCargaBateria;
 	}
-	//TODO: equals, clone
+	@Override
+	public ElectricCar clone() {
+	    return null;
+	}
+	
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        return true;
+    }
 }

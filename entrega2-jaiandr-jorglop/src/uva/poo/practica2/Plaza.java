@@ -1,4 +1,8 @@
 package uva.poo.practica2;
+
+import java.util.ArrayList;
+import java.util.Objects;
+
 /**
  * Representa una plaza dentro del aparcamiento.
  * @author jaiandr, jorglop.
@@ -146,6 +150,27 @@ public abstract class Plaza implements Cloneable{
 	}
 	@Override
     public Plaza clone() {
-		return null;
-	};
+		Plaza copia = null;
+		try {
+			copia =(Plaza) super.clone();
+			
+		}catch(CloneNotSupportedException e){
+			//No sucede si la clase no es cloneable
+		}
+		return copia;
+	}
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if(obj == null) {
+			return false;
+		}
+		if(!(obj instanceof Plaza)) {
+			return false;
+		}
+		Plaza otra = (Plaza) obj;
+		return Objects.equals(this.estado, otra.estado);
+	}
 }

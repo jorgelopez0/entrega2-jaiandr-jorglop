@@ -30,6 +30,7 @@ public class EcoRiderParkingTest {
     private static final double DISTANCIA_ESPERADA_MTS = 8000;
     private TarjetaMonedero tarjetaConSaldo;
     private TarjetaMonedero tarjetaSinSaldo;
+    private Vehiculo vehiculo;
     private double fianza;
     private double tasaAlquiler;
 
@@ -328,27 +329,27 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testDevolverVehiculoPlazaOcupada() {
-        assertTrue(aparcamiento.devolverVehiculo("P1", tarjetaConSaldo));           
+        assertTrue(aparcamiento.devolverVehiculo("P1", tarjetaConSaldo, vehiculo));           
     }
     
     @Test
     public void testDevolverVehiculoPlazaInoperativa() {
-        assertFalse(aparcamiento.devolverVehiculo("P2", tarjetaConSaldo));
+        assertFalse(aparcamiento.devolverVehiculo("P2", tarjetaConSaldo, vehiculo));
     }
     
     @Test
     public void testDevolverVehiculoPlazaDisponible() {
-        assertFalse(aparcamiento.devolverVehiculo("P4", tarjetaConSaldo));
+        assertFalse(aparcamiento.devolverVehiculo("P4", tarjetaConSaldo, vehiculo));
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testDevolverVehiculoNulo() {
-        aparcamiento.devolverVehiculo(null, tarjetaConSaldo);
+        aparcamiento.devolverVehiculo(null, tarjetaConSaldo, vehiculo);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testDevolverVehiculoVacio() {
-    	aparcamiento.devolverVehiculo("",tarjetaConSaldo);
+    	aparcamiento.devolverVehiculo("",tarjetaConSaldo, vehiculo);
     }
     
     @Test

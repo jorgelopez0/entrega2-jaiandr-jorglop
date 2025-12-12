@@ -26,11 +26,6 @@ public class ElectricCar extends ElectricVehicle{
 		super.setKmAutonomia(calcularAutonomia());
 	}
 	
-	public ElectricCar(ElectricCar original) {
-		super(original);
-		this.capacidadBateriaKW = original.capacidadBateriaKW;
-		this.consumoMedio100KmKW = original.consumoMedio100KmKW;
-	}
 
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
@@ -71,7 +66,7 @@ public class ElectricCar extends ElectricVehicle{
 	 */ 
 	@Override
 	public double getFianzaAPagar(double fianza) {
-		fianza += fianza*0.05; //Averiguar como hacer lo de los ocupantes
+		fianza += (fianza*0.05)*numeroOcupantes; 
 		return fianza;
 	}
 	
@@ -105,7 +100,7 @@ public class ElectricCar extends ElectricVehicle{
 	
 	@Override
 	public ElectricCar clone() {
-	    return new ElectricCar(this);
+	    return null;
 	}
 	
 	@Override

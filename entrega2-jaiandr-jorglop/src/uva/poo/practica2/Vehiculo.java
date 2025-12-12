@@ -44,22 +44,7 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
-	/**
-	 * Crea un clon del Vehiculo
-	 * @param original
-	 */
-	public Vehiculo(Vehiculo original) {
-		if(original == null) {
-			throw new IllegalArgumentException("El objeto no puede ser nulo.");
-		}
-		this.id = original.id;
-		this.kmAutonomia = original.kmAutonomia;
-		this.kmPorAlquiler = original.kmPorAlquiler;
-		this.kmTotales = original.kmTotales;
-		this.marca = original.marca;
-		this.modelo = original.modelo;
-		this.matricula = original.matricula;
-	}
+	
 	
 	protected void setKmAutonomia(double kmAutonomia) {
 		this.kmAutonomia = kmAutonomia;

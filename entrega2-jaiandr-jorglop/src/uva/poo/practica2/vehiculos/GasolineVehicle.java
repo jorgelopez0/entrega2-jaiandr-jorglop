@@ -1,4 +1,4 @@
-package uva.poo.practica2;
+package uva.poo.practica2.vehiculos;
 
 import java.util.Objects;
 

@@ -74,7 +74,7 @@ public class EcoRiderCity {
 			throw new IllegalArgumentException("La fianza no puede ser ni 0 ni menor que 0");
 		}
 		this.fianza = fianza;
-		for(int i = 0; i <= aparcamientos.size(); i++) {
+		for(int i = 0; i < aparcamientos.size(); i++) {
 			aparcamientos.get(i).setFianzaAparcamiento(fianza);
 		}
 	}

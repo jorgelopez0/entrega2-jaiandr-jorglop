@@ -1,4 +1,5 @@
-package uva.poo.practica2;
+package uva.poo.practica2.vehiculos;
+
 /**
  * Representa una Moto Electrica
  * @author jaiandr, jorglop.
@@ -75,6 +76,6 @@ public class ElectricMoto extends ElectricVehicle{
 	
 	@Override
 	public ElectricMoto clone() {
-	    return null;
+	    return (ElectricMoto) super.clone();
 	}
 }

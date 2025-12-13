@@ -4,6 +4,13 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import fabricante.externo.tarjetas.TarjetaMonedero;
+import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.CargadorSemiRapido;
+import uva.poo.practica2.plazas.EstadoPlaza;
+import uva.poo.practica2.plazas.Plaza;
+import uva.poo.practica2.plazas.PlazaConCargador;
+import uva.poo.practica2.plazas.PlazaSinCargador;
+import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
  *Representa un aparcamiento dentro de una ciudad

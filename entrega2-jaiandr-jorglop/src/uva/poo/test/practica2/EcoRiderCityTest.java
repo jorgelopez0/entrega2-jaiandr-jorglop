@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 
 
 import uva.poo.practica2.*;
+import uva.poo.practica2.plazas.Plaza;
 
 import java.util.ArrayList;
 

@@ -1,4 +1,4 @@
-package uva.poo.practica2;
+package uva.poo.practica2.cargadores;
 
 import java.util.ArrayList;
 
@@ -25,7 +25,7 @@ public abstract class Cargador {
 	 * @throws si la tarifa por kwH es menor o igual a 0
 	 */
 	public Cargador(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh) {
-		if(id == null || id.trim().isEmpty()) {
+		if(id == null || id.isEmpty()) {
 			throw new IllegalArgumentException("El ID del cargador no puede ser nulo o vacio.");
 		}
 		if(potenciaRecarga <= 0) {
@@ -54,7 +54,7 @@ public abstract class Cargador {
 	 * @throws IllegalArgumentException si el id es nulo o vacio
 	 */
 	public void setId(String id) {
-		if(id == null || id.trim().isEmpty()) {
+		if(id == null || id.isEmpty()) {
 			throw new IllegalArgumentException("El ID del cargador no puede ser nulo o vacio.");
 		}
 		this.id = id;

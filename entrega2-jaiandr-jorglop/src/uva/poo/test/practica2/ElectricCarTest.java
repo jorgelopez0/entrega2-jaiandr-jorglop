@@ -4,6 +4,7 @@ import static org.junit.Assert.*;
 import org.junit.Test;
 
 import uva.poo.practica2.*;
+import uva.poo.practica2.vehiculos.ElectricCar;
 
 public class ElectricCarTest {
 

@@ -1,4 +1,4 @@
-package uva.poo.practica2;
+package uva.poo.practica2.plazas;
 /**
  * Representa los estados de una unica
  * plaza de un parking.

@@ -1,4 +1,7 @@
-package uva.poo.practica2;
+package uva.poo.practica2.plazas;
+
+import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
  * Representa una plaza con cargador

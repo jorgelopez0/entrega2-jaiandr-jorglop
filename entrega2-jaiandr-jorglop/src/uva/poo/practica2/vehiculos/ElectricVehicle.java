@@ -1,4 +1,5 @@
-package uva.poo.practica2;
+package uva.poo.practica2.vehiculos;
+
 /**
  * Representa un vehiculo electrico Coche o Moto
  * @author jaiandr, jorglop.
@@ -50,8 +51,8 @@ public abstract class ElectricVehicle extends Vehiculo {
 		return super.toString() + " Porcentaje de Bateria actual" + porcentajeCargaBateria;
 	}
 	@Override
-	public ElectricCar clone() {
-	    return (ElectricCar) super.clone();
+	public ElectricVehicle clone() {
+	    return (ElectricVehicle) super.clone();
 	}
 	
 	@Override

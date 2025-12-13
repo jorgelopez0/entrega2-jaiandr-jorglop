@@ -12,6 +12,10 @@ import java.util.ArrayList;
 import org.junit.Before;
 
 import uva.poo.practica2.*;
+import uva.poo.practica2.plazas.EstadoPlaza;
+import uva.poo.practica2.plazas.Plaza;
+import uva.poo.practica2.plazas.PlazaSinCargador;
+import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
  * Test unitario de la clase EcoRiderParkingTest.

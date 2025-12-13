@@ -1,4 +1,5 @@
-package uva.poo.practica2;
+package uva.poo.practica2.cargadores;
+
 /**
  * Representa un cargador de carga rapida
  * @author jaiandr, jorglop.

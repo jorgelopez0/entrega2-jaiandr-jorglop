@@ -5,10 +5,10 @@ import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-import uva.poo.practica2.EstadoPlaza;
-import uva.poo.practica2.Plaza;
-import uva.poo.practica2.PlazaSinCargador;
-import uva.poo.practica2.PlazaConCargador;
+import uva.poo.practica2.plazas.EstadoPlaza;
+import uva.poo.practica2.plazas.Plaza;
+import uva.poo.practica2.plazas.PlazaConCargador;
+import uva.poo.practica2.plazas.PlazaSinCargador;
 /**
  * Test unitario de la clase PlazaTest.
  * @author jaiandr, jorglop.

@@ -7,6 +7,9 @@ import java.util.ArrayList;
 import  org.junit.Test;
 
 import uva.poo.practica2.*;
+import uva.poo.practica2.vehiculos.ElectricCar;
+import uva.poo.practica2.vehiculos.GasolineVehicle;
+import uva.poo.practica2.vehiculos.Vehiculo;
 
 public class VehiculoTest {
 

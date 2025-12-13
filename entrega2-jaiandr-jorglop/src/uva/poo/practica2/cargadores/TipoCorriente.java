@@ -1,4 +1,4 @@
-package uva.poo.practica2;
+package uva.poo.practica2.cargadores;
 /**
  * Representa el tipo de corriente utilizados
  * por los cargadores de los vehiculos electricos

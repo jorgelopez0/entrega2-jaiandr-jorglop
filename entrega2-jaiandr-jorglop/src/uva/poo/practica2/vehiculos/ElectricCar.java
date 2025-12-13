@@ -22,6 +22,7 @@ public class ElectricCar extends ElectricVehicle{
 		}
 		this.capacidadBateriaKW = capacidadBateriaKW; 
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
+		this.numeroOcupantes = 5;
 		// Potencia de recarga con corriente continua: 100kwH y alterna: inferior a 9kwH
 		
 		super.setKmAutonomia(calcularAutonomia());
@@ -34,15 +35,7 @@ public class ElectricCar extends ElectricVehicle{
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
 	}
-
-	/**
-	 * Modifica la capacidad de la bateria en kw
-	 * @param capacidadBateriaKW
-	 */
-	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
-		this.capacidadBateriaKW = capacidadBateriaKW;
-	}
-
+	
 	/**
 	 * Devuelve el consumo medio cada 100 km en kw
 	 * @return el consumo medio cada 100 km en kw
@@ -50,12 +43,32 @@ public class ElectricCar extends ElectricVehicle{
 	public double getConsumoMedio100KmKW() {
 		return consumoMedio100KmKW;
 	}
+	
+	public double getTarifaEuroKWh() {
+		return 0.0;
+	}
+
+	/**
+	 * Modifica la capacidad de la bateria en kw
+	 * @param capacidadBateriaKW
+	 * @throws IllegalArgumentException si la capacidad de la bateria de los coches no esta entre 30 y 65 kw
+	 */
+	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
+		if(capacidadBateriaKW < 30 || capacidadBateriaKW > 65) {
+			throw new IllegalArgumentException("La capacidad de la bateria de los coches esta entre 30 y 65 kw");
+		}
+		this.capacidadBateriaKW = capacidadBateriaKW;
+	}
 
 	/**
 	 * Modifica el consumo medio cada 100 km en kw
 	 * @param consumoMedio100KmKW
+	 * @throws IllegalArgumentException si el consumo medio no puede ser menor o igual a 0
 	 */
 	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
+		if(consumoMedio100KmKW <= 0) {
+			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
+		}
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 	}
 	

@@ -1,9 +1,10 @@
 package uva.poo.test.practica2;
 
 import static org.junit.Assert.*;
+
+import org.junit.Before;
 import org.junit.Test;
 
-import uva.poo.practica2.*;
 import uva.poo.practica2.vehiculos.ElectricCar;
 
 public class ElectricCarTest {
@@ -18,9 +19,16 @@ public class ElectricCarTest {
     private static final double CAPACIDAD_VALIDA = 40.0;     // Entre 30 y 65
     private static final double CONSUMO_VALIDO = 0.2;       // Mayor que 0
     private static final double FIANZA_BASE = 100.0;
+    private ElectricCar coche;
 
   //-------------------------Tests de constructor--------------------------------------
     
+    @Before
+    public void setUp() {
+    	 coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                 KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                 CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+    }
     @Test
     public void testConstructorValido() {
         ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
@@ -82,21 +90,58 @@ public class ElectricCarTest {
     
   //-------------------------Tests de getters--------------------------------------
     
+    @Test
     public void testgetCapacidadBateriaKW() {
-    	 ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                 KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
-                 CAPACIDAD_VALIDA, CONSUMO_VALIDO);
-    	 assertEquals(CAPACIDAD_VALIDA, coche.getCapacidadBateriaKW(), 0.001);
+    	assertEquals(CAPACIDAD_VALIDA, coche.getCapacidadBateriaKW(), 0.001);
     }
     
+    @Test
     public void testConsumoMedio100KmKW() {
-   	 ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
-                CAPACIDAD_VALIDA, CONSUMO_VALIDO);
-   	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
-   }
+    	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
+    }
     
   //-------------------------Tests de setCapacidad--------------------------------------
+    @Test
+    public void testsetCapacidadBateriaKW() {
+    	coche.setCapacidadBateriaKW(41.0);
+    	assertEquals(41.0, coche.getCapacidadBateriaKW(), 0.001);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetCapacidadBateriaKWFueradeLimiteInferior() {
+    	coche.setCapacidadBateriaKW(29.9);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetCapacidadBateriaKWFueradeLimiteSuperior() {
+    	coche.setCapacidadBateriaKW(65.1);
+    }
+    
+  //-------------------------Tests de setConsumoMedio--------------------------------------
+    
+    @Test
+    public void testsetConsumoMedio100KmKW() {
+    	coche.setConsumoMedio100KmKW(41.0);
+    	assertEquals(41.0, coche.getConsumoMedio100KmKW(), 0.001);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetConsumoMedioKWNegativo() {
+    	coche.setConsumoMedio100KmKW(-10);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetConsumoMedioKWCero() {
+    	coche.setConsumoMedio100KmKW(0);
+    }
+    
+  //-------------------------Tests de setNumeroOcupantes----------------------------------------
+    
+    @Test
+    public void testsetNumeroOcupantes() {
+    	coche.setNumeroOcupantes(3);
+    	assertEquals(3, coche.getConsumoMedio100KmKW(), 0.001);
+    }
 
   //-------------------------Tests de Calcular autonomia--------------------------------------
 
@@ -110,7 +155,7 @@ public class ElectricCarTest {
         assertEquals(10000.0, car.calcularAutonomia(), 0.001);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test (expected = IllegalArgumentException.class)
     public void testCalcularAutonomiaFalloPorConsumoNegativo() {
         ElectricCar car = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
                                         KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 

@@ -15,7 +15,7 @@ import uva.poo.practica2.*;
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaSinCargador;
-import uva.poo.practica2.vehiculos.Vehiculo;
+import uva.poo.practica2.vehiculos.*;
 
 /**
  * Test unitario de la clase EcoRiderParkingTest.
@@ -35,6 +35,7 @@ public class EcoRiderParkingTest {
     private TarjetaMonedero tarjetaConSaldo;
     private TarjetaMonedero tarjetaSinSaldo;
     private Vehiculo vehiculo;
+    private Vehiculo vehiculo2;
     private double fianza;
     private double tasaAlquiler;
 
@@ -47,7 +48,7 @@ public class EcoRiderParkingTest {
         String nombreAparcamiento = "Nombre";
         String direccionAparcamiento = "Direccion";
         int bloqueExpansion = 3;
-        int plazasInicialesSC = 5;
+        int plazasInicialesSC = 6;
         int plazasInicialesCC = 5;
         fianza = 50.0;
         tasaAlquiler = 100.0;
@@ -61,13 +62,22 @@ public class EcoRiderParkingTest {
         Plaza p1 = aparcamiento.getPlazas().get(0); 
         Plaza p2 = aparcamiento.getPlazas().get(1); 
         Plaza p3 = aparcamiento.getPlazas().get(2); 
-
+        Plaza p4 = aparcamiento.getPlazas().get(3); 
+        Plaza p5 = aparcamiento.getPlazas().get(4);
+        
+        vehiculo = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
+        vehiculo2 = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
+        
+        p1.setVehiculoAparcado(vehiculo);
         p1.setOcupada(); 
         p2.setInoperativa();
+        p3.setVehiculoAparcado(vehiculo2);
         p3.setReservada();
-
+        p4.setOcupada();
+        p5.setReservada();
     }
     
+    //-----------------Test del constructor---------------------------------------------
     @Test
     public void testParkingValido() {
     	EcoRiderParking parking = new EcoRiderParking("ID","Nombre","Direccion",coords1,5, 10, 10, fianza, tasaAlquiler);
@@ -77,7 +87,7 @@ public class EcoRiderParkingTest {
     	assertEquals("Direccion", parking.getDireccion());
     	assertEquals(coords1, parking.getCoordenadas());
     	assertEquals(5, parking.getBloqueExpansion());
-    	assertEquals(10, parking.getTotalPlazas());
+    	assertEquals(20, parking.getTotalPlazas());
     	assertEquals(fianza, parking.getFianza(),0.0001);
     	assertEquals(tasaAlquiler, parking.getTasaAlquiler(),0.0001);
     	
@@ -137,6 +147,7 @@ public class EcoRiderParkingTest {
     	new EcoRiderParking("A001", "Nombre", "Direccion", coords1, 3, 5, -10, fianza, tasaAlquiler);
     }
     
+    //---------------------Test getters-------------------------------------------------------
     @Test
     public void testgetId() {
     	assertEquals("A001", aparcamiento.getId());
@@ -164,23 +175,23 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testgetTotalPlazas() {
-    	assertEquals(5, aparcamiento.getTotalPlazas());
+    	assertEquals(11, aparcamiento.getTotalPlazas());
     }
     
     @Test
     public void testgetPlazas() {
         ArrayList<Plaza> plazasDevueltas = aparcamiento.getPlazas();
-        assertEquals(5, plazasDevueltas.size()); 
+        assertEquals(11, plazasDevueltas.size()); 
     }
    
     @Test
     public void testgetOcupados() {
-    	assertEquals(1, aparcamiento.getOcupados());
+    	assertEquals(2, aparcamiento.getOcupados());
     }
      
     @Test
     public void testgetDisponibles() {
-    	assertEquals(2, aparcamiento.getDisponibles());
+    	assertEquals(6, aparcamiento.getDisponibles());
     }
     
     @Test
@@ -190,9 +201,10 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testgetReservadas() {
-    	assertEquals(1, aparcamiento.getReservadas());
+    	assertEquals(2, aparcamiento.getReservadas());
     }
 
+    //------------------------Test setNombre---------------------------------------
     @Test
     public void testsetNombre() {
     	aparcamiento.setNombre("Renombrado");
@@ -210,6 +222,7 @@ public class EcoRiderParkingTest {
     	aparcamiento.setNombre("");
     }
 
+    //------------------------Test setDireccion-------------------------------------
     @Test
     public void testsetDireccion() {
     	aparcamiento.setDireccion("Direccion");
@@ -225,7 +238,8 @@ public class EcoRiderParkingTest {
     public void testsetDireccionVacia() {
     	aparcamiento.setDireccion("");
     }
-
+    
+    //------------------------Test setBloqueExpansion-------------------------------------
     @Test
     public void testsetBloqueExpansionpositivo() {
     	aparcamiento.setBloqueExpansion(10);
@@ -236,6 +250,8 @@ public class EcoRiderParkingTest {
     public void testsetBloqueExpansionnegativo() {
     	aparcamiento.setBloqueExpansion(-10);
     }
+    
+    //-------------------Test setPlazas----------------------------------------
     
     @Test
     public void testsetPlazas() {
@@ -258,52 +274,67 @@ public class EcoRiderParkingTest {
     	aparcamiento.setPlazas(new ArrayList<Plaza>());
     }
     
-
+    //-------------------Test getEstadoPlaza----------------------------------- 
+   
     @Test
     public void testgetEstadoPlaza() {
-        assertEquals(EstadoPlaza.OCUPADA,aparcamiento.getEstadoPlaza("P1"));
-        assertEquals(EstadoPlaza.INOPERATIVA,aparcamiento.getEstadoPlaza("P2"));
-        assertEquals(EstadoPlaza.RESERVADA,aparcamiento.getEstadoPlaza("P3"));
-        assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P4"));
+        assertEquals(EstadoPlaza.OCUPADA,aparcamiento.getEstadoPlaza("P_SC1"));
+        assertEquals(EstadoPlaza.INOPERATIVA,aparcamiento.getEstadoPlaza("P_SC2"));
+        assertEquals(EstadoPlaza.RESERVADA,aparcamiento.getEstadoPlaza("P_SC3"));
+        assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC6"));
     }
     
     @Test (expected = IllegalArgumentException.class) 
-    public void testgetEstadoPlazanull() {
+    public void testgetEstadoPlazaNulo() {
     	aparcamiento.getEstadoPlaza(null);
     }
-    @Test
-    public void testgetEstadoPlazaaparcamientosinsize() {
-    	assertNull(aparcamiento.getEstadoPlaza("P-1"));
-    }
-    @Test
-    public void testdistancia() {
-    	double distanciaLejana = aparcamiento.distancia(coords2);
-    	assertEquals(DISTANCIA_ESPERADA_MTS,distanciaLejana,1000);
-    	double distanciaCero = aparcamiento.distancia(aparcamiento.getCoordenadas());
-    	assertEquals(0.0,distanciaCero,0.00);
-    }
-    @Test (expected = IllegalArgumentException.class)
-    public void testDistanciaNula() {
-    	aparcamiento.distancia(null);
+    
+    @Test (expected = IllegalArgumentException.class) 
+    public void testgetEstadoPlazaVacio() {
+    	aparcamiento.getEstadoPlaza("");
     }
     
+    @Test (expected = IllegalArgumentException.class) 
+    public void testgetEstadoPlazaIdInexistente() {
+    	aparcamiento.getEstadoPlaza("P_SC100");
+    }
+    
+    //------------------------Test setTasaAlquiler-------------------------------------
     @Test
-    public void testAlquilarVehiculoDisponible() {
-        assertTrue(aparcamiento.alquilarVehiculo("P4",tarjetaConSaldo));
-        assertEquals(EstadoPlaza.OCUPADA,aparcamiento.getEstadoPlaza("P4")); 
+    public void testsetTasaAlquiler() {
+    	aparcamiento.setTasaAlquiler(10);
+        assertEquals(10,aparcamiento.getTasaAlquiler(),0.0001); 
+    }
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void testsetTasaAlquilerNegativo() {
+    	aparcamiento.setTasaAlquiler(-10);
+    }
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void testsetTasaAlquilerCero() {
+    	aparcamiento.setTasaAlquiler(0);
+    }
+    
+    //---------------------Tests de Alquilar Vehiculo----------------------------------
+    
+    @Test
+    public void testAlquilarVehiculoEnUnaPlazaOcupada() {
+    	assertTrue(aparcamiento.alquilarVehiculo("P_SC1",tarjetaConSaldo));
+    	assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC1")); 
 
     }
     
     @Test
-    public void testAlquilarVehiculoReservado() {
-    	assertTrue(aparcamiento.alquilarVehiculo("P3",tarjetaConSaldo));
-        assertEquals(EstadoPlaza.OCUPADA,aparcamiento.getEstadoPlaza("P3"));
+    public void testAlquilarVehiculoEnUnaPlazaReservada() {
+    	assertTrue(aparcamiento.alquilarVehiculo("P_SC3",tarjetaConSaldo));
+        assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC3"));
     }
     
     @Test 
-    public void testAlquilarVehiculoInoperativo() {
-    	assertFalse(aparcamiento.alquilarVehiculo("P2",tarjetaConSaldo));
-        assertEquals(EstadoPlaza.INOPERATIVA,aparcamiento.getEstadoPlaza("P2"));
+    public void testAlquilarVehiculoEnPlazaInoperativa() {
+    	assertFalse(aparcamiento.alquilarVehiculo("P_SC2",tarjetaConSaldo));
+        assertEquals(EstadoPlaza.INOPERATIVA,aparcamiento.getEstadoPlaza("P_SC2"));
     }
     
     @Test
@@ -313,16 +344,16 @@ public class EcoRiderParkingTest {
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoTarjetaNula(){
-    	aparcamiento.alquilarVehiculo("P3",null);
+    	aparcamiento.alquilarVehiculo("P_SC3",null);
     }
     
     @Test
     public void testAlquilarVehiculoSaldoInsuficiente(){
-    	assertFalse(aparcamiento.alquilarVehiculo("P3",tarjetaSinSaldo));
+    	assertFalse(aparcamiento.alquilarVehiculo("P_SC3",tarjetaSinSaldo));
     }
     
     @Test (expected = IllegalArgumentException.class)
-    public void testAlquilarVehiculoNulo() {
+    public void testAlquilarVehiculoPlazaNula() {
     	aparcamiento.alquilarVehiculo(null,tarjetaConSaldo);
     }
    
@@ -331,20 +362,17 @@ public class EcoRiderParkingTest {
     	aparcamiento.alquilarVehiculo("",tarjetaConSaldo);
     }
     
-    @Test
-    public void testDevolverVehiculoPlazaOcupada() {
-        assertTrue(aparcamiento.devolverVehiculo("P1", tarjetaConSaldo, vehiculo));           
+    @Test 
+    public void testAlquilarVehiculoPlazaOcupadaSinVehiculo() {
+    	assertFalse(aparcamiento.alquilarVehiculo("P_SC4", tarjetaConSaldo));
     }
     
-    @Test
-    public void testDevolverVehiculoPlazaInoperativa() {
-        assertFalse(aparcamiento.devolverVehiculo("P2", tarjetaConSaldo, vehiculo));
+    @Test 
+    public void testAlquilarVehiculoPlazaReservadaSinVehiculo() {
+    	assertFalse(aparcamiento.alquilarVehiculo("P_SC5", tarjetaConSaldo));
     }
     
-    @Test
-    public void testDevolverVehiculoPlazaDisponible() {
-        assertFalse(aparcamiento.devolverVehiculo("P4", tarjetaConSaldo, vehiculo));
-    }
+    //--------------------Tests de Devolver Vehiculo-------------------------------------
     
     @Test (expected = IllegalArgumentException.class)
     public void testDevolverVehiculoNulo() {
@@ -356,18 +384,53 @@ public class EcoRiderParkingTest {
     	aparcamiento.devolverVehiculo("",tarjetaConSaldo, vehiculo);
     }
     
-    @Test
-    public void testAmpliar() {
-        int plazasIniciales = aparcamiento.getTotalPlazas(); 
-        int bloque = aparcamiento.getBloqueExpansion(); 
-        
-        aparcamiento.ampliar();
-       
-        assertEquals(plazasIniciales + bloque,aparcamiento.getTotalPlazas());     
-        assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P6"));
+    @Test (expected = IllegalArgumentException.class)
+    public void testTarjetaClienteNula() {
+    	aparcamiento.devolverVehiculo("P_SC1",null,vehiculo);
     }
     
-
+    @Test (expected = IllegalArgumentException.class)
+    public void testVehiculoNulo() {
+    	aparcamiento.devolverVehiculo("P_SC1",tarjetaConSaldo,null);
+    }
+    
+    @Test
+    public void testDevolverVehiculoPlazaOcupada() {
+        assertFalse(aparcamiento.devolverVehiculo("P_SC1", tarjetaConSaldo, vehiculo));           
+    }
+    
+    @Test
+    public void testDevolverVehiculoPlazaInoperativa() {
+        assertFalse(aparcamiento.devolverVehiculo("P_SC2", tarjetaConSaldo, vehiculo));
+    }
+    
+    @Test
+    public void testDevolverVehiculoPlazaDisponible() {
+    	assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getPlazas().get(5).getEstado());
+        assertTrue(aparcamiento.devolverVehiculo("P_SC6", tarjetaConSaldo, vehiculo));
+    }
+    
+    @Test
+    public void testDevolverVehiculoTarjetaSinSaldo() {
+    	assertFalse(aparcamiento.devolverVehiculo("P_SC6", tarjetaSinSaldo, vehiculo));
+    }
+    
+    
+ //-------------------------Tests de distancia--------------------------------------
+    
+    @Test
+    public void testdistancia() {
+    	double distanciaLejana = aparcamiento.distancia(coords2);
+    	assertEquals(DISTANCIA_ESPERADA_MTS,distanciaLejana,1000);
+    	double distanciaCero = aparcamiento.distancia(aparcamiento.getCoordenadas());
+    	assertEquals(0.0,distanciaCero,0.00);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testDistanciaNula() {
+    	aparcamiento.distancia(null);
+    }
+    
     @Test
     public void testDistanciaOtroParking() {
         EcoRiderParking aparcamiento2 = new EcoRiderParking("P002", "Nombre", "Direccion", coords2, 5, 2, 10, fianza, tasaAlquiler);      
@@ -380,5 +443,23 @@ public class EcoRiderParkingTest {
     	aparcamiento.distanciaAlAparcamientoACoordenada(null);
         
     }
+    
+  //-------------------------Tests de ampliar--------------------------------------
+    @Test
+    public void testAmpliar() {
+        int plazasIniciales = aparcamiento.getTotalPlazas(); 
+        int bloque = aparcamiento.getBloqueExpansion(); 
+        
+        aparcamiento.ampliar();
+       
+        assertEquals(plazasIniciales + bloque,aparcamiento.getTotalPlazas());     
+        assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC6"));
+    }
+    
+  //-------------------------Tests de toString--------------------------------------
+    
+  //-------------------------Tests de equals--------------------------------------
+    
+  //-------------------------Tests de clone--------------------------------------
 }
 

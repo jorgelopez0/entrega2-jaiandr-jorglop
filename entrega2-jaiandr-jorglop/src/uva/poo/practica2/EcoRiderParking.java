@@ -80,27 +80,6 @@ public class EcoRiderParking {
 		}
 	}
 	/**
-	 * Hace una copia del parking
-	 * @param original
-	 */
-	public EcoRiderParking(EcoRiderParking original) {
-		if(original == null) {
-			throw new IllegalArgumentException("El objeto no puede ser nulo.");
-		}
-		this.id = original.id;
-		this.nombre = original.nombre;
-		this.direccion = original.direccion;
-		this.coordenadas = original.coordenadas;
-		this.bloqueExpansion = original.bloqueExpansion;
-		this.fianza = original.fianza;
-		this.plazas = new ArrayList<>();
-		this.tasaAlquiler = original.tasaAlquiler;
-		for(int i = 0; i < original.plazas.size(); i++) {
-			Plaza plazaOriginal = original.plazas.get(i);
-			this.plazas.add((Plaza)plazaOriginal.clone());
-		}
-	}
-	/**
 	 * Devuelve el identificador unico del aparcamiento
 	 * @return El ID del aparcamiento
 	 */
@@ -206,8 +185,8 @@ public class EcoRiderParking {
 	 * @return Un nuevo ArrayList que contiene todas las plazas
 	 */
 	public ArrayList<Plaza> getPlazas() {
-		ArrayList<Plaza> plazas = new ArrayList<>();
-		// meter aqui todas las plazas
+		ArrayList<Plaza> plazas = new ArrayList<>(this.plazas);
+		
 		return plazas;
 	}
 	
@@ -313,16 +292,21 @@ public class EcoRiderParking {
 	/**
 	 * Modifica la tasa de alquiler relacionada al parking
 	 * @param tasaAlquiler
+	 * @throws IllegalArgumentException si la tasa es 0 o menor que 0
 	 */
 	public void setTasaAlquiler(double tasaAlquiler) {
+		if(tasaAlquiler <= 0) {
+			throw new IllegalArgumentException("La cantidad no puede ser 0 o menor que 0");
+		}
 		this.tasaAlquiler = tasaAlquiler;
 	}
 
 	/**
 	 * Intenta alquilar un vehiculo en la plaza especificada, descontando la fianza de la tarjeta del cliente
+	 * Se realiza de manera que, una plaza esta ocupada o reservada cuando hay en ella un vehiculo disponible para alquilar
 	 * @param idPlaza El identificador de la plaza donde se intenta alquilar
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
-	 * @return true si el alquiler fue exitoso (la plaza estaba DISPONIBLE o RESERVADA y el saldo es suficiente),
+	 * @return true si el alquiler fue exitoso (la plaza estaba OCUPADA o RESERVADA y el saldo es suficiente),
 	 * false en caso contrario (saldo insuficiente, plaza ocupada/inoperativa, o ID no encontrado)
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
@@ -338,13 +322,14 @@ public class EcoRiderParking {
 			Plaza plaza = plazas.get(i);
 			if(plaza.getId().equals(idPlaza)){
 				EstadoPlaza estado = plaza.getEstado();
-				if((estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.RESERVADA)&&plaza.getVehiculoAparcado() != null) {
+				if((estado == EstadoPlaza.OCUPADA || estado == EstadoPlaza.RESERVADA) && plaza.getVehiculoAparcado() != null) {
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					if (tarjetaCliente.getSaldoActual() < this.fianza) {
+					double fianza = plaza.getVehiculoAparcado().getFianzaAPagar(this.fianza);
+					if (tarjetaCliente.getSaldoActual() < fianza) {
 				        return false; 
 				    }else {
 						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
-						plaza.setOcupada();
+						plaza.setDisponible();
 						plaza.setVehiculoAparcado(null);
 						return true;
 				    }
@@ -363,6 +348,7 @@ public class EcoRiderParking {
 	 * @return true si la devolucion fue exitosa, false en caso contrario.
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
+	 * @throws IllegalArgumentException si el vehiculo es nulo
 	 */
 	public boolean devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, Vehiculo vehiculo) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
@@ -371,12 +357,14 @@ public class EcoRiderParking {
 		if (tarjetaCliente == null) {
 	        throw new IllegalArgumentException("La tarjeta del cliente no puede ser nula.");
 	    }
+		if (vehiculo == null) {
+	        throw new IllegalArgumentException("El vehiculo no puede ser nulo.");
+	    }
 		for(int i = 0; i < plazas.size(); i++) {
 			Plaza plaza = plazas.get(i);
 			if(plaza.getId().equals(idPlaza)){
 				EstadoPlaza estado = plaza.getEstado();
-				if(estado == EstadoPlaza.OCUPADA) {
-					plaza.setVehiculoAparcado(vehiculo);
+				if(estado == EstadoPlaza.DISPONIBLE) {
 					String credencialdeDescarga = "6Z1y00Nm31aA-571";
 					double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
 					if (tarjetaCliente.getSaldoActual() < alquiler) {
@@ -387,7 +375,7 @@ public class EcoRiderParking {
 				    }
 					String credencialdeCarga = "A156Bv09_1zXo894";
 					tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
-					plaza.setDisponible();
+					plaza.setVehiculoAparcado(vehiculo);
 					return true;
 				}
 			}
@@ -486,6 +474,6 @@ public class EcoRiderParking {
   
     @Override
     public EcoRiderParking clone() {
-        return new EcoRiderParking(this);
+        return null;
     }
 }

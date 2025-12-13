@@ -10,7 +10,6 @@ public class ElectricCar extends ElectricVehicle{
 	private double capacidadBateriaKW;
 	private double consumoMedio100KmKW;
 	private int numeroOcupantes;
-	private double tarifaCargadorActual = 0.0;
 
 	public ElectricCar(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
@@ -72,10 +71,11 @@ public class ElectricCar extends ElectricVehicle{
         this.numeroOcupantes = numeroOcupantes;
     }
     
+    /*
     public void setTarifaCargadorActual(double tarifa) {
         if (tarifa < 0) throw new IllegalArgumentException("La tarifa no puede ser negativa.");
         this.tarifaCargadorActual = tarifa;
-    }
+    }*/
     
     /**
      * Indica que el vehiculo es electrico

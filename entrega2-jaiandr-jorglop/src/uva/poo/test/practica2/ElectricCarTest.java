@@ -19,7 +19,7 @@ public class ElectricCarTest {
     private static final double CONSUMO_VALIDO = 0.2;       // Mayor que 0
     private static final double FIANZA_BASE = 100.0;
 
-    // --- Tests del Constructor y Validaciones ---
+  //-------------------------Tests de constructor--------------------------------------
     
     @Test
     public void testConstructorValido() {
@@ -79,8 +79,26 @@ public class ElectricCarTest {
                         KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
                         CAPACIDAD_VALIDA, 0.0);
     }
+    
+  //-------------------------Tests de getters--------------------------------------
+    
+    public void testgetCapacidadBateriaKW() {
+    	 ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                 KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                 CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+    	 assertEquals(CAPACIDAD_VALIDA, coche.getCapacidadBateriaKW(), 0.001);
+    }
+    
+    public void testConsumoMedio100KmKW() {
+   	 ElectricCar coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+   	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
+   }
+    
+  //-------------------------Tests de setCapacidad--------------------------------------
 
-    // --- Tests de Reglas de Negocio ---
+  //-------------------------Tests de Calcular autonomia--------------------------------------
 
     @Test
     public void testCalcularAutonomia() {
@@ -103,6 +121,7 @@ public class ElectricCarTest {
         car.calcularAutonomia(); 
     }
 
+  //-------------------------Tests de calcular la fianza--------------------------------------
     @Test
     public void testGetFianzaAPagar() {
         // Regla: fianza completa + 5%
@@ -115,7 +134,7 @@ public class ElectricCarTest {
         assertEquals(105.0, car.getFianzaAPagar(FIANZA_BASE), 0.001);
     }
     
-    // --- Tests de Métodos de POO ---
+  //-------------------------Tests de toString--------------------------------------
 
     @Test
     public void testToString() {
@@ -137,6 +156,7 @@ public class ElectricCarTest {
         assertTrue(result.contains("Consumo medio cada 100 km: 0.35 kw"));
     }
 
+  //-------------------------Tests de clone--------------------------------------
     @Test
     public void testClone() {
         ElectricCar original = new ElectricCar("ID_ORIGINAL", "Kia", "EV6", "CLO-N01", 100.0, 90.0, 45.0, 0.4);
@@ -164,4 +184,6 @@ public class ElectricCarTest {
         // 4. Copia de Atributos Propios (ElectricCar)
         assertEquals(original.getCapacidadBateriaKW(), clonado.getCapacidadBateriaKW(), 0.001);
     }
+    
+  //-------------------------Tests de equals--------------------------------------
 }

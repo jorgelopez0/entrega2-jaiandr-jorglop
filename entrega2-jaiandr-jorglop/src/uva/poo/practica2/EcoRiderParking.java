@@ -311,33 +311,29 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 */
-	public boolean alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
+	public void alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");
 		}
 		if (tarjetaCliente == null) {
 	        throw new IllegalArgumentException("La tarjeta del cliente no puede ser nula.");
 	    }
-		for(int i = 0; i < plazas.size(); i++) {
-			Plaza plaza = plazas.get(i);
-			if(plaza.getId().equals(idPlaza)){
-				EstadoPlaza estado = plaza.getEstado();
-				if((estado == EstadoPlaza.OCUPADA || estado == EstadoPlaza.RESERVADA) && plaza.getVehiculoAparcado() != null) {
-					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					double fianza = plaza.getVehiculoAparcado().getFianzaAPagar(this.fianza);
-					if (tarjetaCliente.getSaldoActual() < fianza) {
-				        return false; 
-				    }else {
-						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
-						plaza.setDisponible();
-						plaza.setVehiculoAparcado(null);
-						return true;
-				    }
-				
-				}
-			}
+		Plaza plaza = buscaPlaza(idPlaza);
+		EstadoPlaza estado = plaza.getEstado();
+		if((estado == EstadoPlaza.OCUPADA || estado == EstadoPlaza.RESERVADA) && plaza.getVehiculoAparcado() != null) {
+			String credencialdeDescarga = "6Z1y00Nm31aA-571";
+			double fianza = plaza.getVehiculoAparcado().getFianzaAPagar(this.fianza);
+			if (tarjetaCliente.getSaldoActual() < fianza) {
+				throw new IllegalArgumentException("Saldo insuficiente");
+		    }else {
+				tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
+				plaza.setDisponible();
+				plaza.setVehiculoAparcado(null);
+		    }
+		}else {
+			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar el alquiler");
 		}
-		return false;	
+		
 	}
 	
 	/**
@@ -349,8 +345,10 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 * @throws IllegalArgumentException si el vehiculo es nulo
+	 * @throws IllegalArgumentException si el saldo  es insuficiente
+	 * @throws IllegalArgumentException si la plaza no cumple las condiciones para efectuar la devolucion
 	 */
-	public boolean devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, Vehiculo vehiculo) {
+	public void devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, Vehiculo vehiculo) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");
 		}
@@ -360,27 +358,39 @@ public class EcoRiderParking {
 		if (vehiculo == null) {
 	        throw new IllegalArgumentException("El vehiculo no puede ser nulo.");
 	    }
+		Plaza plaza = buscaPlaza(idPlaza);
+		EstadoPlaza estado = plaza.getEstado();
+		if(estado == EstadoPlaza.DISPONIBLE && ((vehiculo.esElectrico()&& plaza.tieneCargador()) || (!vehiculo.esElectrico()))) {
+			String credencialdeDescarga = "6Z1y00Nm31aA-571";
+			double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
+			if (tarjetaCliente.getSaldoActual() < alquiler) {
+		        throw new IllegalArgumentException("Saldo insuficiente");
+		    }else {
+				tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
+				plaza.setOcupada();
+		    }
+			String credencialdeCarga = "A156Bv09_1zXo894";
+			tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
+			plaza.setVehiculoAparcado(vehiculo);
+		}else {
+			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
+		}
+	}
+	
+	/**
+	 * Busca en el array de plazas una que corresponda con la entrada
+	 * @param idPlaza plaza para encontrar
+	 * @return el objeto Plaza si lo encuentra
+	 * @throws IllegalArgumentException si el id no corresponde a ninguna plaza existente
+	 */
+	public Plaza buscaPlaza(String idPlaza) {
 		for(int i = 0; i < plazas.size(); i++) {
 			Plaza plaza = plazas.get(i);
 			if(plaza.getId().equals(idPlaza)){
-				EstadoPlaza estado = plaza.getEstado();
-				if(estado == EstadoPlaza.DISPONIBLE) {
-					String credencialdeDescarga = "6Z1y00Nm31aA-571";
-					double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
-					if (tarjetaCliente.getSaldoActual() < alquiler) {
-				        return false; 
-				    }else {
-						tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
-						plaza.setOcupada();
-				    }
-					String credencialdeCarga = "A156Bv09_1zXo894";
-					tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
-					plaza.setVehiculoAparcado(vehiculo);
-					return true;
-				}
+				return plaza;
 			}
 		}
-		return false;
+		throw new IllegalArgumentException("El id no corresponde a ninguna plaza existente");
 	}
 	
 	/**

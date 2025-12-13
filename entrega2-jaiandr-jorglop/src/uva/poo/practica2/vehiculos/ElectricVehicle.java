@@ -7,10 +7,8 @@ package uva.poo.practica2.vehiculos;
  */
 public abstract class ElectricVehicle extends Vehiculo {
 	
-	public static final double IMPORTE_POR_KW_DE_CONTINUA = 0;
-	public static final double IMPORTE_POR_KW_DE_ALTERNA = 0;
 	private double porcentajeCargaBateria;
-	
+	private double tarifaCargadorActual;
 	/**
 	 * Construye un vehiculo electrico ya sea coche o moto
 	 * @param id
@@ -36,8 +34,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public boolean esElectrico() {
 	    return true;
 	}
-	
-
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual
 	 * @return el porcentaje de carga de la bateria actual
@@ -46,6 +42,16 @@ public abstract class ElectricVehicle extends Vehiculo {
 		return porcentajeCargaBateria;
 	}
 	
+	public double getTarifaEuroKwh() {
+        return this.tarifaCargadorActual;
+    }
+	
+	public void setTarifaCargadorActual(double tarifa) {
+        if(tarifa < 0) {
+            throw new IllegalArgumentException("La tarifa no puede ser negativa.");
+        }
+        this.tarifaCargadorActual = tarifa;
+    }
 	@Override
 	public String toString() {
 		return super.toString() + " Porcentaje de Bateria actual" + porcentajeCargaBateria;

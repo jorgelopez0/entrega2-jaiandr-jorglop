@@ -26,8 +26,6 @@ public class CoordenadasTest {
 			assertEquals(-4.724722, coordenada.getLongitudGD(), ERROR_ADMISIBLE);
 			assertEquals(41.655278, coordenada.getLatitudGD(), ERROR_ADMISIBLE);
 		}
-
-		// --- Tests de Excepciones para Constructor GD (Latitud y Longitud) ---
 		
 		@Test(expected = IllegalArgumentException.class)
 		public void testConstructorGDInvalidoLatitudMayor() {
@@ -92,9 +90,6 @@ public class CoordenadasTest {
 			new Coordenadas("-190, 0, 0, E", "100, 0, 0, N");
 		}
 
-		// -----------------------------------------------------------------
-		// 3. Tests para Getters y Setters
-		// -----------------------------------------------------------------
 
 		// ------------------------ Tests Getters --------------------------
 		

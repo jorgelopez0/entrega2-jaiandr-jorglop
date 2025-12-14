@@ -82,7 +82,7 @@ public class ElectricCar extends ElectricVehicle{
      * @throws IllegalArgumentException si es menor que 1 o mayor que 5 (maximo en un coche)
      */
     public void setNumeroOcupantes(int numeroOcupantes) {
-        if (numeroOcupantes < 1 || numeroOcupantes > 5) {
+        if (numeroOcupantes < 1 || numeroOcupantes > 2) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
         }
         this.numeroOcupantes = numeroOcupantes;

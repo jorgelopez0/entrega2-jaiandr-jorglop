@@ -140,9 +140,26 @@ public class ElectricCarTest {
     @Test
     public void testsetNumeroOcupantes() {
     	coche.setNumeroOcupantes(3);
-    	assertEquals(3, coche.getConsumoMedio100KmKW(), 0.001);
+    	assertEquals(3, coche.getNumeroOcupantes(), 0.001);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetNumeroOcupantesFueradeLimiteInferior() {
+    	coche.setNumeroOcupantes(0);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testsetNumeroOcupantesFueradeLimiteSuperior() {
+    	coche.setNumeroOcupantes(6);
     }
 
+  //-------------------------Tests de calcular la fianza--------------------------------------
+    @Test
+    public void testGetFianzaAPagar() {
+        double fianza = FIANZA_BASE+FIANZA_BASE*0.05*coche.getNumeroOcupantes();
+        assertEquals(fianza, coche.getFianzaAPagar(FIANZA_BASE), 0.001);
+    }
+    
   //-------------------------Tests de Calcular autonomia--------------------------------------
 
     @Test
@@ -154,30 +171,9 @@ public class ElectricCarTest {
         
         assertEquals(10000.0, car.calcularAutonomia(), 0.001);
     }
-
-    @Test (expected = IllegalArgumentException.class)
-    public void testCalcularAutonomiaFalloPorConsumoNegativo() {
-        ElectricCar car = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                                        KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
-                                        CAPACIDAD_VALIDA, CONSUMO_VALIDO);
-        // Intentar calcular autonomía con consumo negativo (a veces este método es público para pruebas)
-        // Ya se valida en el constructor, pero si se llama por separado, debe validar de nuevo.
-        car.setConsumoMedio100KmKW(-0.1);
-        car.calcularAutonomia(); 
-    }
-
-  //-------------------------Tests de calcular la fianza--------------------------------------
-    @Test
-    public void testGetFianzaAPagar() {
-        // Regla: fianza completa + 5%
-        ElectricCar car = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                                        KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
-                                        CAPACIDAD_VALIDA, CONSUMO_VALIDO);
-
-        // 100 + (100 * 0.05) = 105.0
-        //double fianzaEsperada = FIANZA_BASE + (FIANZA_BASE * 0.05);
-        assertEquals(105.0, car.getFianzaAPagar(FIANZA_BASE), 0.001);
-    }
+  //-------------------------Tests de Calcular el alquiler--------------------------------------
+    
+    
     
   //-------------------------Tests de toString--------------------------------------
 

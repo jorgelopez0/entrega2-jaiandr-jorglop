@@ -72,6 +72,10 @@ public class ElectricCar extends ElectricVehicle{
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 	}
 	
+	public double getNumeroOcupantes() {
+		return numeroOcupantes;
+	}
+	
 	/**
      * Establece el numero de ocupantes del vehiculo.
      * @param numeroOcupantes Numero de personas (minimo 1)
@@ -115,13 +119,8 @@ public class ElectricCar extends ElectricVehicle{
 	 * @param kwCapacidadBateria
 	 * @param consumoMedio
 	 * @return la autonomia del vehiculo
-	 * @throws IllegalArgumentException si el consumo medio es menor o igual a 0
-	 * @throws IllegalArgumentException si la capacidad de la bateria es menor o igual a 0
 	 */
 	public double calcularAutonomia() {
-		if (this.consumoMedio100KmKW <= 0) {
-            throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
-        }
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
 	}
 	

@@ -6,12 +6,13 @@ import java.util.ArrayList;
 
 import  org.junit.Test;
 
-import uva.poo.practica2.*;
 import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 public class VehiculoTest {
+	
+	//------------------------------Test constructor-----------------------------------------------
 
 	@Test
 	public void vehiculoValido() {
@@ -70,7 +71,7 @@ public class VehiculoTest {
 		new GasolineVehicle("id","marca","modelo","matricula",-100000,7);
     }
 	
-	// Tests de getters y setters
+	//------------------------------Test getters-----------------------------------------------
 	
 	@Test
 	public void getIdTest() {
@@ -128,6 +129,8 @@ public class VehiculoTest {
         assertEquals(1, vehiculo.getKmPorAlquiler().size()); // El original no debe cambiar
 	}
 	
+	//------------------------------Test nuevo alquiler-----------------------------------------------
+	
 	@Test
 	public void nuevoAlquilerTest() {
 		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "matricula", 100000, 7);
@@ -153,6 +156,8 @@ public class VehiculoTest {
 		assertEquals(50.0, vehiculo.getKmPorAlquiler().get(1), 0.001);
 	}
 	
+	//------------------------------Test setKmTotales-----------------------------------------------
+	
 	@Test
 	public void setKmTotalesTest() {
 		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
@@ -172,6 +177,7 @@ public class VehiculoTest {
 		vehiculo.setKmTotales(90000);
 	}
 	
+	//------------------------------Test toString-----------------------------------------------
 	@Test
     public void testToString() {
         Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,7.0);
@@ -179,12 +185,10 @@ public class VehiculoTest {
         
         String expected = "Vehiculo [ID=ID_G, Marca=Ford, Modelo=Focus, Matricula=MTR-001, Autonomia=" + autonomia + " km, KmTotales=10000.0 km]";
         
-        assertTrue(vehiculo.toString().contains("ID=ID_G"));
-        assertTrue(vehiculo.toString().contains("Matricula=MTR-001"));
-        assertTrue(vehiculo.toString().contains("KmTotales=10000.0"));
         assertEquals(vehiculo.toString(),expected);
     }
 	
+	//------------------------------Test equals-----------------------------------------------
 	@Test
     public void testEqualsYHashCode() {
         // La autonomía y el consumo no importan para la igualdad, solo la matrícula.
@@ -215,6 +219,6 @@ public class VehiculoTest {
         assertTrue("Comparación con la misma referencia de objeto", v1.equals(v1));
     }
 	
-	
+	//------------------------------Test clone-----------------------------------------------
 	
 }

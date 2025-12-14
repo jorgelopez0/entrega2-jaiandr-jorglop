@@ -34,6 +34,8 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public boolean esElectrico() {
 	    return true;
 	}
+	
+	public abstract boolean esCoche();
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual
 	 * @return el porcentaje de carga de la bateria actual

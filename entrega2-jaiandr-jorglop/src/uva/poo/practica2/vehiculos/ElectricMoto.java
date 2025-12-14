@@ -35,6 +35,11 @@ public class ElectricMoto extends ElectricVehicle{
 		return true;
 	}
 	
+	@Override 
+	public boolean esCoche() {
+		return false;
+	}
+	
 	/**
 	 * Devuelve la capacidad de la bateria en kw
 	 * @return la capacidad de la bateria en kw

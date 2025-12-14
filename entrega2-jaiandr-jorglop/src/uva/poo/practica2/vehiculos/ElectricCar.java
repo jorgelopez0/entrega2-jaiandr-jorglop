@@ -102,6 +102,11 @@ public class ElectricCar extends ElectricVehicle{
 		return true;
 	}
 	
+	@Override 
+	public boolean esCoche() {
+		return true;
+	}
+	
 	/**
 	 * Hereda de Vehiculo y calcula la fianza que hay que pagar sumandole a la fianza 
 	 * inicial el porcentaje correstpondiente a este tipo de vehiculo

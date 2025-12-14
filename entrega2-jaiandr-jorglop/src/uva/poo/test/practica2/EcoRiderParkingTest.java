@@ -531,7 +531,7 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testToString() {
-    	String prueba = "EcoRiderParking{id= A001, nombre= Nombre, direccion= Direccion";// coordenadas=   , numTotalPlazas=  , bloqueExpansion=  , fianza=   € , tasaAlquiler=  €/h}";
+    	String prueba = "EcoRiderParking{id= A001, nombre= Nombre, direccion= Direccion, coordenadas= Long: 41.63608 GD, Lat: -4.77095 GD, numTotalPlazas= 12, bloqueExpansion= 3, fianza= 50.0 €, tasaAlquiler= 100.0 €/h}";
     	assertEquals(prueba, aparcamiento.toString());
     }
     

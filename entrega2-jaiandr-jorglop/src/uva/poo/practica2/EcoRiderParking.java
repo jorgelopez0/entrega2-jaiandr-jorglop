@@ -466,14 +466,13 @@ public class EcoRiderParking {
         return "EcoRiderParking{" +
                "id= " + id +
                ", nombre= " + nombre +
-               ", direccion= " + direccion;
-        /*+
-               ", coordenadas= " + coordenadas + 
+               ", direccion= " + direccion +
+               ", coordenadas= " + coordenadas.toString() + 
                ", numTotalPlazas= " + plazas.size() +
                ", bloqueExpansion= " + bloqueExpansion +
                ", fianza= " + fianza + " €" +
                ", tasaAlquiler= " + tasaAlquiler + " €/h" +
-               '}';*/
+               '}';
     }
     
     /**

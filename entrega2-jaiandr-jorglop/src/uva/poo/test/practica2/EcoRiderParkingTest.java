@@ -285,18 +285,18 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testsetFianza() {
-    	aparcamiento.setFianza(10.0);
+    	aparcamiento.setFianzaAparcamiento(10.0);
         assertEquals(10,aparcamiento.getFianza(),0.0001); 
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testsetFianzaNegativa() {
-    	aparcamiento.setFianza(-10);
+    	aparcamiento.setFianzaAparcamiento(-10);
     }
     
     @Test(expected = IllegalArgumentException.class)
     public void testsetFianzaCero() {
-    	aparcamiento.setFianza(0);
+    	aparcamiento.setFianzaAparcamiento(0);
     }
     
     //-------------------Test getEstadoPlaza----------------------------------- 

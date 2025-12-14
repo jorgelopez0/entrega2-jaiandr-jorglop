@@ -169,7 +169,7 @@ public class EcoRiderParking {
 	 * Modifica la fianza del aparcamiento
 	 * @param fianza
 	 */
-	public void setFianza(double fianza) {
+	public void setFianzaAparcamiento(double fianza) {
 		if(fianza <= 0) {
 			throw new IllegalArgumentException("La fianza no puede ser menor o igual a 0");
 		}

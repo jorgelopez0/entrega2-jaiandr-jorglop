@@ -169,9 +169,9 @@ public abstract class Vehiculo implements Cloneable{
      */
 	@Override
 	public String toString() {
-		return "Vehiculo [ID=" + id + ", Marca=" + marca + ", Modelo=" + modelo + 
-				", Matricula=" + matricula + ", Autonomia=" + kmAutonomia + 
-				" km, KmTotales=" + kmTotales + " km]";
+		return "Vehiculo ID= " + id + ", Marca= " + marca + ", Modelo= " + modelo + 
+				", Matricula= " + matricula + ", Autonomia= " + kmAutonomia + 
+				" km, KmTotales= " + kmTotales + " km";
 	}
 	
 	/**

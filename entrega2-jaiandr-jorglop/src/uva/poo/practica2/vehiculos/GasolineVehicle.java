@@ -125,7 +125,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
 	public String toString() {
-		return super.toString() + " Litros de combustible actual: " + litrosNivelCombustibleActual + " L" + " Consumo medio cada 100 km: " 
+		return super.toString() + " Litros de combustible actual= " + litrosNivelCombustibleActual + " L" + " Consumo medio cada 100 km= " 
 				+ consumoMedioPor100KmLitros + " L";
 	}
 	

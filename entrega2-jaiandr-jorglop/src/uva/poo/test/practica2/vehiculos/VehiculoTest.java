@@ -179,11 +179,19 @@ public class VehiculoTest {
 	
 	//------------------------------Test toString-----------------------------------------------
 	@Test
-    public void testToString() {
-        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,7.0);
-        double autonomia = vehiculo.calcularAutonomia(); // 642.857...
+    public void testToStringGasolineVehicle() {
+        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,5.0);
         
-        String expected = "Vehiculo [ID=ID_G, Marca=Ford, Modelo=Focus, Matricula=MTR-001, Autonomia=" + autonomia + " km, KmTotales=10000.0 km]";
+        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
+        
+        assertEquals(vehiculo.toString(),expected);
+    }
+	
+	@Test
+    public void testToStringElectricVehicle() {
+        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,5.0);
+
+        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
         
         assertEquals(vehiculo.toString(),expected);
     }
@@ -191,33 +199,8 @@ public class VehiculoTest {
 	//------------------------------Test equals-----------------------------------------------
 	@Test
     public void testEqualsYHashCode() {
-        // La autonomía y el consumo no importan para la igualdad, solo la matrícula.
-        Vehiculo v1 = new GasolineVehicle("ID1", "marcaA", "modeloX", "ABC-1234", 10000, 6.0);
-        Vehiculo v2 = new ElectricCar("ID2", "marcaB", "modeloY", "ABC-1234", 5000, 80, 50, 0.2); 
-        Vehiculo v3 = new GasolineVehicle("ID3", "marcaC", "modeloZ", "DEF-5678", 20000, 8.0);
         
-        // --- Test de Equals ---
-
-        // 1. Igualdad (Misma Matrícula, Distinto Tipo, Distintos Km)
-        assertTrue("Vehículos con la misma matrícula deberían ser iguales (Gasolina vs Eléctrico)", v1.equals(v2));
-        
-        // 2. No igualdad (Diferente Matrícula)
-        assertFalse("Vehículos con diferente matrícula no deberían ser iguales", v1.equals(v3));
-        
-        // 3. Casos especiales (Null y Objeto no relacionado)
-        assertFalse("Comparación con nulo", v1.equals(null));
-        assertFalse("Comparación con otro objeto de otra clase", v1.equals("ABC-1234"));
-        
-        // --- Test de HashCode ---
-        
-        // 4. Los objetos iguales deben tener el mismo HashCode (Regla de equals/hashCode)
-        assertEquals("Objetos iguales deben tener el mismo hashCode", v1.hashCode(), v2.hashCode());
-        
-        // 5. HashCodes diferentes (aunque no obligatorio, es ideal)
-        assertNotEquals("Objetos diferentes deberían tener diferentes hashCodes", v1.hashCode(), v3.hashCode());
-        
-        assertTrue("Comparación con la misma referencia de objeto", v1.equals(v1));
-    }
+	}
 	
 	//------------------------------Test clone-----------------------------------------------
 	

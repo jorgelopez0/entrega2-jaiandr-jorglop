@@ -1,4 +1,4 @@
-package uva.poo.test.practica2;
+package uva.poo.test.practica2.plazas;
 
 import static org.junit.Assert.*;
 

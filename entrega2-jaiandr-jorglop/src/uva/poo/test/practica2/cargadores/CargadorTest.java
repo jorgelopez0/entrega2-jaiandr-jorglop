@@ -1,10 +1,10 @@
-package uva.poo.test.practica2;
+package uva.poo.test.practica2.cargadores;
 
 import static org.junit.Assert.*;
 
 import org.junit.Test;
 
-public class GasolineVehicleTest {
+public class CargadorTest {
 
 	@Test
 	public void test() {

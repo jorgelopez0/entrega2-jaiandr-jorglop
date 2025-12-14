@@ -529,6 +529,12 @@ public class EcoRiderParkingTest {
     
   //-------------------------Tests de toString--------------------------------------
     
+    @Test
+    public void testToString() {
+    	String prueba = "EcoRiderParking{id= A001, nombre= Nombre, direccion= Direccion";// coordenadas=   , numTotalPlazas=  , bloqueExpansion=  , fianza=   € , tasaAlquiler=  €/h}";
+    	assertEquals(prueba, aparcamiento.toString());
+    }
+    
   //-------------------------Tests de equals--------------------------------------
     
   //-------------------------Tests de clone--------------------------------------

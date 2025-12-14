@@ -350,7 +350,8 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 * @throws IllegalArgumentException si el vehiculo es nulo
 	 * @throws IllegalArgumentException si el saldo  es insuficiente
-	 * @throws IllegalArgumentException si la plaza no cumple las condiciones para efectuar la devolucion
+	 * @throws IllegalArgumentException si la plaza no esta disponible
+	 * @throws IllegalArgumentException si el vehiculo es electrico y la plaza no tiene cargador
 	 * @throws IllegalArgumentException si el cargador de la plaza es de corriente continua y se quiere devolver una moto electrica
 	 * @throws IllegalArgumentException si el cargador de la plaza es de corriente alterna y se quiere devolver un coche electrico
 	 */
@@ -366,30 +367,29 @@ public class EcoRiderParking {
 	    }
 		Plaza plaza = buscaPlaza(idPlaza);
 		EstadoPlaza estado = plaza.getEstado();
-		if(estado == EstadoPlaza.DISPONIBLE) {
-			if((vehiculo.esCocheElectrico()||vehiculo.esMotoElectrica())&&!plaza.tieneCargador()) {
-				throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
-			}
-			if(vehiculo.esCocheElectrico()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
-				throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion del coche");
-			}
-			if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
-				throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
-			}
-			String credencialdeDescarga = "6Z1y00Nm31aA-571";
-			double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
-			if (tarjetaCliente.getSaldoActual() < alquiler) {
-		        throw new IllegalArgumentException("Saldo insuficiente");
-		    }else {
-				tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
-				plaza.setOcupada();
-		    }
-			String credencialdeCarga = "A156Bv09_1zXo894";
-			tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
-			plaza.setVehiculoAparcado(vehiculo);
-		}else {
+		if(estado != EstadoPlaza.DISPONIBLE) {
 			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
 		}
+		if((vehiculo.esCocheElectrico()||vehiculo.esMotoElectrica())&&!plaza.tieneCargador()) {
+			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
+		}
+		if(vehiculo.esCocheElectrico()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
+			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion del coche");
+		}
+		if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
+			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
+		}
+		String credencialdeDescarga = "6Z1y00Nm31aA-571";
+		double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
+		if (tarjetaCliente.getSaldoActual() < alquiler) {
+	        throw new IllegalArgumentException("Saldo insuficiente");
+	    }else {
+			tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
+			plaza.setOcupada();
+	    }
+		String credencialdeCarga = "A156Bv09_1zXo894";
+		tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
+		plaza.setVehiculoAparcado(vehiculo);
 	}
 	
 	/**
@@ -464,15 +464,16 @@ public class EcoRiderParking {
     @Override
     public String toString() {
         return "EcoRiderParking{" +
-               "id='" + id + '\'' +
-               ", nombre='" + nombre + '\'' +
-               ", direccion='" + direccion + '\'' +
-               ", coordenadas=" + coordenadas + 
-               ", numTotalPlazas=" + plazas.size() +
-               ", bloqueExpansion=" + bloqueExpansion +
-               ", fianza=" + fianza + " €" +
-               ", tasaAlquiler=" + tasaAlquiler + " €/h" +
-               '}';
+               "id= " + id +
+               ", nombre= " + nombre +
+               ", direccion= " + direccion;
+        /*+
+               ", coordenadas= " + coordenadas + 
+               ", numTotalPlazas= " + plazas.size() +
+               ", bloqueExpansion= " + bloqueExpansion +
+               ", fianza= " + fianza + " €" +
+               ", tasaAlquiler= " + tasaAlquiler + " €/h" +
+               '}';*/
     }
     
     /**

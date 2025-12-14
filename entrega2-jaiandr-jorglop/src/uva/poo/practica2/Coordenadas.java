@@ -176,7 +176,7 @@ public class Coordenadas {
      */
     @Override
     public String toString() {
-        return "Lat: " + this.latitud + " GD, Long: " + this.longitud + " GD";
+        return "Long: " + this.longitud + " GD, Lat: " + this.latitud + " GD";
     }
     @Override
     public Coordenadas clone(){

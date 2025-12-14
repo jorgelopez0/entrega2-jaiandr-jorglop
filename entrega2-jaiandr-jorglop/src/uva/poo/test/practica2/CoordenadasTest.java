@@ -237,4 +237,16 @@ public class CoordenadasTest {
 			
 		}
 		
+		//--------------------Test toString----------------------------------
+		@Test
+		public void testToString() {
+			Coordenadas coordenada = new Coordenadas(4.724722, -41.655278);
+			String prueba = "Long: 4.724722 GD, Lat: -41.655278 GD";
+			assertEquals(prueba, coordenada.toString());
+		}
+		
+		//--------------------Test equals----------------------------------
+		
+		//--------------------Test clone----------------------------------
+		
 }

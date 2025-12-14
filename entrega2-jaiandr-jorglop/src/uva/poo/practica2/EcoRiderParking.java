@@ -366,7 +366,10 @@ public class EcoRiderParking {
 	    }
 		Plaza plaza = buscaPlaza(idPlaza);
 		EstadoPlaza estado = plaza.getEstado();
-		if(estado == EstadoPlaza.DISPONIBLE && (((vehiculo.esCocheElectrico() || vehiculo.esMotoElectrica())&& plaza.tieneCargador()) || (!vehiculo.esCocheElectrico() && (!vehiculo.esMotoElectrica())))) {
+		if(estado == EstadoPlaza.DISPONIBLE) {
+			if((vehiculo.esCocheElectrico()||vehiculo.esMotoElectrica())&&!plaza.tieneCargador()) {
+				throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
+			}
 			if(vehiculo.esCocheElectrico()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
 				throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion del coche");
 			}

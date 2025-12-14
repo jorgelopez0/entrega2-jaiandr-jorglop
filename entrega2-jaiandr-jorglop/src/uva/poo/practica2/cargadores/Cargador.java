@@ -1,7 +1,5 @@
 package uva.poo.practica2.cargadores;
 
-import java.util.ArrayList;
-
 /**
  * Representa un cargador que puede tener una plaza
  * @author jaiandr, jorglop.

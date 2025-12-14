@@ -63,6 +63,8 @@ public abstract class Plaza implements Cloneable{
 	
 	public abstract Cargador getCargador();
 	
+	public abstract void setCargador(Cargador cargador);
+	
 	/**
 	 * Devuelve el id de la plaza
 	 * @return El identificador de la plaza

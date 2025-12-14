@@ -60,5 +60,13 @@ public class PlazaConCargador extends Plaza{
 	public Cargador getCargador() {
 		return cargador;
 	}
+	
+	@Override
+	public void setCargador(Cargador cargador) {
+		if (cargador == null) {
+            throw new IllegalArgumentException("La plaza con cargador requiere un cargador no nulo.");
+        }
+		this.cargador = cargador;
+	}
 
 }

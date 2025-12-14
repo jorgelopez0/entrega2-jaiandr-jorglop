@@ -43,5 +43,10 @@ public class PlazaSinCargador extends Plaza{
 	public Cargador getCargador() {
 		throw new IllegalArgumentException("Esto es una plaza sin cargador");
 	}
+	
+	@Override
+	public void setCargador(Cargador cargador) {
+		throw new IllegalArgumentException("Esto es una plaza sin cargador");
+	}
 	 
 }

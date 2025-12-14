@@ -16,6 +16,7 @@ import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaSinCargador;
 import uva.poo.practica2.vehiculos.*;
+import uva.poo.practica2.cargadores.*;
 
 /**
  * Test unitario de la clase EcoRiderParkingTest.
@@ -37,6 +38,7 @@ public class EcoRiderParkingTest {
     private Vehiculo vehiculo;
     private Vehiculo vehiculo2;
     private Vehiculo vehiculoElectrico;
+    private Vehiculo vehiculoElectrico2;
     private double fianza;
     private double tasaAlquiler;
 
@@ -49,7 +51,7 @@ public class EcoRiderParkingTest {
         String nombreAparcamiento = "Nombre";
         String direccionAparcamiento = "Direccion";
         int bloqueExpansion = 3;
-        int plazasInicialesSC = 6;
+        int plazasInicialesSC = 7;
         int plazasInicialesCC = 5;
         fianza = 50.0;
         tasaAlquiler = 100.0;
@@ -65,10 +67,14 @@ public class EcoRiderParkingTest {
         Plaza p3 = aparcamiento.getPlazas().get(2); 
         Plaza p4 = aparcamiento.getPlazas().get(3); 
         Plaza p5 = aparcamiento.getPlazas().get(4);
+        Plaza p9 = aparcamiento.getPlazas().get(8);
+        
+        Cargador cargador = new CargadorSemiRapido("id",22,30);
         
         vehiculo = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
         vehiculoElectrico = new ElectricCar("id","marca","modelo","matricula",10000,34.0,40.0,3.2);
         vehiculo2 = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
+        vehiculoElectrico2 = new ElectricMoto("id","marca","modelo","matricula",10000,34.0,6.0,3.2);
         
         p1.setVehiculoAparcado(vehiculo);
         p1.setOcupada(); 
@@ -77,6 +83,7 @@ public class EcoRiderParkingTest {
         p3.setReservada();
         p4.setOcupada();
         p5.setReservada();
+        p9.setCargador(cargador);
     }
     
     //-----------------Test del constructor---------------------------------------------
@@ -177,13 +184,13 @@ public class EcoRiderParkingTest {
     
     @Test
     public void testgetTotalPlazas() {
-    	assertEquals(11, aparcamiento.getTotalPlazas());
+    	assertEquals(12, aparcamiento.getTotalPlazas());
     }
     
     @Test
     public void testgetPlazas() {
         ArrayList<Plaza> plazasDevueltas = aparcamiento.getPlazas();
-        assertEquals(11, plazasDevueltas.size()); 
+        assertEquals(12, plazasDevueltas.size()); 
     }
    
     @Test
@@ -193,7 +200,7 @@ public class EcoRiderParkingTest {
      
     @Test
     public void testgetDisponibles() {
-    	assertEquals(6, aparcamiento.getDisponibles());
+    	assertEquals(7, aparcamiento.getDisponibles());
     }
     
     @Test
@@ -445,13 +452,38 @@ public class EcoRiderParkingTest {
     }
     
     @Test 
-    public void testDevolverVehiculoElectricoEnPlazaConCargador() {
-    	aparcamiento.devolverVehiculo("P_CC7", tarjetaConSaldo, vehiculoElectrico);
+    public void testDevolverCocheElectricoEnPlazaConCargadorRapido() {
+    	aparcamiento.devolverVehiculo("P_CC8", tarjetaConSaldo, vehiculoElectrico);
+    }
+    
+    @Test 
+    public void testDevolverMotoElectricoEnPlazaConCargadorSemiRapido() {
+    	aparcamiento.devolverVehiculo("P_CC9", tarjetaConSaldo, vehiculoElectrico2);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testDevolverCocheElectricoEnPlazaSinCargador() {
     	aparcamiento.devolverVehiculo("P_SC6", tarjetaConSaldo, vehiculoElectrico);
+    }
+    
+    @Test 
+    public void testDevolverVehiculoGasolina() {
+    	aparcamiento.devolverVehiculo("P_SC6", tarjetaConSaldo, vehiculo);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testDevolverMotoElectricaEnPlazaSinCargador() {
+    	aparcamiento.devolverVehiculo("P_SC7", tarjetaConSaldo, vehiculoElectrico);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testDevolverMotoElectricoEnPlazaConCargadorRapido() {
+    	aparcamiento.devolverVehiculo("P_CC8", tarjetaConSaldo, vehiculoElectrico2);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testDevolverCocheElectricoEnPlazaConCargadorSemiRapido() {
+    	aparcamiento.devolverVehiculo("P_CC9", tarjetaConSaldo, vehiculoElectrico);
     }
     
     

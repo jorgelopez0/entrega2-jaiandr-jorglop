@@ -91,7 +91,12 @@ public class GasolineVehicle extends Vehiculo{
 	 * @return false
 	 */
 	@Override
-	public boolean esElectrico() {
+	public boolean esMotoElectrica() {
+		return false;
+	}
+	
+	@Override 
+	public boolean esCocheElectrico() {
 		return false;
 	}
 	/**

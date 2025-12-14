@@ -1,5 +1,6 @@
 package uva.poo.practica2.plazas;
 
+import uva.poo.practica2.cargadores.Cargador;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
@@ -28,7 +29,7 @@ public class PlazaSinCargador extends Plaza{
 	 */
 	public PlazaSinCargador(String id, EstadoPlaza estado, Vehiculo vehiculo) {
 		super(id,estado,vehiculo);
-		if(vehiculo.esElectrico()) {
+		if(vehiculo.esCocheElectrico() || vehiculo.esMotoElectrica()) {
 			throw new IllegalArgumentException("El vehiculo debe ser a gasolina no puede ser electrico porque no hay cargador");
 		}
 	}
@@ -36,6 +37,11 @@ public class PlazaSinCargador extends Plaza{
 	@Override
 	public boolean tieneCargador() {
 		return false;
+	}
+	
+	@Override
+	public Cargador getCargador() {
+		throw new IllegalArgumentException("Esto es una plaza sin cargador");
 	}
 	 
 }

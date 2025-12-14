@@ -31,12 +31,12 @@ public class ElectricMoto extends ElectricVehicle{
 	
 	
 	@Override
-	public boolean esElectrico() {
+	public boolean esMotoElectrica() {
 		return true;
 	}
 	
 	@Override 
-	public boolean esCoche() {
+	public boolean esCocheElectrico() {
 		return false;
 	}
 	

@@ -53,7 +53,9 @@ public abstract class Vehiculo implements Cloneable{
 	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
 	 * @return true si es electrico, false si es de gasolina
 	 */
-	public abstract boolean esElectrico();
+	public abstract boolean esMotoElectrica();
+	
+	public abstract boolean esCocheElectrico();
 	
 	/**
 	 * Funcion para calcular los km de autonomia del vehiculo

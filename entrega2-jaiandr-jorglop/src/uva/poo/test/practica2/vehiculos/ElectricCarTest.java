@@ -39,7 +39,7 @@ public class ElectricCarTest {
         assertEquals(ID_VALIDO, coche.getId());
         assertEquals(CAPACIDAD_VALIDA, coche.getCapacidadBateriaKW(), 0.001);
         assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
-        assertTrue(coche.esElectrico());
+        assertTrue(coche.esCocheElectrico());
         
         // Verifica que la autonomía se calculó y asignó correctamente
         // Autonomia = (40.0 / 0.2) * 100 = 20000.0 km

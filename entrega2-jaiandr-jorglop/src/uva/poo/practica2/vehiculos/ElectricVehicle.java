@@ -26,16 +26,7 @@ public abstract class ElectricVehicle extends Vehiculo {
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 
 	}
-	/**
-	 * Comprueba que el Vehioculo es electrico
-	 * @return true
-	 */
-	@Override
-	public boolean esElectrico() {
-	    return true;
-	}
 	
-	public abstract boolean esCoche();
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual
 	 * @return el porcentaje de carga de la bateria actual
@@ -54,10 +45,12 @@ public abstract class ElectricVehicle extends Vehiculo {
         }
         this.tarifaCargadorActual = tarifa;
     }
+	
 	@Override
 	public String toString() {
 		return super.toString() + " Porcentaje de Bateria actual" + porcentajeCargaBateria;
 	}
+	
 	@Override
 	public ElectricVehicle clone() {
 	    return (ElectricVehicle) super.clone();

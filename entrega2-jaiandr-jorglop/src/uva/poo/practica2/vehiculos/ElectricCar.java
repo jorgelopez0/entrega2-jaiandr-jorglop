@@ -98,12 +98,12 @@ public class ElectricCar extends ElectricVehicle{
      * Indica que el vehiculo es electrico
      */
 	@Override
-	public boolean esElectrico() {
-		return true;
+	public boolean esMotoElectrica() {
+		return false;
 	}
 	
 	@Override 
-	public boolean esCoche() {
+	public boolean esCocheElectrico() {
 		return true;
 	}
 	

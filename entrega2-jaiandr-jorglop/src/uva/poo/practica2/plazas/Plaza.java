@@ -1,9 +1,9 @@
 package uva.poo.practica2.plazas;
 
-import java.util.ArrayList;
 import java.util.Objects;
 
 import uva.poo.practica2.vehiculos.Vehiculo;
+import uva.poo.practica2.cargadores.Cargador;
 
 /**
  * Representa una plaza dentro del aparcamiento.
@@ -60,6 +60,8 @@ public abstract class Plaza implements Cloneable{
 	 * @return true si la plaza incluye un cargador, false en caso contrario.
 	 */
 	public abstract boolean tieneCargador();
+	
+	public abstract Cargador getCargador();
 	
 	/**
 	 * Devuelve el id de la plaza

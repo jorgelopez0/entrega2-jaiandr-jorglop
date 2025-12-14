@@ -56,6 +56,7 @@ public class PlazaConCargador extends Plaza{
 	 * Devuelve el cargador de la plaza
 	 * @return el cargador de la plaza
 	 */
+	@Override
 	public Cargador getCargador() {
 		return cargador;
 	}

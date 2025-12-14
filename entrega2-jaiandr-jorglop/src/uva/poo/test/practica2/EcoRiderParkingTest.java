@@ -205,6 +205,11 @@ public class EcoRiderParkingTest {
     public void testgetReservadas() {
     	assertEquals(2, aparcamiento.getReservadas());
     }
+    
+    @Test
+    public void testgetFianza() {
+    	assertEquals(50, aparcamiento.getFianza(),0.0001);
+    }
 
     //------------------------Test setNombre---------------------------------------
     @Test
@@ -274,6 +279,24 @@ public class EcoRiderParkingTest {
     @Test (expected = IllegalArgumentException.class)
     public void testsetPlazasIdVacio() {
     	aparcamiento.setPlazas(new ArrayList<Plaza>());
+    }
+    
+    //-------------------Test setFianza----------------------------------------
+    
+    @Test
+    public void testsetFianza() {
+    	aparcamiento.setFianza(10.0);
+        assertEquals(10,aparcamiento.getFianza(),0.0001); 
+    }
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void testsetFianzaNegativa() {
+    	aparcamiento.setFianza(-10);
+    }
+    
+    @Test(expected = IllegalArgumentException.class)
+    public void testsetFianzaCero() {
+    	aparcamiento.setFianza(0);
     }
     
     //-------------------Test getEstadoPlaza----------------------------------- 
@@ -427,7 +450,7 @@ public class EcoRiderParkingTest {
     }
     
     @Test (expected = IllegalArgumentException.class)
-    public void testDevolverVehiculoElectricoEnPlazaSinCargador() {
+    public void testDevolverCocheElectricoEnPlazaSinCargador() {
     	aparcamiento.devolverVehiculo("P_SC6", tarjetaConSaldo, vehiculoElectrico);
     }
     

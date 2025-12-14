@@ -39,7 +39,7 @@ public class ElectricMotoTest {
         assertEquals(ID_VALIDO, moto.getId());
         assertEquals(CAPACIDAD_VALIDA, moto.getCapacidadBateriaKW(), 0.001);
         assertEquals(CONSUMO_VALIDO, moto.getConsumoMedio100KmKW(), 0.001);
-        assertTrue(moto.esElectrico());
+        assertTrue(moto.esMotoElectrica());
         
         // Verifica que la autonomía se calculó y asignó correctamente
         // Autonomia = (40.0 / 0.2) * 100 = 20000.0 km

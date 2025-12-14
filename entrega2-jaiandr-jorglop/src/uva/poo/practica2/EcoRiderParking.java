@@ -5,7 +5,8 @@ import java.util.Objects;
 
 import fabricante.externo.tarjetas.TarjetaMonedero;
 import uva.poo.practica2.cargadores.Cargador;
-import uva.poo.practica2.cargadores.CargadorSemiRapido;
+import uva.poo.practica2.cargadores.CargadorRapido;
+import uva.poo.practica2.cargadores.TipoCorriente;
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaConCargador;
@@ -73,7 +74,7 @@ public class EcoRiderParking {
 		for(int i = 0; i < plazasConCargador; i++) {
 			String idPlaza = "P_CC" + (plazasSinCargador + i + 1);
 			String idCargador = "C_defecto";
-			Cargador cargadorDefecto = new CargadorSemiRapido(idCargador,22,5);
+			Cargador cargadorDefecto = new CargadorRapido(idCargador,23,5);
 			
 			Plaza plaza = new PlazaConCargador(idPlaza,EstadoPlaza.DISPONIBLE,cargadorDefecto);
 			plazas.add(plaza);
@@ -168,7 +169,10 @@ public class EcoRiderParking {
 	 * Modifica la fianza del aparcamiento
 	 * @param fianza
 	 */
-	public void setFianzaAparcamiento(double fianza) {
+	public void setFianza(double fianza) {
+		if(fianza <= 0) {
+			throw new IllegalArgumentException("La fianza no puede ser menor o igual a 0");
+		}
 		this.fianza = fianza;
 	}
 	
@@ -347,6 +351,8 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el vehiculo es nulo
 	 * @throws IllegalArgumentException si el saldo  es insuficiente
 	 * @throws IllegalArgumentException si la plaza no cumple las condiciones para efectuar la devolucion
+	 * @throws IllegalArgumentException si el cargador de la plaza es de corriente continua y se quiere devolver una moto electrica
+	 * @throws IllegalArgumentException si el cargador de la plaza es de corriente alterna y se quiere devolver un coche electrico
 	 */
 	public void devolverVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, Vehiculo vehiculo) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
@@ -360,7 +366,13 @@ public class EcoRiderParking {
 	    }
 		Plaza plaza = buscaPlaza(idPlaza);
 		EstadoPlaza estado = plaza.getEstado();
-		if(estado == EstadoPlaza.DISPONIBLE && ((vehiculo.esElectrico()&& plaza.tieneCargador()) || (!vehiculo.esElectrico()))) {
+		if(estado == EstadoPlaza.DISPONIBLE && (((vehiculo.esCocheElectrico() || vehiculo.esMotoElectrica())&& plaza.tieneCargador()) || (!vehiculo.esCocheElectrico() && (!vehiculo.esMotoElectrica())))) {
+			if(vehiculo.esCocheElectrico()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
+				throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion del coche");
+			}
+			if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
+				throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
+			}
 			String credencialdeDescarga = "6Z1y00Nm31aA-571";
 			double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
 			if (tarjetaCliente.getSaldoActual() < alquiler) {

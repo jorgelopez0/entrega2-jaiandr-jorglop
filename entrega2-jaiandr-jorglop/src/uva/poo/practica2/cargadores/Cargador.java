@@ -121,6 +121,9 @@ public abstract class Cargador implements Cloneable {
 	 * @param tarifaPorKWh
 	 */
 	public void setTarifaPorKWh(double tarifaPorKWh) {
+		if (tarifaPorKWh <= 0) {
+            throw new IllegalArgumentException("La tarifa no puede ser menor o igual a 0.");
+        }
 		this.tarifaPorKWh = tarifaPorKWh;
 	}
 	
@@ -147,7 +150,7 @@ public abstract class Cargador implements Cloneable {
         return "Cargador [ID=" + id + 
                ", Corriente=" + corriente + 
                ", Potencia=" + potenciaRecarga + " kW" + 
-               ", Tarifa=" + tarifaPorKWh + " €"; 
+               ", Tarifa=" + tarifaPorKWh + " €]"; 
     }
 	
 	@Override

@@ -73,14 +73,54 @@ public class CargadorTest {
         assertEquals("C21", cargador.getId());
     }
 	
-	@Test
-	public void testSetCorrienteValido() {
+	@Test(expected = IllegalArgumentException.class)
+	public void testSetCorrienteNulo() {
         Cargador cargador = new CargadorSemiRapido("C21", 7.4, 0.20);
+        cargador.setCorriente(null);
+        assertEquals("C21", cargador.getId());
+    }
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void testSetCorrienteInvalidoCONTINUA() {
+        Cargador cargador = new CargadorSemiRapido("C21", 7.4, 0.20);
+        cargador.setCorriente(TipoCorriente.CONTINUA);
+        assertEquals("C21", cargador.getId());
+    }
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void testSetCorrienteInvalidoALTERNA1() {
+        Cargador cargador = new CargadorSemiRapido("C21", 50, 0.20);
         cargador.setCorriente(TipoCorriente.ALTERNA);
         assertEquals("C21", cargador.getId());
     }
 	
-	
+	@Test(expected = IllegalArgumentException.class)
+	public void testSetCorrienteInvalidoALTERNA2() {
+        Cargador cargador = new CargadorSemiRapido("C21", 1, 0.20);
+        cargador.setCorriente(TipoCorriente.ALTERNA);
+        assertEquals("C21", cargador.getId());
+    }
+	@Test
+	public void testSetPotenciaCambiaAAlterna() {
+        cargador.setPotenciaRecarga(50.0); 
+        assertEquals(TipoCorriente.CONTINUA, cargador.getCorriente());
+        cargador.setPotenciaRecarga(11.0);
+        assertEquals(11.0, cargador.getPotenciaRecarga(), 0.001);
+        assertEquals(TipoCorriente.ALTERNA, cargador.getCorriente());
+    }
+	@Test(expected = IllegalArgumentException.class)
+    public void testSetPotenciaNegativa() {
+        cargador.setPotenciaRecarga(-5.0);
+    }
+	@Test
+    public void testSetTarifaValida() {
+        cargador.setTarifaPorKWh(0.55);     
+        assertEquals(0.55, cargador.getTarifaPorKWh(), 0.001);
+    }
+	@Test(expected = IllegalArgumentException.class)
+    public void testSetTarifaCero() {
+        cargador.setTarifaPorKWh(0);
+    }
 	@Test
     public void testEqualsIgualId() {
         Cargador otroCargador = new CargadorSemiRapido("C1", 22.0, 0.30);

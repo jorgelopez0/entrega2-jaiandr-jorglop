@@ -38,6 +38,7 @@ public abstract class Vehiculo implements Cloneable{
 		if(matricula.length()!= 7) {
 			throw new IllegalArgumentException("La matricula solo puede tener 4 numeros y 3 letras");
 		}
+
 		
 		this.id = id;
 		this.marca = marca;
@@ -48,7 +49,10 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmTotales = kmTotales;
 	}
 	
-	
+	/**
+	 * Función para calcular la autonomia del vehiculo desde las clases hijas de vehiculo en el momento en el que se crean
+	 * @param kmAutonomia
+	 */
 	protected void setKmAutonomia(double kmAutonomia) {
 		this.kmAutonomia = kmAutonomia;
 	}
@@ -214,10 +218,5 @@ public abstract class Vehiculo implements Cloneable{
 		}
 		Vehiculo otro = (Vehiculo) obj;
 		return Objects.equals(this.matricula, otro.matricula);
-	}
-
-	@Override
-	public int hashCode() {
-	    return Objects.hash(matricula);
 	}
 }

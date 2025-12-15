@@ -63,32 +63,32 @@ public class VehiculoTest {
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdNulo() {
-		new GasolineVehicle(null,"marca","modelo","matricula",100000,7);
+		new GasolineVehicle(null,"marca","modelo","1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdVacio() {
-		new GasolineVehicle("","marca","modelo","matricula",100000,7);
+		new GasolineVehicle("","marca","modelo","1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorMarcaNulo() {
-		new GasolineVehicle("id",null,"modelo","matricula",100000,7);
+		new GasolineVehicle("id",null,"modelo","1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorMarcaVacio() {
-		new GasolineVehicle("id","","modelo","matricula",100000,7);
+		new GasolineVehicle("id","","modelo","1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorModeloNulo() {
-		new GasolineVehicle("id","marca",null,"matricula",100000,7);
+		new GasolineVehicle("id","marca",null,"1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorModeloVacio() {
-		new GasolineVehicle("id","marca","","matricula",100000,7);
+		new GasolineVehicle("id","marca","","1234ABC",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
@@ -108,50 +108,50 @@ public class VehiculoTest {
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorKmTotalesNegativo() {
-		new GasolineVehicle("id","marca","modelo","matricula",-100000,7);
+		new GasolineVehicle("id","marca","modelo","1234ABC",-100000,7);
     }
 	
 	//------------------------------Test getters-----------------------------------------------
 	
 	@Test
 	public void getIdTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("ID",vehiculo.getId());
 	}
 	
 	@Test
 	public void getMarcaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("marca",vehiculo.getMarca());
 	}
 	
 	@Test
 	public void getModeloTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("modelo",vehiculo.getModelo());
 	}
 	
 	@Test
 	public void getMatriculaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
-		assertEquals("matricula",vehiculo.getMatricula());
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
+		assertEquals("1234ABC",vehiculo.getMatricula());
 	}
 	
 	@Test
 	public void getKmAutonomiaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals(vehiculo.calcularAutonomia(),vehiculo.getKmAutonomia(),0.0001);
 	}
 	
 	@Test
 	public void getKmTotalesTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals(100000,vehiculo.getKmTotales(),0.0001);
 	}
 	
 	@Test
 	public void getKmPorAlquilerTest() {
-        Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "matricula", 100000, 7);
+        Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
         
         // Inicialmente, la lista debe estar vacía
         assertTrue(vehiculo.getKmPorAlquiler().isEmpty());
@@ -173,7 +173,7 @@ public class VehiculoTest {
 	
 	@Test
 	public void nuevoAlquilerTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "matricula", 100000, 7);
+		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
 		
 		// 1. Añadir el primer alquiler
 		vehiculo.nuevoAlquiler(10.5);
@@ -200,37 +200,37 @@ public class VehiculoTest {
 	
 	@Test
 	public void setKmTotalesTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		vehiculo.setKmTotales(110000);
 		assertEquals(110000,vehiculo.getKmTotales(),0.0001);
 	}
 	
 	@Test (expected = IllegalArgumentException.class)
 	public void setKmTotalesConKmNegativos() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		vehiculo.setKmTotales(-110000);
 	}
 	
 	@Test (expected = IllegalArgumentException.class)
 	public void setKmTotalesConKmMenoresALosAnteriores() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		vehiculo.setKmTotales(90000);
 	}
 	//------------------------------Test toString-----------------------------------------------
 	@Test
     public void testToStringGasolineVehicle() {
-        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,5.0);
+        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","1234ABC",10000,5.0);
         
-        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
+        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= 1234ABC, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
         
         assertEquals(vehiculo.toString(),expected);
     }
 	
 	@Test
     public void testToStringElectricVehicle() {
-        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","MTR-001",10000,5.0);
+        Vehiculo vehiculo = new GasolineVehicle("ID_G","Ford","Focus","1234ABC",10000,5.0);
 
-        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
+        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= 1234ABC, Autonomia= 900.0 km, KmTotales= 10000.0 km Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 5.0 L";
         
         assertEquals(vehiculo.toString(),expected);
     }

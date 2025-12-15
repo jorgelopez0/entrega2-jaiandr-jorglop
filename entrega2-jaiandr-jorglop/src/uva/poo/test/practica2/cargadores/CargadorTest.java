@@ -73,6 +73,7 @@ public class CargadorTest {
         assertEquals("C21", cargador.getId());
     }
 	
+<<<<<<< HEAD
 	@Test(expected = IllegalArgumentException.class)
 	public void testSetCorrienteNulo() {
         Cargador cargador = new CargadorSemiRapido("C21", 7.4, 0.20);
@@ -121,6 +122,9 @@ public class CargadorTest {
     public void testSetTarifaCero() {
         cargador.setTarifaPorKWh(0);
     }
+=======
+	
+>>>>>>> branch 'master' of https://gitlab.inf.uva.es/jaiandr/entrega2-jaiandr-jorglop.git
 	@Test
     public void testEqualsIgualId() {
         Cargador otroCargador = new CargadorSemiRapido("C1", 22.0, 0.30);

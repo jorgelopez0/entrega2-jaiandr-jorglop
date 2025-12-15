@@ -127,6 +127,7 @@ public abstract class Cargador implements Cloneable {
 		this.tarifaPorKWh = tarifaPorKWh;
 	}
 	
+	
 	/**
      * Crea y devuelve una copia exacta de este objeto Vehiculo.
      * @return Una instancia clonada de Vehiculo.

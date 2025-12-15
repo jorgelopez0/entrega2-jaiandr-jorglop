@@ -43,8 +43,10 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo
 	 * @throws IllegalArgumentException si las plazas iniciales son negativas
 	 */
-	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, int plazasSinCargador, int plazasConCargador, double fianza, double tasaAlquiler) {
-		if (id == null || id.trim().isEmpty() || nombre == null || nombre.trim().isEmpty() || direccion == null || direccion.trim().isEmpty()) {
+	public EcoRiderParking(String id, String nombre, String direccion, Coordenadas coordenadas, int bloqueExpansion, 
+			int plazasSinCargador, int plazasConCargador, double fianza, double tasaAlquiler) {
+		if (id == null || id.trim().isEmpty() || nombre == null || nombre.trim().isEmpty() 
+				|| direccion == null || direccion.trim().isEmpty()) {
 	        throw new IllegalArgumentException("ID, nombre y direccion no pueden ser nulos o vacios.");
 	    }
 	    if (coordenadas == null) {

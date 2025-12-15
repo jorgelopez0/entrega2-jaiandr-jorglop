@@ -1,6 +1,5 @@
 package uva.poo.practica2.vehiculos;
 
-import java.util.Objects;
 
 /**
  * Representa un Coche a Gasolina

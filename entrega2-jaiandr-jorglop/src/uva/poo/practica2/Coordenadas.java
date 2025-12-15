@@ -5,8 +5,8 @@ package uva.poo.practica2;
  * Almacena la posicion en Grados Decimales (GD) e implementa metodos para
  * convertir a y desde el formato de Grados, Minutos y Segundos Sexagesimales (GMS).
  * @author jaiandr, jorglop.
- *
  */
+
 public class Coordenadas {
 
 	private double longitud;

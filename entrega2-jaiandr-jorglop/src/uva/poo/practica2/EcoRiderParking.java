@@ -310,6 +310,7 @@ public class EcoRiderParking {
 	 * Se realiza de manera que, una plaza esta ocupada o reservada cuando hay en ella un vehiculo disponible para alquilar
 	 * @param idPlaza El identificador de la plaza donde se intenta alquilar
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
+	 * @param ocupantes numero de personas que alquilan el vehiculo
 	 * @return true si el alquiler fue exitoso (la plaza estaba OCUPADA o RESERVADA y el saldo es suficiente),
 	 * false en caso contrario (saldo insuficiente, plaza ocupada/inoperativa, o ID no encontrado)
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios

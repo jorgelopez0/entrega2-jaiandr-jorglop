@@ -154,7 +154,6 @@ public abstract class Plaza implements Cloneable{
 	public void setVehiculoAparcado(Vehiculo vehiculo) {
 	    this.vehiculoAparcado = vehiculo;
 	}
-	
 	@Override
     public Plaza clone() {
 		Plaza copia = null;

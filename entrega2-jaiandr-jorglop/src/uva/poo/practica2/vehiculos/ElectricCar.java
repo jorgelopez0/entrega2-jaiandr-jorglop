@@ -43,6 +43,10 @@ public class ElectricCar extends ElectricVehicle{
 	public double getConsumoMedio100KmKW() {
 		return consumoMedio100KmKW;
 	}
+	
+	public double getTarifaEuroKWh() {
+		return 0.0;
+	}
 
 	/**
 	 * Modifica la capacidad de la bateria en kw
@@ -85,6 +89,11 @@ public class ElectricCar extends ElectricVehicle{
         this.numeroOcupantes = numeroOcupantes;
     }
     
+    /*
+    public void setTarifaCargadorActual(double tarifa) {
+        if (tarifa < 0) throw new IllegalArgumentException("La tarifa no puede ser negativa.");
+        this.tarifaCargadorActual = tarifa;
+    }*/
     
     /**
      * Indica que el vehiculo es una moto electrica

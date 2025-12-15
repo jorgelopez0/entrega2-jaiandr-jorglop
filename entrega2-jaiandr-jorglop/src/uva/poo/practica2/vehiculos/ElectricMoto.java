@@ -135,7 +135,7 @@ public class ElectricMoto extends ElectricVehicle{
 	@Override
 	public String toString() {
 		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
-				+ consumoMedio100KmKW + " kw";
+	+ consumoMedio100KmKW + " kw";
 	}
 	
 	@Override

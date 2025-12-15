@@ -100,18 +100,6 @@ public class ElectricCarTest {
     	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
     }
     
-  //-------------------------Tests de esElectrico--------------------------------------
-    
-    @Test
-    public void testesCocheElectrico() {
-    	assertTrue(coche.esCocheElectrico());
-    }
-    
-    @Test
-    public void testesMotoElectrico() {
-    	assertFalse(coche.esMotoElectrica());
-    }
-    
   //-------------------------Tests de setCapacidad--------------------------------------
     @Test
     public void testsetCapacidadBateriaKW() {

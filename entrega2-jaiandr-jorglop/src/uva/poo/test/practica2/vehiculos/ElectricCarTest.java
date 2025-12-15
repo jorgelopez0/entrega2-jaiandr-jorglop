@@ -179,22 +179,14 @@ public class ElectricCarTest {
 
     @Test
     public void testToString() {
-        ElectricCar car = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                                        1000.0, 50.0, 35.0, 0.35);
+        ElectricCar vehiculo = new ElectricCar("ID_G","Ford","Focus","MTR-001", 
+                1000.0, 50.0, 35.0, 0.35);
+
+        String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 10000.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 kw Capacidad de la bateria: 35.0 kw Consumo medio cada 100 km: 0.35 kw";
         
-        // Autonomía = (35/0.35)*100 = 10000.0
-        String expectedAutonomia = String.format("%.1f", 10000.0);
+        assertEquals(expected,vehiculo.toString());
         
-        String result = car.toString();
-        
-        // Verifica la parte de Vehiculo
-        assertTrue(result.contains("ID=" + ID_VALIDO));
-        assertTrue(result.contains("Matricula=" + MATRICULA_VALIDA));
-        assertTrue(result.contains("Autonomia=" + expectedAutonomia));
-        
-        // Verifica la parte de ElectricCar
-        assertTrue(result.contains("Capacidad de la bateria: 35.0 kw"));
-        assertTrue(result.contains("Consumo medio cada 100 km: 0.35 kw"));
+       
     }
 
   //-------------------------Tests de clone--------------------------------------

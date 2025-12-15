@@ -83,7 +83,7 @@ public class ElectricCar extends ElectricVehicle{
      */
 	@Override
     public void setNumeroOcupantes(int numeroOcupantes) {
-        if (numeroOcupantes < 1 || numeroOcupantes > 2) {
+        if (numeroOcupantes < 1 || numeroOcupantes > 5) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
         }
         this.numeroOcupantes = numeroOcupantes;
@@ -96,13 +96,16 @@ public class ElectricCar extends ElectricVehicle{
     }*/
     
     /**
-     * Indica que el vehiculo es electrico
+     * Indica que el vehiculo es una moto electrica
      */
 	@Override
 	public boolean esMotoElectrica() {
 		return false;
 	}
 	
+	/**
+     * Indica que el vehiculo es un coche electrico
+     */
 	@Override 
 	public boolean esCocheElectrico() {
 		return true;

@@ -9,6 +9,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	
 	private double porcentajeCargaBateria;
 	private double tarifaCargadorActual;
+	
 	/**
 	 * Construye un vehiculo electrico ya sea coche o moto
 	 * @param id
@@ -20,11 +21,8 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
 		double porcentajeCargaBateria) {
-		
 		super(id, marca, modelo, matricula, kmTotales);
-		
         this.porcentajeCargaBateria = porcentajeCargaBateria;
-
 	}
 	
 	/**
@@ -34,6 +32,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public double getPorcentajeCargaBateria() {
 		return porcentajeCargaBateria;
 	}
+	
 	
 	public double getTarifaEuroKwh() {
         return this.tarifaCargadorActual;
@@ -48,7 +47,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	
 	@Override
 	public String toString() {
-		return super.toString() + " Porcentaje de Bateria actual" + porcentajeCargaBateria;
+		return super.toString() + " Porcentaje de Bateria actual: " + porcentajeCargaBateria + " kw";
 	}
 	
 	@Override

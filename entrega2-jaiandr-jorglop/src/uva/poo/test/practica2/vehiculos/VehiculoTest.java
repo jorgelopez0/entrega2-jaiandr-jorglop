@@ -2,22 +2,27 @@ package uva.poo.test.practica2.vehiculos;
 
 import static org.junit.Assert.*;
 
+
 import java.util.ArrayList;
+
 
 import org.junit.Test;
 import org.junit.Before;
+
 import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 public class VehiculoTest {
+
 	
 	private GasolineVehicle vehiculoCombustion;
 	private ElectricCar cocheElectrico;
 	private ElectricMoto motoElectrica;
 
-	
+
+	//------------------------------Test constructor-----------------------------------------------
 	@Before
     public void setUp() {
         vehiculoCombustion = new GasolineVehicle("V001", "Toyota", "Corolla", "1234ABC", 0, 8.5);
@@ -26,9 +31,7 @@ public class VehiculoTest {
         
         motoElectrica = new ElectricMoto("V003", "Zero", "SR/F", "9012GHI",50, 0, 8.0, 10.0);
     }
-
-	//------------------------------Test constructor-----------------------------------------------
-
+	
 	public void testConstructorGasolineVehicleValido() {
         assertNotNull(vehiculoCombustion);
         assertEquals("V001", vehiculoCombustion.getId());
@@ -37,6 +40,7 @@ public class VehiculoTest {
         assertEquals("1234ABC", vehiculoCombustion.getMatricula());
         assertEquals(0, vehiculoCombustion.getKmTotales(), 0.01);
     }
+	
 	@Test
     public void testConstructorElectricCarValido() {
         assertNotNull(cocheElectrico);
@@ -56,16 +60,10 @@ public class VehiculoTest {
         assertTrue(motoElectrica.esMotoElectrica());
         assertFalse(motoElectrica.esCocheElectrico());
     }
-
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdNulo() {
 		new GasolineVehicle(null,"marca","modelo","matricula",100000,7);
-    }
-	
-	@Test(expected = IllegalArgumentException.class)
-    public void testConstructorFalloPorMatriculaImposible() {
-		new GasolineVehicle("id","marca","modelo","12345ABCDE",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
@@ -103,6 +101,10 @@ public class VehiculoTest {
 		new GasolineVehicle("id","marca","modelo","",100000,7);
     }
 	
+	@Test(expected = IllegalArgumentException.class)
+    public void testConstructorFalloPorMatriculaImposible() {
+		new GasolineVehicle("id","marca","modelo","12345ABCDE",100000,7);
+    }
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorKmTotalesNegativo() {
@@ -214,7 +216,6 @@ public class VehiculoTest {
 		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
 		vehiculo.setKmTotales(90000);
 	}
-	
 	//------------------------------Test toString-----------------------------------------------
 	@Test
     public void testToStringGasolineVehicle() {

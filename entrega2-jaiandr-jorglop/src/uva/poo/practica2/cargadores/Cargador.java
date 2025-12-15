@@ -5,7 +5,7 @@ package uva.poo.practica2.cargadores;
  * @author jaiandr, jorglop.
  *
  */
-public abstract class Cargador {
+public abstract class Cargador implements Cloneable {
 
 	private String id;
 	private TipoCorriente corriente;
@@ -65,15 +65,25 @@ public abstract class Cargador {
 	public TipoCorriente getCorriente() {
 		return corriente;
 	}
-
 	/**
-	 * Modifica el tipo de corriente del cargador
+	 * 
 	 * @param corriente
 	 */
 	public void setCorriente(TipoCorriente corriente) {
-		this.corriente = corriente;
+		if(corriente == null){
+            throw new IllegalArgumentException("La corriente no puede ser nula.");
+        }
+        if (corriente.equals(TipoCorriente.ALTERNA)) {
+        	if (this.potenciaRecarga > 22 || this.potenciaRecarga < 3.7) {
+                throw new IllegalArgumentException("No se puede establecer corriente ALTERNA.");
+            }
+        } else if (corriente.equals(TipoCorriente.CONTINUA)) {
+        	if (this.potenciaRecarga <= 22) {
+                throw new IllegalArgumentException("No se puede establecer corriente CONTINUA.");
+            }
+        }
+        this.corriente = corriente;
 	}
-
 	/**
 	 * Devuelve la potencia de recarga del cargador en voltios
 	 * @return la potencia de recarga del cargador
@@ -87,8 +97,16 @@ public abstract class Cargador {
 	 * @param potenciaRecarga
 	 */
 	public void setPotenciaRecarga(double potenciaRecarga) {
-		this.potenciaRecarga = potenciaRecarga;
-	}
+        if (potenciaRecarga <= 0) {
+            throw new IllegalArgumentException("La potencia de Recarga nunca es menor o igual a 0.");
+        }
+        if (potenciaRecarga >= 3.7 && potenciaRecarga <= 22) {
+            this.corriente = TipoCorriente.ALTERNA;
+        } else if (potenciaRecarga > 22) {
+            this.corriente = TipoCorriente.CONTINUA;
+        }
+        this.potenciaRecarga = potenciaRecarga;
+    }
 	
 	/**
 	 * Devuelve la tarifa por KWh del cargador
@@ -137,8 +155,8 @@ public abstract class Cargador {
         if (this == obj) {
             return true;
         }
-        if (!super.equals(obj)) {
-            return false;
+        if (obj == null) {
+        	return false;
         }
         if (getClass() != obj.getClass()) {
             return false;

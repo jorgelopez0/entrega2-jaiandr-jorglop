@@ -4,30 +4,68 @@ import static org.junit.Assert.*;
 
 import java.util.ArrayList;
 
-import  org.junit.Test;
-
+import org.junit.Test;
+import org.junit.Before;
 import uva.poo.practica2.vehiculos.ElectricCar;
+import uva.poo.practica2.vehiculos.ElectricMoto;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 public class VehiculoTest {
 	
+	private GasolineVehicle vehiculoCombustion;
+	private ElectricCar cocheElectrico;
+	private ElectricMoto motoElectrica;
+
+	
+	@Before
+    public void setUp() {
+        vehiculoCombustion = new GasolineVehicle("V001", "Toyota", "Corolla", "1234ABC", 0, 8.5);
+        
+        cocheElectrico = new ElectricCar("V002", "Tesla", "Model 3", "5678DEF",70, 0, 50.0, 15.0);
+        
+        motoElectrica = new ElectricMoto("V003", "Zero", "SR/F", "9012GHI",50, 0, 8.0, 10.0);
+    }
+
 	//------------------------------Test constructor-----------------------------------------------
 
+	public void testConstructorGasolineVehicleValido() {
+        assertNotNull(vehiculoCombustion);
+        assertEquals("V001", vehiculoCombustion.getId());
+        assertEquals("Toyota", vehiculoCombustion.getMarca());
+        assertEquals("Corolla", vehiculoCombustion.getModelo());
+        assertEquals("1234ABC", vehiculoCombustion.getMatricula());
+        assertEquals(0, vehiculoCombustion.getKmTotales(), 0.01);
+    }
 	@Test
-	public void vehiculoValido() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000.0,7.0);
-		assertNotNull(vehiculo);
-		assertEquals("ID",vehiculo.getId());
-		assertEquals("marca",vehiculo.getMarca());
-		assertEquals("matricula",vehiculo.getMatricula());
-		assertEquals(vehiculo.calcularAutonomia(),vehiculo.getKmAutonomia(),0.001);
-		assertEquals(100000,vehiculo.getKmTotales(),0.001);
-	}
+    public void testConstructorElectricCarValido() {
+        assertNotNull(cocheElectrico);
+        assertEquals("V002", cocheElectrico.getId());
+        assertEquals("Tesla", cocheElectrico.getMarca());
+        assertEquals("Model 3", cocheElectrico.getModelo());
+        assertEquals("5678DEF", cocheElectrico.getMatricula());
+        assertTrue(cocheElectrico.esCocheElectrico());
+        assertFalse(cocheElectrico.esMotoElectrica());
+    }
+    
+    @Test
+    public void testConstructorElectricMotoValido() {
+        assertNotNull(motoElectrica);
+        assertEquals("V003", motoElectrica.getId());
+        assertEquals("Zero", motoElectrica.getMarca());
+        assertTrue(motoElectrica.esMotoElectrica());
+        assertFalse(motoElectrica.esCocheElectrico());
+    }
+
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorIdNulo() {
 		new GasolineVehicle(null,"marca","modelo","matricula",100000,7);
+    }
+	
+	@Test(expected = IllegalArgumentException.class)
+    public void testConstructorFalloPorMatriculaImposible() {
+		new GasolineVehicle("id","marca","modelo","12345ABCDE",100000,7);
     }
 	
 	@Test(expected = IllegalArgumentException.class)
@@ -198,7 +236,7 @@ public class VehiculoTest {
 	
 	//------------------------------Test equals-----------------------------------------------
 	@Test
-    public void testEqualsYHashCode() {
+    public void testEquals() {
         
 	}
 	

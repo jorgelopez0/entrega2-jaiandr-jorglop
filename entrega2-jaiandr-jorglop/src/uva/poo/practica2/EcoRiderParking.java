@@ -317,13 +317,16 @@ public class EcoRiderParking {
 	 * @throws IllegalArgumentException si el estado de la plaza no es OCUPADA o RESERVADA
 	 * @throws IllegalArgumentException si no hay un vehiculo en la plaza
 	 */
-	public void alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente) {
+	public void alquilarVehiculo(String idPlaza, TarjetaMonedero tarjetaCliente, int ocupantes) {
 		if (idPlaza == null || idPlaza.trim().isEmpty()) {
 	    	throw new IllegalArgumentException("La lista de plazas es nula o vacia.");
 		}
 		if (tarjetaCliente == null) {
 	        throw new IllegalArgumentException("La tarjeta del cliente no puede ser nula.");
 	    }
+		if (ocupantes <= 0) {
+			throw new IllegalArgumentException("El numero de ocupantes no puede ser ni 0 ni negativo");
+		}
 		Plaza plaza = buscaPlaza(idPlaza);
 		EstadoPlaza estado = plaza.getEstado();
 		if((estado == EstadoPlaza.OCUPADA || estado == EstadoPlaza.RESERVADA) && plaza.getVehiculoAparcado() != null) {
@@ -334,6 +337,7 @@ public class EcoRiderParking {
 		    }else {
 				tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
 				plaza.setDisponible();
+				plaza.getVehiculoAparcado().setNumeroOcupantes(ocupantes);
 				plaza.setVehiculoAparcado(null);
 		    }
 		}else {

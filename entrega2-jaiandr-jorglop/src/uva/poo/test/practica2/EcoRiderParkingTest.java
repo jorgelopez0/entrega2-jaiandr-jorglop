@@ -352,56 +352,66 @@ public class EcoRiderParkingTest {
     
     @Test 
     public void testAlquilarVehiculoEnUnaPlazaOcupada() {
-    	aparcamiento.alquilarVehiculo("P_SC1",tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC1",tarjetaConSaldo,3);
     	assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC1")); 
 
     }
     
+    @Test (expected = IllegalArgumentException.class)
+    public void testAlquilarVehiculoConOcupantesNegativos() {
+    	aparcamiento.alquilarVehiculo("P_SC1",tarjetaConSaldo,-3);
+    }
+    
+    @Test (expected = IllegalArgumentException.class)
+    public void testAlquilarVehiculoConOcupantesCero() {
+    	aparcamiento.alquilarVehiculo("P_SC1",tarjetaConSaldo,0);
+    }
+    
     @Test 
     public void testAlquilarVehiculoEnUnaPlazaReservada() {
-    	aparcamiento.alquilarVehiculo("P_SC3",tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC3",tarjetaConSaldo,3);
         assertEquals(EstadoPlaza.DISPONIBLE,aparcamiento.getEstadoPlaza("P_SC3"));
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoEnPlazaInoperativa() {
-    	aparcamiento.alquilarVehiculo("P_SC2",tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC2",tarjetaConSaldo,3);
         assertEquals(EstadoPlaza.INOPERATIVA,aparcamiento.getEstadoPlaza("P_SC2"));
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoInexistente() {
-    	aparcamiento.alquilarVehiculo("P-1",tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P-1",tarjetaConSaldo,3);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoTarjetaNula(){
-    	aparcamiento.alquilarVehiculo("P_SC3",null);
+    	aparcamiento.alquilarVehiculo("P_SC3",null,3);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoSaldoInsuficiente(){
-    	aparcamiento.alquilarVehiculo("P_SC3",tarjetaSinSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC3",tarjetaSinSaldo,3);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoPlazaNula() {
-    	aparcamiento.alquilarVehiculo(null,tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo(null,tarjetaConSaldo,3);
     }
    
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoIdPlazaVacio() {
-    	aparcamiento.alquilarVehiculo("",tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("",tarjetaConSaldo,3);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoPlazaOcupadaSinVehiculo() {
-    	aparcamiento.alquilarVehiculo("P_SC4", tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC4", tarjetaConSaldo,3);
     }
     
     @Test (expected = IllegalArgumentException.class)
     public void testAlquilarVehiculoPlazaReservadaSinVehiculo() {
-    	aparcamiento.alquilarVehiculo("P_SC5", tarjetaConSaldo);
+    	aparcamiento.alquilarVehiculo("P_SC5", tarjetaConSaldo,3);
     }
     
     //--------------------Tests de Devolver Vehiculo-------------------------------------

@@ -34,6 +34,7 @@ public class GasolineVehicle extends Vehiculo{
 		}
 		this.consumoMedioPor100KmLitros = consumoMedioPor100KmLitros;
         this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
+        this.numeroOcupantes = 0;
         
         super.setKmAutonomia(calcularAutonomia());
 	}
@@ -58,6 +59,7 @@ public class GasolineVehicle extends Vehiculo{
      * @param numeroOcupantes Numero de personas (minimo 1)
      * @throws IllegalArgumentException si es menor que 1
      */
+    @Override
     public void setNumeroOcupantes(int numeroOcupantes) {
         if (numeroOcupantes < 1) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");

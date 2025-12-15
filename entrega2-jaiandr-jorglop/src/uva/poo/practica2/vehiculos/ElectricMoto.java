@@ -23,7 +23,7 @@ public class ElectricMoto extends ElectricVehicle{
 		}
 		this.capacidadBateriaKW = capacidadBateriaKW;
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
-		this.numeroOcupantes = 2;
+		this.numeroOcupantes = 0;
 		// Potencia de recarga de 6,9 kwH con corriente alterna
 		
 		super.setKmAutonomia(calcularAutonomia());
@@ -89,6 +89,7 @@ public class ElectricMoto extends ElectricVehicle{
      * @param numeroOcupantes Numero de personas (minimo 1)
      * @throws IllegalArgumentException si es menor que 1 o mayor que 5 (maximo en un coche)
      */
+	@Override
     public void setNumeroOcupantes(int numeroOcupantes) {
         if (numeroOcupantes < 1 || numeroOcupantes > 5) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");

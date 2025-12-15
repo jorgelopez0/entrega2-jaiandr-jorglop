@@ -57,6 +57,8 @@ public abstract class Vehiculo implements Cloneable{
 	
 	public abstract boolean esCocheElectrico();
 	
+	public abstract void setNumeroOcupantes(int numeroOcupantes);
+	
 	/**
 	 * Funcion para calcular los km de autonomia del vehiculo
 	 * @param consumoMedio

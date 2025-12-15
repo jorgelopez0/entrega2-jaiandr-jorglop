@@ -32,6 +32,7 @@ public class VehiculoTest {
         motoElectrica = new ElectricMoto("V003", "Zero", "SR/F", "9012GHI",50, 0, 8.0, 10.0);
     }
 	
+	@Test
 	public void testConstructorGasolineVehicleValido() {
         assertNotNull(vehiculoCombustion);
         assertEquals("V001", vehiculoCombustion.getId());

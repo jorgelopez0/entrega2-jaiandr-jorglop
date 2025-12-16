@@ -2,6 +2,8 @@ package uva.poo.test.practica2.vehiculos;
 
 import static org.junit.Assert.*;
 import uva.poo.practica2.vehiculos.ElectricVehicle;
+import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 
@@ -141,5 +143,19 @@ public class ElectricVehicleTest {
         
          assertEquals(expected,vehiculo.toString());
 	}
+	
+	//-------------------------Tests de clone--------------------------------------
+	@Test
+    public void testClone() {
+        ElectricVehicle clon = coche.clone(); 
+		coche = new ElectricCar("ID_G","Ford","Focus","1234ABC", 1000.0, 50.0, 40.0, 0.5);
+        assertNotSame(clon, coche);       
+        assertEquals(clon, coche);
+        assertEquals(coche.getCapacidadBateriaKW(), clon.getCapacidadBateriaKW(), 0.001);
+        assertEquals(coche.getRecarga(), clon.getRecarga(), 0.001);
+        assertEquals(coche.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
+    }
+	
+	//-------------------------Tests de equals--------------------------------------
 
 }

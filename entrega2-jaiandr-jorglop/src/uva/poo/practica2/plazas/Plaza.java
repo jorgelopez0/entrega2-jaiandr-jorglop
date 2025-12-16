@@ -181,4 +181,20 @@ public abstract class Plaza implements Cloneable{
 		Plaza otra = (Plaza) obj;
 		return Objects.equals(this.estado, otra.estado);
 	}
+	
+	/**
+     * Devuelve una representación en texto de la Plaza.
+     * Muestra ID, estado y el vehículo si lo hay.
+     * @return String con la información de la plaza.
+     */
+    @Override
+    public String toString() {
+    	String infoVehiculo = "";
+    	if(vehiculoAparcado != null) {
+    		infoVehiculo = vehiculoAparcado.toString() ;
+    	}else {
+    		infoVehiculo = "Vacio";
+    	}
+    	return "Plaza [ID=" + id + ", Estado=" + estado + ", Vehiculo=" + infoVehiculo + "]";
+    }
 }

@@ -5,6 +5,8 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
+import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaConCargador;
@@ -16,10 +18,12 @@ import uva.poo.practica2.vehiculos.Vehiculo;
  * @author jaiandr, jorglop.
  */
 public class PlazaTest {
+	private Plaza plaza;
 	private Vehiculo vehiculo;
 	@Before
     public void setUp() {
         vehiculo = new GasolineVehicle("V01", "Seat", "Ibiza","1234BBB", 50.0, 8.7);
+        plaza = new PlazaSinCargador("P1",EstadoPlaza.DISPONIBLE);
     }
 	// --- Tests para el constructor ---
 	@Test
@@ -219,5 +223,56 @@ public class PlazaTest {
 		Plaza plaza = new PlazaSinCargador("V01", EstadoPlaza.OCUPADA, vehiculo);
 		assertEquals(vehiculo, plaza.getVehiculoAparcado());
     }
-  
+   // --- Test para equals ---
+    @Test
+    public void testEqualsIgualId() {
+        assertTrue(plaza.equals(plaza));
+    }
+    
+    @Test
+    public void testEqualsObjetosDistintosMismoId() {
+        Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculo);
+        Plaza p2 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA, vehiculo);
+        
+        assertTrue(p1.equals(p2));
+    }
+    @Test
+    public void testEqualsObjetosDistintasClases() {
+        Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculo);
+		Cargador cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
+        Plaza p2 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculo);
+        
+        assertFalse(p1.equals(p2));
+    }
+	@Test
+    public void testEqualsNulo() {
+        assertFalse(plaza.equals(null));
+    }
+	@Test
+    public void testEqualsOtraClase() {
+        assertFalse(plaza.equals("Un String"));
+    }
+	@Test
+    public void testToStringVacio() {
+		plaza = new PlazaSinCargador("P1",EstadoPlaza.DISPONIBLE);
+        String esperado = "PlazaSinCargador [Plaza [ID=P1, Estado=DISPONIBLE, Vehiculo=Vacio]]";
+        assertEquals(esperado, plaza.toString());
+    }
+	@Test
+    public void testToString() {
+		plaza = new PlazaSinCargador("P1",EstadoPlaza.OCUPADA, vehiculo);
+        String esperado = "PlazaSinCargador [Plaza [ID=P1, Estado=OCUPADA"+
+		", Vehiculo=Vehiculo ID= V01, Marca= Seat, Modelo= Ibiza, Matricula= 1234BBB"+
+        ", Autonomia= 517.2413793103449 km, KmTotales= 50.0 km "+
+		"Litros de combustible actual= 45.0 L Consumo medio cada 100 km= 8.7 L]]";
+        assertEquals(esperado, plaza.toString());
+    }
+	
+	@Test
+    public void testClone() {
+        Plaza clon = plaza.clone();  
+        assertNotSame(clon, plaza);        
+        assertEquals(clon, plaza);       
+    }
+    
 }

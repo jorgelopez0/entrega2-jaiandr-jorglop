@@ -1,6 +1,9 @@
 package uva.poo.practica2.plazas;
 
+import java.util.Objects;
+
 import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
@@ -58,5 +61,34 @@ public class PlazaSinCargador extends Plaza{
 	    costeRecarga = vehiculo.getRecarga() * 1.5;
 	    return tasaAlquiler + costeRecarga;
 	}
-	 
+	
+	@Override
+    public PlazaSinCargador clone() {
+		return (PlazaSinCargador) super.clone();
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if(obj == null) {
+			return false;
+		}
+		if (!super.equals(obj)) {
+            return false;
+        }
+		if(!(obj instanceof Plaza)) {
+			return false;
+		}
+		if (getClass() != obj.getClass()) {
+            return false;
+        }
+		return true;
+	}
+	
+	@Override
+	public String toString() {
+		return "PlazaSinCargador [" +super.toString()+"]";
+	}
 }

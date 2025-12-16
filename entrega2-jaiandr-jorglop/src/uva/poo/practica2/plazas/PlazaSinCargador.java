@@ -51,11 +51,11 @@ public class PlazaSinCargador extends Plaza{
 	
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-	    Vehiculo v = getVehiculoAparcado();
-	    if (v == null) return tasaAlquiler;
+	    Vehiculo vehiculo = getVehiculoAparcado();
+	    if (vehiculo == null) return tasaAlquiler;
 
 	    double costeRecarga = 0;
-	    costeRecarga = v.getRecarga() * 1.5;
+	    costeRecarga = vehiculo.getRecarga() * 1.5;
 	    return tasaAlquiler + costeRecarga;
 	}
 	 

@@ -2,19 +2,25 @@ package uva.poo.test.practica2.plazas;
 
 import static org.junit.Assert.*;
 
-
+import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaConCargador;
 import uva.poo.practica2.plazas.PlazaSinCargador;
+import uva.poo.practica2.vehiculos.GasolineVehicle;
+import uva.poo.practica2.vehiculos.Vehiculo;
 /**
  * Test unitario de la clase PlazaTest.
  * @author jaiandr, jorglop.
  */
 public class PlazaTest {
-	
+	private Vehiculo vehiculo;
+	@Before
+    public void setUp() {
+        vehiculo = new GasolineVehicle("V01", "Seat", "Ibiza","1234BBB", 50.0, 8.7);
+    }
 	// --- Tests para el constructor ---
 	@Test
 	public void testInicializacionValida() {
@@ -25,7 +31,7 @@ public class PlazaTest {
 		
 	}
 	
-	@Test
+	@Test(expected = IllegalArgumentException.class)
 	public void testInicializacionConEstadoOcupada() {
 		Plaza plaza = new PlazaSinCargador("P1",EstadoPlaza.OCUPADA);
 		assertNotNull(plaza);
@@ -70,7 +76,24 @@ public class PlazaTest {
         Plaza plaza = new PlazaSinCargador("D20", EstadoPlaza.INOPERATIVA);
         plaza.setId("");
     }
-    
+    //--- Plazas con Vehiculo ---
+    @Test
+	public void testInicializacionPlazaVehiculoConEstadoDisponible() {
+		Plaza plaza = new PlazaSinCargador("P1",EstadoPlaza.OCUPADA, vehiculo);
+		assertNotNull(plaza);
+		assertEquals("P1",plaza.getId());
+		assertEquals(EstadoPlaza.OCUPADA,plaza.getEstado());
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidadIdNulo() {
+		new PlazaSinCargador(null, EstadoPlaza.DISPONIBLE, vehiculo);
+	}
+	
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidaIdVacio() {
+		new PlazaSinCargador(" ",EstadoPlaza.DISPONIBLE, vehiculo);
+	}
 	
 	// --- Tests para GetEstado ---
 
@@ -99,7 +122,7 @@ public class PlazaTest {
     @Test(expected = IllegalStateException.class)
     public void testSetReservadaInvalidaDesdeOcupada() {
         // No se puede reservar una plaza que ya esta ocupada
-        Plaza plaza = new PlazaSinCargador("F07", EstadoPlaza.OCUPADA);
+        Plaza plaza = new PlazaSinCargador("F07", EstadoPlaza.OCUPADA,vehiculo);
         plaza.setReservada();
     }
     
@@ -130,7 +153,7 @@ public class PlazaTest {
     @Test(expected = IllegalStateException.class)
     public void testSetOcupadaInvalidaDesdeOcupada() {
         // Ya esta ocupada
-        Plaza plaza = new PlazaSinCargador("G03", EstadoPlaza.OCUPADA);
+        Plaza plaza = new PlazaSinCargador("G03", EstadoPlaza.OCUPADA,vehiculo);
         plaza.setOcupada();
     }
 
@@ -144,11 +167,11 @@ public class PlazaTest {
  // --- Tests para setDisponible() ---
 
     @Test
-    public void testSetDisponibleDesdeOcupada() {
-        Plaza plaza = new PlazaSinCargador("H01", EstadoPlaza.OCUPADA);
-        plaza.setDisponible();
-        assertEquals(EstadoPlaza.DISPONIBLE, plaza.getEstado());
-    }
+	public void testSetDisponibleDesdeOcupada() {
+		Plaza plaza = new PlazaSinCargador("H01", EstadoPlaza.OCUPADA, vehiculo);
+		plaza.setDisponible();
+		assertEquals(EstadoPlaza.DISPONIBLE, plaza.getEstado());
+	}
     
     @Test
     public void testSetDisponibleDesdeReservada() {
@@ -177,12 +200,11 @@ public class PlazaTest {
     }
     
     @Test
-    public void testSetInoperativaDesdeOcupada() {
-        // Se estropea mientras esta ocupada, se marca como tal.
-        Plaza plaza = new PlazaSinCargador("I02", EstadoPlaza.OCUPADA);
-        plaza.setInoperativa();
-        assertEquals(EstadoPlaza.INOPERATIVA, plaza.getEstado());
-    }
+	public void testSetInoperativaDesdeOcupada() {
+		Plaza plaza = new PlazaSinCargador("I02", EstadoPlaza.OCUPADA, vehiculo);
+		plaza.setInoperativa();
+		assertEquals(EstadoPlaza.INOPERATIVA, plaza.getEstado());
+	}
 
     @Test
     public void testSetInoperativaDesdeReservada() {
@@ -191,4 +213,11 @@ public class PlazaTest {
         plaza.setInoperativa();
         assertEquals(EstadoPlaza.INOPERATIVA, plaza.getEstado());
     }
+  // ---- Test para Vehiculos----
+    @Test
+	public void testGetVehiculo() {
+		Plaza plaza = new PlazaSinCargador("V01", EstadoPlaza.OCUPADA, vehiculo);
+		assertEquals(vehiculo, plaza.getVehiculoAparcado());
+    }
+  
 }

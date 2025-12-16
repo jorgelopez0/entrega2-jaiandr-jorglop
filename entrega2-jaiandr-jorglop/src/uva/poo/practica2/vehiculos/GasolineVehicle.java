@@ -78,15 +78,17 @@ public class GasolineVehicle extends Vehiculo{
 	}
 	
 	/**
-	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar y devuelve los litros gastados
-	 * @return los litros gastados
+	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar 
 	 */
-	public double rellenarDeposito() {
-		double litrosGastados = CAPACIDAD_DEPOSITO - litrosNivelCombustibleActual;
+	public void rellenarDeposito() {
 		this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
-		return litrosGastados;
 	}
 	
+	@Override
+	public double getRecarga() {
+		double recarga = CAPACIDAD_DEPOSITO - this.litrosNivelCombustibleActual;
+		return recarga;
+	}
 	/**
 	 * Comprueba que el vehiculo no es electrico
 	 * @return false
@@ -110,18 +112,6 @@ public class GasolineVehicle extends Vehiculo{
 	public double getFianzaAPagar(double fianza) {
 		fianza += (fianza*0.05)*numeroOcupantes; 
 		return fianza;
-	}
-	/**
-	 * Devuelve el coste del alquiler para los vehiculos a gasolina, sumandole
-	 * a la tasa que impone el parking el coste de recarga correspondiente
-	 * @param tasaAlquiler la tasa que impone el parking
-	 * @return el coste del alquiler
-	 */
-	@Override
-	public double getPagoAlquiler(double tasaAlquiler) {
-		double costeRecarga = IMPORTE_POR_LITRO_GASOLINA * rellenarDeposito();
-		double pagoAlquiler = costeRecarga + tasaAlquiler;
-		return pagoAlquiler;
 	}
 	
 	@Override

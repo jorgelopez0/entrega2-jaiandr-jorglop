@@ -68,5 +68,23 @@ public class PlazaConCargador extends Plaza{
         }
 		this.cargador = cargador;
 	}
+	
+	@Override
+	public double getPagoAlquiler(double tasaAlquiler) {
+	    Vehiculo v = getVehiculoAparcado();
+	    if (v == null) return tasaAlquiler;
+
+	    double costeRecarga = 0;
+	    
+	    if (v.esCocheElectrico() || v.esMotoElectrica()) {
+	        double tarifa = this.getCargador().getTarifaPorKWh();
+	        double kwNecesarios = v.getRecarga();
+	        costeRecarga = tarifa * kwNecesarios; // costeRecarga = tarifa * capacidad * (100 - porcentaje) / 100
+	    } else {
+	        costeRecarga = v.getRecarga() * 1.5;
+	    }
+
+	    return tasaAlquiler + costeRecarga;
+	}
 
 }

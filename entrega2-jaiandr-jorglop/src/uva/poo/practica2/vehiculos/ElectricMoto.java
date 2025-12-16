@@ -98,6 +98,17 @@ public class ElectricMoto extends ElectricVehicle{
     }
 	
 	/**
+	 * Devuelve los kw que se tienen que utilizar para recargar el vehiculo 
+	 * @return los kw para efectuar la recarga al maximo
+	 */ 
+	@Override
+	public double getRecarga() {
+		double estadoCargaBateriaPorcentaje = 100.0 - super.getPorcentajeCargaBateria();
+		double recarga = this.capacidadBateriaKW * ((100 - estadoCargaBateriaPorcentaje)/100);
+		return recarga;
+	}
+	
+	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
 	 * @param kwCapacidadBateria
 	 * @param consumoMedio
@@ -123,14 +134,6 @@ public class ElectricMoto extends ElectricVehicle{
 		fianza -= fianza*0.1;
 		return fianza;
 	}
-	
-	@Override
-	public double getPagoAlquiler(double tasaAlquiler) {
-		double costeRecarga = 0;
-		double alquiler = tasaAlquiler + costeRecarga;
-		return alquiler;
-	}
-	
 	
 	@Override
 	public String toString() {

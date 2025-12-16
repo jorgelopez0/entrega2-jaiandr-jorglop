@@ -389,7 +389,7 @@ public class EcoRiderParking {
 			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
 		}
 		String credencialdeDescarga = "6Z1y00Nm31aA-571";
-		double alquiler = vehiculo.getPagoAlquiler(tasaAlquiler);
+		double alquiler = plaza.getPagoAlquiler(tasaAlquiler);
 		if (tarjetaCliente.getSaldoActual() < alquiler) {
 	        throw new IllegalArgumentException("Saldo insuficiente");
 	    }else {
@@ -416,6 +416,7 @@ public class EcoRiderParking {
 		}
 		throw new IllegalArgumentException("El id no corresponde a ninguna plaza existente");
 	}
+	
 	
 	/**
 	 * Calcula la distancia entre el aparcamiento actual y una coordenada GPS de referencia

@@ -58,6 +58,10 @@ public abstract class Vehiculo implements Cloneable{
 	 */
 	public abstract boolean esMotoElectrica();
 	
+	/**
+	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
+	 * @return true si es electrico, false si es de gasolina
+	 */
 	public abstract boolean esCocheElectrico();
 	
 	public abstract void setNumeroOcupantes(int numeroOcupantes);
@@ -74,7 +78,7 @@ public abstract class Vehiculo implements Cloneable{
 	 * @param tasaAlquiler
 	 * @return el valor del alquiler
 	 */
-	public abstract double getPagoAlquiler(double tasaAlquiler);
+	public abstract double getRecarga();
 	
 	/**
 	 * Devuelve la fianza a pagar correspondiente a cada vehiculo
@@ -216,8 +220,5 @@ public abstract class Vehiculo implements Cloneable{
 		return Objects.equals(this.matricula, otro.matricula);
 	}
 
-	@Override
-	public int hashCode() {
-	    return Objects.hash(matricula);
-	}
+	
 }

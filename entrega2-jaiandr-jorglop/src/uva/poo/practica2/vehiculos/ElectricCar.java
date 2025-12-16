@@ -134,17 +134,14 @@ public class ElectricCar extends ElectricVehicle{
 	}
 	
 	/**
-	 * Hereda de Vehiculo y calcula el alquiler que hay que pagar sumandole a la tasa 
-	 * inicial el coste de recarga correspondiente a este tipo de vehiculo
-	 * @param alquiler la cantidad impuesta por EcoRiderSharing
-	 * @return la tasa a pagar
+	 * Devuelve los kw que se tienen que utilizar para recargar el vehiculo 
+	 * @return los kw para efectuar la recarga al maximo
 	 */ 
 	@Override
-	public double getPagoAlquiler(double tasaAlquiler) {
+	public double getRecarga() {
 		double estadoCargaBateriaPorcentaje = 100.0 - super.getPorcentajeCargaBateria();
-		double costeRecarga = getTarifaEuroKwh() * this.capacidadBateriaKW * (estadoCargaBateriaPorcentaje/100.0);
-		double alquiler = tasaAlquiler + costeRecarga;
-		return alquiler;
+		double recarga = this.capacidadBateriaKW * (estadoCargaBateriaPorcentaje/100);
+		return recarga;
 	}
 	
 	/**

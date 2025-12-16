@@ -8,7 +8,6 @@ package uva.poo.practica2.vehiculos;
 public abstract class ElectricVehicle extends Vehiculo {
 	
 	private double porcentajeCargaBateria;
-	private double tarifaCargadorActual;
 	
 	/**
 	 * Construye un vehiculo electrico ya sea coche o moto
@@ -18,10 +17,14 @@ public abstract class ElectricVehicle extends Vehiculo {
 	 * @param matricula
 	 * @param kmTotales
 	 * @param porcentajeCargaBateria
+	 * @throws IllegalArgumentException si la bateria no esta entre 0 y 100
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
 		double porcentajeCargaBateria) {
 		super(id, marca, modelo, matricula, kmTotales);
+		if(porcentajeCargaBateria < 0 || porcentajeCargaBateria > 100) {
+			throw new IllegalArgumentException("La bateria debe estar entre 0 y 100");
+		}
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
 	
@@ -33,17 +36,9 @@ public abstract class ElectricVehicle extends Vehiculo {
 		return porcentajeCargaBateria;
 	}
 	
-	
-	public double getTarifaEuroKwh() {
-        return this.tarifaCargadorActual;
-    }
-	
-	public void setTarifaCargadorActual(double tarifa) {
-        if(tarifa < 0) {
-            throw new IllegalArgumentException("La tarifa no puede ser negativa.");
-        }
-        this.tarifaCargadorActual = tarifa;
-    }
+	public void setPorcentajeCargaBateria(double porcentaje) {
+		this.porcentajeCargaBateria = porcentaje;
+	}
 	
 	@Override
 	public String toString() {

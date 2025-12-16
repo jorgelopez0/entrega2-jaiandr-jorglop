@@ -48,5 +48,15 @@ public class PlazaSinCargador extends Plaza{
 	public void setCargador(Cargador cargador) {
 		throw new IllegalArgumentException("Esto es una plaza sin cargador");
 	}
+	
+	@Override
+	public double getPagoAlquiler(double tasaAlquiler) {
+	    Vehiculo v = getVehiculoAparcado();
+	    if (v == null) return tasaAlquiler;
+
+	    double costeRecarga = 0;
+	    costeRecarga = v.getRecarga() * 1.5;
+	    return tasaAlquiler + costeRecarga;
+	}
 	 
 }

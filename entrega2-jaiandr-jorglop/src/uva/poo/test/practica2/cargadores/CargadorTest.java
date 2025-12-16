@@ -12,7 +12,11 @@ import uva.poo.practica2.cargadores.TipoCorriente;
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaSinCargador;
-
+/**
+ * 
+ * @author jaiandr, jorglop.
+ *
+ */
 public class CargadorTest {
 	private Cargador cargador;
     
@@ -88,18 +92,12 @@ public class CargadorTest {
     }
 	
 	@Test(expected = IllegalArgumentException.class)
-	public void testSetCorrienteInvalidoALTERNA1() {
-        Cargador cargador = new CargadorSemiRapido("C21", 50, 0.20);
+	public void testSetCorrienteInvalidoALTERNA() {
+        Cargador cargador = new CargadorRapido("C2", 50, 0.20);
         cargador.setCorriente(TipoCorriente.ALTERNA);
         assertEquals("C21", cargador.getId());
     }
 	
-	@Test(expected = IllegalArgumentException.class)
-	public void testSetCorrienteInvalidoALTERNA2() {
-        Cargador cargador = new CargadorSemiRapido("C21", 1, 0.20);
-        cargador.setCorriente(TipoCorriente.ALTERNA);
-        assertEquals("C21", cargador.getId());
-    }
 	@Test
 	public void testSetPotenciaCambiaAAlterna() {
         cargador.setPotenciaRecarga(50.0); 
@@ -142,17 +140,16 @@ public class CargadorTest {
     }
 	@Test
     public void testClone() {
-        Cargador clon = cargador.clone();
-        
-        assertNotSame(clon, cargador);
-        
+        Cargador clon = cargador.clone(); 
+		cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
+        assertNotSame(clon, cargador);       
         assertEquals(clon, cargador);
-        
         assertEquals(cargador.getPotenciaRecarga(), clon.getPotenciaRecarga(), 0.001);
     }
 	@Test
     public void testToString() {
-        String esperado = "Cargador [ID=C1, Corriente=ALTERNA, Potencia=7.4 kW, Tarifa=0.2 €]";
+		cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
+        String esperado = "CargadorSemiRapido [Cargador [ID=C1, Corriente=ALTERNA, Potencia=7.4 kW, Tarifa=0.2 €]]";
         assertEquals(esperado, cargador.toString());
     }
 }

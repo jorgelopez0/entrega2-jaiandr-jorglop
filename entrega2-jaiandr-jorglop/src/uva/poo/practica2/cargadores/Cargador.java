@@ -78,7 +78,7 @@ public abstract class Cargador implements Cloneable {
                 throw new IllegalArgumentException("No se puede establecer corriente ALTERNA.");
             }
         } else if (corriente.equals(TipoCorriente.CONTINUA)) {
-        	if (this.potenciaRecarga <= 22) {
+        	if (this.potenciaRecarga < 22) {
                 throw new IllegalArgumentException("No se puede establecer corriente CONTINUA.");
             }
         }

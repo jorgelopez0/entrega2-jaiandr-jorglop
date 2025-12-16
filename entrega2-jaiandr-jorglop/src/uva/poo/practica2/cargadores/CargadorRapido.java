@@ -16,7 +16,7 @@ public class CargadorRapido extends Cargador{
 	 */
 	public CargadorRapido(String id, double potenciaRecarga, double tarifaPorKWh) {
 		super(id, TipoCorriente.CONTINUA, potenciaRecarga, tarifaPorKWh);
-		if(potenciaRecarga <= 22) {
+		if(potenciaRecarga < 22) {
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores rapidos es siempre mayor a 22 kw.");
 		}
 	}

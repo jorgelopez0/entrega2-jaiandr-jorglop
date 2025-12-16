@@ -9,11 +9,10 @@ import uva.poo.practica2.vehiculos.ElectricCar;
 
 public class ElectricCarTest {
 
-    // Valores válidos de ejemplo
     private static final String ID_VALIDO = "EC01";
     private static final String MARCA_VALIDA = "Tesla";
     private static final String MODELO_VALIDO = "Model 3";
-    private static final String MATRICULA_VALIDA = "ELEC-001";
+    private static final String MATRICULA_VALIDA = "1234ABC";
     private static final double KMTOTALES_VALIDOS = 5000.0;
     private static final double PORCENTAJE_CARGA_VALIDO = 85.0;
     private static final double CAPACIDAD_VALIDA = 40.0;     // Entre 30 y 65
@@ -100,6 +99,19 @@ public class ElectricCarTest {
     	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
     }
     
+  //-------------------------Tests de esElectrico--------------------------------------
+    
+    @Test
+    public void testesCocheElectrico() {
+    	assertTrue(coche.esCocheElectrico());
+    }
+    
+    @Test
+    public void testesMotoElectrico() {
+    	assertFalse(coche.esMotoElectrica());
+    }
+
+    
   //-------------------------Tests de setCapacidad--------------------------------------
     @Test
     public void testsetCapacidadBateriaKW() {
@@ -171,7 +183,6 @@ public class ElectricCarTest {
         
         assertEquals(10000.0, car.calcularAutonomia(), 0.001);
     }
-  //-------------------------Tests de Calcular el alquiler--------------------------------------
     
     
     
@@ -179,12 +190,13 @@ public class ElectricCarTest {
 
     @Test
     public void testToString() {
-        ElectricCar vehiculo = new ElectricCar("ID_G","Ford","Focus","MTR-001", 
-                1000.0, 50.0, 35.0, 0.35);
+    	 ElectricCar vehiculo = new ElectricCar("ID_G","Ford","Focus","1234ABC", 
+                 1000.0, 50.0, 40.0, 0.5);
 
-        String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 10000.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 kw Capacidad de la bateria: 35.0 kw Consumo medio cada 100 km: 0.35 kw";
+         String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= 1234ABC, Autonomia= 8000.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 Capacidad de la bateria: 40.0 kw Consumo medio cada 100 km: 0.5 kw";
+
         
-        assertEquals(expected,vehiculo.toString());
+         assertEquals(expected,vehiculo.toString());
         
        
     }

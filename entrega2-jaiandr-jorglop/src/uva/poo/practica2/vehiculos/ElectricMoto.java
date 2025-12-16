@@ -64,11 +64,11 @@ public class ElectricMoto extends ElectricVehicle{
 	/**
 	 * Modifica la capacidad de la bateria en kw
 	 * @param capacidadBateriaKW
-	 * @throws IllegalArgumentException si la capacidad de la bateria de los coches no esta entre 30 y 65 kw
+	 * @throws IllegalArgumentException si la capacidad de la bateria de las motos no esta entre 4 y 11 kw
 	 */
 	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
-		if(capacidadBateriaKW < 30 || capacidadBateriaKW > 65) {
-			throw new IllegalArgumentException("La capacidad de la bateria de los coches esta entre 30 y 65 kw");
+		if(capacidadBateriaKW < 4 || capacidadBateriaKW > 11) {
+			throw new IllegalArgumentException("La capacidad de la bateria de las motos esta entre 4 y 11 kw");
 		}
 		this.capacidadBateriaKW = capacidadBateriaKW;
 	}
@@ -92,8 +92,8 @@ public class ElectricMoto extends ElectricVehicle{
      */
 	@Override
     public void setNumeroOcupantes(int numeroOcupantes) {
-        if (numeroOcupantes < 1 || numeroOcupantes > 5) {
-            throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
+        if (numeroOcupantes < 1 || numeroOcupantes > 2) {
+            throw new IllegalArgumentException("Debe haber al menos 1 ocupante y no mas de 2.");
         }
         this.numeroOcupantes = numeroOcupantes;
     }
@@ -128,7 +128,7 @@ public class ElectricMoto extends ElectricVehicle{
 	@Override
 	public String toString() {
 		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
-	+ consumoMedio100KmKW + " kw";
+				+ consumoMedio100KmKW + " kw";
 	}
 	
 	@Override

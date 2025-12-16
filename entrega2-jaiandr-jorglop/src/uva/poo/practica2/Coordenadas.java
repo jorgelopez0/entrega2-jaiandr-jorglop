@@ -164,9 +164,8 @@ public class Coordenadas {
         int grados = (int) valorabsolutogd;
         double minutosDecimales = (valorabsolutogd - grados) * 60.0;
         int minutos = (int) minutosDecimales;
-        int segundos = (int) Math.round((minutosDecimales - minutos) * 60.0);
-        String gms = (int)gd + "°" + minutos + "'" + segundos + "''" + " "+hemisferio;
-	    return gms;
+        int segundos = (int) Math.round((minutosDecimales - minutos) * 60.0); 
+	    return (int)gd + "°" + minutos + "'" + segundos + "''" + " "+hemisferio;
     }
 
     /**

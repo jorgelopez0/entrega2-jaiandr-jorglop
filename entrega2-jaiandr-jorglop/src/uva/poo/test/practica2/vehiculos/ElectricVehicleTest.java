@@ -38,6 +38,12 @@ public class ElectricVehicleTest {
                 1000.0, -0.1, 40.0, 0.5);
 	}
 	
+	@Test (expected = IllegalArgumentException.class)
+	public void testPorcentajeInvalidoInferiorCerca() {
+		new ElectricCar("ID_G","Ford","Focus","1234ABC", 
+                1000.0, -0.000000000001, 40.0, 0.5);
+	}
+	
 	@Test 
 	public void testPorcentajeCero() {
 		new ElectricCar("ID_G","Ford","Focus","1234ABC", 
@@ -56,6 +62,26 @@ public class ElectricVehicleTest {
                 1000.0, 100.1, 40.0, 0.5);
 	}
 	
+	@Test (expected = IllegalArgumentException.class)
+	public void testPorcentajeInvalidoSuperiorCerca() {
+		new ElectricCar("ID_G","Ford","Focus","1234ABC", 
+                1000.0, 100.000000001, 40.0, 0.5);
+	}
+	
+	//-------------------------Tests de getters--------------------------------------
+	@Test
+	public void testGetRecarga() {
+		double recarga = coche.getCapacidadBateriaKW() * ((100 - coche.getPorcentajeCargaBateria())/100);
+		assertEquals(recarga,coche.getRecarga(),0.0001);
+	}
+	
+	@Test 
+	public void testGetPorcentajeBateria() {
+	
+	}
+	//-------------------------Tests de set porcentaje--------------------------------------
+	
+	//-------------------------Tests de toString--------------------------------------
 	
 	@Test
     public void testToStringElectricCar() {

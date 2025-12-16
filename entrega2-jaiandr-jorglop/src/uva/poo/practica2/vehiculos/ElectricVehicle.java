@@ -28,6 +28,10 @@ public abstract class ElectricVehicle extends Vehiculo {
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
 	
+	/**
+	 * Funcion abstracta que comparten ElectricCar y ElectricMoto
+	 * @return capacidad de la bateria en kw
+	 */
 	public abstract double getCapacidadBateriaKW();
 	
 	/**

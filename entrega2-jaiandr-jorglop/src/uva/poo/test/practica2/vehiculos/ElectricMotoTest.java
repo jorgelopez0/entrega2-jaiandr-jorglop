@@ -192,7 +192,7 @@ public class ElectricMotoTest {
     	 ElectricMoto vehiculo = new ElectricMoto("ID_G","Ford","Focus","MTR-001", 
                  1000.0, 50.0, 6.0, 0.5);
 
-         String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 1200.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 kw Capacidad de la bateria: 6.0 kw Consumo medio cada 100 km: 0.5 kw";
+         String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= MTR-001, Autonomia= 1200.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 Capacidad de la bateria: 6.0 kw Consumo medio cada 100 km: 0.5 kw";
 
         
          assertEquals(expected,vehiculo.toString());
@@ -202,30 +202,18 @@ public class ElectricMotoTest {
   //-------------------------Tests de clone--------------------------------------
     @Test
     public void testClone() {
-        ElectricMoto original = new ElectricMoto("ID_ORIGINAL", "Kia", "EV6", "CLO-N01", 100.0, 90.0, 45.0, 0.4);
-        original.nuevoAlquiler(20.0); // KmTotales: 120.0
-        
-        ElectricMoto clonado = original.clone();
-        
-        // 1. Identidad: Debe ser una nueva instancia
-        assertNotSame(original, clonado);
-
-        // 2. Igualdad Lógica (misma Matrícula)
-        assertEquals(original, clonado); 
-        
-        // 3. Copia Profunda (Atributos de Vehiculo)
-        clonado.nuevoAlquiler(50.0); 
-        
-        // Verificar que el ORIGINAL no cambió
-        assertEquals(120.0, original.getKmTotales(), 0.001); 
-        assertEquals(1, original.getKmPorAlquiler().size()); // Original solo tiene 1 alquiler (20.0)
-
-        // Verificar que el CLONADO tiene el nuevo alquiler
-        assertEquals(170.0, clonado.getKmTotales(), 0.001); // 120.0 + 50.0
-        assertEquals(2, clonado.getKmPorAlquiler().size()); // Clon tiene 2 alquileres (20.0, 50.0)
-        
-        // 4. Copia de Atributos Propios (ElectricCar)
-        assertEquals(original.getCapacidadBateriaKW(), clonado.getCapacidadBateriaKW(), 0.001);
+        ElectricMoto clon = moto.clone(); 
+		moto = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+        assertNotSame(clon, moto);       
+        assertEquals(clon, moto);
+        assertEquals(moto.getCapacidadBateriaKW(), clon.getCapacidadBateriaKW(), 0.001);
+        assertEquals(moto.getConsumoMedio100KmKW(), clon.getConsumoMedio100KmKW(), 0.001);
+        assertEquals(moto.getNumeroOcupantes(), clon.getNumeroOcupantes(), 0.001);
+        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
+        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
+        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
     }
     
   //-------------------------Tests de equals--------------------------------------

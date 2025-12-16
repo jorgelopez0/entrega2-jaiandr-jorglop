@@ -9,9 +9,6 @@ import uva.poo.practica2.cargadores.Cargador;
 import uva.poo.practica2.cargadores.CargadorRapido;
 import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.cargadores.TipoCorriente;
-import uva.poo.practica2.plazas.EstadoPlaza;
-import uva.poo.practica2.plazas.Plaza;
-import uva.poo.practica2.plazas.PlazaSinCargador;
 /**
  * Test de Cargador
  * @author jaiandr, jorglop.

@@ -2,8 +2,6 @@ package uva.poo.test.practica2.vehiculos;
 
 import static org.junit.Assert.*;
 import uva.poo.practica2.vehiculos.ElectricVehicle;
-import uva.poo.practica2.cargadores.Cargador;
-import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 
@@ -75,6 +73,8 @@ public class ElectricVehicleTest {
 	public void testGetRecarga() {
 		double recarga = coche.getCapacidadBateriaKW() * ((100 - coche.getPorcentajeCargaBateria())/100);
 		assertEquals(recarga,coche.getRecarga(),0.0001);
+		// la capacidad es 40 la recarga deberia ser 20
+		assertEquals(20,coche.getRecarga(),0.0001);
 	}
 	
 	@Test 

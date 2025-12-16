@@ -11,6 +11,7 @@ import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaConCargador;
 import uva.poo.practica2.plazas.PlazaSinCargador;
+import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
 /**
@@ -91,12 +92,28 @@ public class PlazaTest {
 	
 	@Test(expected = IllegalArgumentException.class)
 	public void testInicializacionPlazaVehiculoInvalidadIdNulo() {
-		new PlazaSinCargador(null, EstadoPlaza.DISPONIBLE, vehiculo);
+		new PlazaSinCargador(null, EstadoPlaza.OCUPADA, vehiculo);
 	}
 	
 	@Test(expected = IllegalArgumentException.class)
 	public void testInicializacionPlazaVehiculoInvalidaIdVacio() {
-		new PlazaSinCargador(" ",EstadoPlaza.DISPONIBLE, vehiculo);
+		new PlazaSinCargador(" ",EstadoPlaza.OCUPADA, vehiculo);
+	}
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidaPlazaDisponible() {
+		new PlazaSinCargador("P1",EstadoPlaza.DISPONIBLE, null);
+	}
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidaPlazaReservada() {
+		new PlazaSinCargador("P1",EstadoPlaza.RESERVADA, null);
+	}
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidaPlazaInoperativa() {
+		new PlazaSinCargador("P1",EstadoPlaza.INOPERATIVA, null);
+	}
+	@Test(expected = IllegalArgumentException.class)
+	public void testInicializacionPlazaVehiculoInvalidaVehiculoNull() {
+		new PlazaSinCargador("P1",EstadoPlaza.OCUPADA, null);
 	}
 	
 	// --- Tests para GetEstado ---
@@ -228,7 +245,11 @@ public class PlazaTest {
     public void testEqualsIgualId() {
         assertTrue(plaza.equals(plaza));
     }
-    
+    @Test
+    public void testEqualsMismoObjeto() {
+        Plaza plaza = new PlazaSinCargador("P1", EstadoPlaza.DISPONIBLE);
+        assertTrue(plaza.equals(plaza));
+    }
     @Test
     public void testEqualsObjetosDistintosMismoId() {
         Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculo);
@@ -240,12 +261,18 @@ public class PlazaTest {
     public void testEqualsObjetosDistintasClases() {
         Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculo);
 		Cargador cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
-        Plaza p2 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculo);
+		Vehiculo vehiculoElectrico = new ElectricCar("V02", "Ford", "Focus","5678BBB",10000, 50.0, 40,0.7);
+        Plaza p2 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculoElectrico);
         
         assertFalse(p1.equals(p2));
     }
 	@Test
     public void testEqualsNulo() {
+        assertFalse(plaza.equals(null));
+    }
+	@Test
+    public void testEqualsConNull() {
+        Plaza plaza = new PlazaSinCargador("P1", EstadoPlaza.DISPONIBLE);
         assertFalse(plaza.equals(null));
     }
 	@Test

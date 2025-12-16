@@ -51,7 +51,15 @@ public class PlazaSinCargador extends Plaza{
 	public void setCargador(Cargador cargador) {
 		throw new IllegalArgumentException("Esto es una plaza sin cargador");
 	}
-	
+	@Override
+	public void setVehiculoAparcado(Vehiculo vehiculo) {
+		if (vehiculo != null) { 
+			if (vehiculo.esCocheElectrico() || vehiculo.esMotoElectrica()) {
+				throw new IllegalArgumentException("No se puede aparcar un vehiculo electrico en una plaza sin cargador.");
+			}
+		}
+		super.setVehiculoAparcado(vehiculo);
+	}
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
 	    Vehiculo vehiculo = getVehiculoAparcado();

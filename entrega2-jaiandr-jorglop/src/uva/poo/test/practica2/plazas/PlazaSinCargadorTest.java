@@ -67,10 +67,29 @@ public class PlazaSinCargadorTest {
     }
 
     @Test(expected = IllegalArgumentException.class)
-    public void testSetCargadorIMposible() {
+    public void testSetCargadorImposible() {
         plaza.setCargador(new CargadorSemiRapido("C1", 7.4, 0.20));
     }
+    // --- TEST DE VEHICULO APARCADO---
+    @Test
+    public void testSetVehiculoAparcadoValido() {
+        plaza.setVehiculoAparcado(vehiculoGasolina);
+        assertEquals(vehiculoGasolina, plaza.getVehiculoAparcado());
+    }
 
+    // --- Test 2: Funciona para liberar la plaza (null) ---
+    @Test
+    public void testSetVehiculoAparcadoNulo() {
+        plaza.setVehiculoAparcado(vehiculoGasolina);
+        plaza.setVehiculoAparcado(null);
+        
+        assertNull(plaza.getVehiculoAparcado());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetVehiculoAparcadoInvalido() {
+        plaza.setVehiculoAparcado(vehiculoElectrico);
+    }
     // --- TEST DE PAGO DE ALQUILER ---
 
     @Test
@@ -96,16 +115,17 @@ public class PlazaSinCargadorTest {
     
     @Test
     public void testEqualsObjetosDistintosMismoId() {
-        Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculoGasolina);
+		Cargador cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
+    	Plaza p1 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculoElectrico);
         Plaza p2 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA, vehiculoGasolina);
         
-        assertTrue(p1.equals(p2));
+        assertFalse(p1.equals(p2));
     }
     @Test
     public void testEqualsObjetosDistintasClases() {
         Plaza p1 = new PlazaSinCargador("P3", EstadoPlaza.OCUPADA,vehiculoGasolina);
 		Cargador cargador = new CargadorSemiRapido("C1", 7.4, 0.20);
-        Plaza p2 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculoGasolina);
+        Plaza p2 = new PlazaConCargador("P3", EstadoPlaza.OCUPADA, cargador, vehiculoElectrico);
         
         assertFalse(p1.equals(p2));
     }

@@ -29,7 +29,7 @@ public class PlazaConCargador extends Plaza{
 	
 	/**
 	 * Construye una plaza con cargador y con vehiculo
-	 * El vehiculo puede ser electrico y tambien de gasolina
+	 * El vehiculo solo puede ser electrico
 	 * @param id
 	 * @param estado
 	 * @param cargador
@@ -38,6 +38,9 @@ public class PlazaConCargador extends Plaza{
 	 */
 	public PlazaConCargador(String id, EstadoPlaza estado, Cargador cargador, Vehiculo vehiculo) {
 		super(id, estado, vehiculo);
+		if(!vehiculo.esCocheElectrico() && !vehiculo.esMotoElectrica()) {
+			throw new IllegalArgumentException("El vehiculo debe ser a gasolina no puede ser electrico porque no hay cargador");
+		}
 		if (cargador == null) {
             throw new IllegalArgumentException("La plaza con cargador requiere un cargador no nulo.");
         }
@@ -68,23 +71,57 @@ public class PlazaConCargador extends Plaza{
         }
 		this.cargador = cargador;
 	}
+	@Override
+	public void setVehiculoAparcado(Vehiculo vehiculo) {
+		if (vehiculo != null) {
+			if (!vehiculo.esCocheElectrico() && !vehiculo.esMotoElectrica()) {
+				throw new IllegalArgumentException("No se puede aparcar un vehiculo de gasolina en una plaza con cargador.");
+			}
+		}
+		super.setVehiculoAparcado(vehiculo);
+	}
 	
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
-	    Vehiculo v = getVehiculoAparcado();
-	    if (v == null) return tasaAlquiler;
+	    Vehiculo vehiculo = getVehiculoAparcado();
+	    if (vehiculo == null) return tasaAlquiler;
 
 	    double costeRecarga = 0;
 	    
-	    if (v.esCocheElectrico() || v.esMotoElectrica()) {
-	        double tarifa = this.getCargador().getTarifaPorKWh();
-	        double kwNecesarios = v.getRecarga();
-	        costeRecarga = tarifa * kwNecesarios; // costeRecarga = tarifa * capacidad * (100 - porcentaje) / 100
-	    } else {
-	        costeRecarga = v.getRecarga() * 1.5;
-	    }
+        double tarifa = this.getCargador().getTarifaPorKWh();
+        double kwNecesarios = vehiculo.getRecarga();
+        costeRecarga = tarifa * kwNecesarios; // costeRecarga = tarifa * capacidad * (100 - porcentaje) / 100
 
 	    return tasaAlquiler + costeRecarga;
 	}
-
+	
+	@Override
+    public PlazaConCargador clone() {
+		return (PlazaConCargador) super.clone();
+	}
+	
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if(obj == null) {
+			return false;
+		}
+		if (!super.equals(obj)) {
+            return false;
+        }
+		if(!(obj instanceof Plaza)) {
+			return false;
+		}
+		if (getClass() != obj.getClass()) {
+            return false;
+        }
+		return true;
+	}
+	
+	@Override
+	public String toString() {
+		return "PlazaConCargador [" +super.toString()+"]"+cargador.toString();
+	}
 }

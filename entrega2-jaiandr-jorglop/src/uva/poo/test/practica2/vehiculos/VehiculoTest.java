@@ -105,7 +105,7 @@ public class VehiculoTest {
 	
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorFalloPorKmTotalesNegativo() {
-		new GasolineVehicle("id","marca","modelo","12345ABC",-100000,7);
+		new GasolineVehicle("id","marca","modelo","1234ABC",-100000,7);
     }
 	
 	//------------------------------Test getters-----------------------------------------------
@@ -297,7 +297,7 @@ public class VehiculoTest {
 	    // ARRANGE: Crear un vehículo original con un estado modificable
 	    // Asumimos que el constructor de GasolineVehicle es: 
 	    // (id, marca, modelo, 12345ABC, kmTotales, consumoMedio100Km)
-	    Vehiculo original = new GasolineVehicle("ID_ORIGINAL", "MarcaX", "ModeloY", "CLO-N01", 1000.0, 7.0);
+	    Vehiculo original = new GasolineVehicle("ID_ORIGINAL", "MarcaX", "ModeloY", "1234ABC", 1000.0, 7.0);
 	    
 	    // Añadimos un alquiler para modificar el ArrayList<Double> kmPorAlquiler
 	    original.nuevoAlquiler(25.0); // kmTotales = 1025.0; kmPorAlquiler.size() = 1

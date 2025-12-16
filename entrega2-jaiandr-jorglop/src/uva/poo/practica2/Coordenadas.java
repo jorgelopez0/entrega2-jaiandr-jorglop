@@ -149,8 +149,7 @@ public class Coordenadas {
         int minutos = (int) minutosDecimales;
         int segundos = (int) Math.round((minutosDecimales - minutos) * 60.0);
 
-        String gms = (int)gd + "°" + minutos + "'" + segundos + "''" + " "+hemisferio;
-	    return gms;
+	    return (int)gd + "°" + minutos + "'" + segundos + "''" + " "+hemisferio;
     }
     
     /**

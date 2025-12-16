@@ -55,5 +55,27 @@ public class ElectricVehicleTest {
 		new ElectricCar("ID_G","Ford","Focus","1234ABC", 
                 1000.0, 100.1, 40.0, 0.5);
 	}
+	
+	
+	@Test
+    public void testToStringElectricCar() {
+		 ElectricCar vehiculo = new ElectricCar("ID_G","Ford","Focus","1234ABC", 
+                 1000.0, 50.0, 40.0, 0.5);
+
+        String expected =  "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= 1234ABC, Autonomia= 8000.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 Capacidad de la bateria: 40.0 kw Consumo medio cada 100 km: 0.5 kw";
+        
+        assertEquals(vehiculo.toString(),expected);
+    }
+	
+	@Test
+    public void testToStringElectricMoto() {
+		 ElectricMoto vehiculo = new ElectricMoto("ID_G","Ford","Focus","1234ABC", 
+                 1000.0, 50.0, 6.0, 0.5);
+
+         String expected = "Vehiculo ID= ID_G, Marca= Ford, Modelo= Focus, Matricula= 1234ABC, Autonomia= 1200.0 km, KmTotales= 1000.0 km Porcentaje de Bateria actual: 50.0 Capacidad de la bateria: 6.0 kw Consumo medio cada 100 km: 0.5 kw";
+
+        
+         assertEquals(expected,vehiculo.toString());
+	}
 
 }

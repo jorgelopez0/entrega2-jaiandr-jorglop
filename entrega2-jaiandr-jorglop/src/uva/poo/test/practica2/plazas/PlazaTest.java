@@ -271,9 +271,10 @@ public class PlazaTest {
         assertFalse(plaza.equals(null));
     }
 	@Test
-    public void testEqualsConNull() {
+    public void testEqualsConNulo() {
         Plaza plaza = new PlazaSinCargador("P1", EstadoPlaza.DISPONIBLE);
-        assertFalse(plaza.equals(null));
+        Plaza plaza1 = null;
+        assertFalse(plaza.equals(plaza1));
     }
 	@Test
     public void testEqualsOtraClase() {
@@ -285,6 +286,7 @@ public class PlazaTest {
         String esperado = "PlazaSinCargador [Plaza [ID=P1, Estado=DISPONIBLE, Vehiculo=Vacio]]";
         assertEquals(esperado, plaza.toString());
     }
+	
 	@Test
     public void testToString() {
 		plaza = new PlazaSinCargador("P1",EstadoPlaza.OCUPADA, vehiculo);

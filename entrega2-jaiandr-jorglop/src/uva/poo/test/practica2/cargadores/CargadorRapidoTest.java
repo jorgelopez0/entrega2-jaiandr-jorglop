@@ -7,7 +7,6 @@ import org.junit.Test;
 
 import uva.poo.practica2.cargadores.Cargador;
 import uva.poo.practica2.cargadores.CargadorRapido;
-import uva.poo.practica2.cargadores.CargadorSemiRapido;
 /**
  * Test de Cargador Rapido
  * @author jaiandr, jorglop.

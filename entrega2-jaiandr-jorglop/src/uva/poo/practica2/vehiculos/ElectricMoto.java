@@ -100,16 +100,11 @@ public class ElectricMoto extends ElectricVehicle{
 	
 	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
-	 * @param kwCapacidadBateria
-	 * @param consumoMedio
 	 * @return la autonomia del vehiculo
 	 * @throws IllegalArgumentException si el consumo medio es menor o igual a 0
 	 * @throws IllegalArgumentException si la capacidad de la bateria es menor o igual a 0
 	 */
 	public double calcularAutonomia() {
-		if (consumoMedio100KmKW <= 0) {
-            throw new IllegalArgumentException("El consumo medio debe ser positivo y distinto de 0.");
-        }
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
 	}
 

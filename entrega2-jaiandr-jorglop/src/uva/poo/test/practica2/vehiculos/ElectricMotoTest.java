@@ -176,14 +176,12 @@ public class ElectricMotoTest {
 
     @Test
     public void testCalcularAutonomia() {
-        // Test con valores diferentes
         ElectricMoto moto = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
                                         KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
-                                        6.0, 0.5); // 50kW / 0.5kW/100km * 100 = 10000 km
-        
+                                        6.0, 0.5); 
+        //(6.0/0.5)*100 = 1200
         assertEquals(1200.0, moto.calcularAutonomia(), 0.001);
     }
-    
     
   //-------------------------Tests de toString--------------------------------------
 
@@ -206,14 +204,14 @@ public class ElectricMotoTest {
 		moto = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
                 KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
                 CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+		double fianzaEjemplo = 200.0;
         assertNotSame(clon, moto);       
         assertEquals(clon, moto);
         assertEquals(moto.getCapacidadBateriaKW(), clon.getCapacidadBateriaKW(), 0.001);
         assertEquals(moto.getConsumoMedio100KmKW(), clon.getConsumoMedio100KmKW(), 0.001);
         assertEquals(moto.getNumeroOcupantes(), clon.getNumeroOcupantes(), 0.001);
-        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
-        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
-        assertEquals(moto.getPorcentajeCargaBateria(), clon.getPorcentajeCargaBateria(), 0.001);
+        assertEquals(moto.calcularAutonomia(), clon.calcularAutonomia(), 0.001);
+        assertEquals(moto.getFianzaAPagar(fianzaEjemplo), clon.getFianzaAPagar(fianzaEjemplo), 0.001);
     }
     
   //-------------------------Tests de equals--------------------------------------

@@ -44,6 +44,7 @@ public class ElectricMoto extends ElectricVehicle{
 	 * Devuelve la capacidad de la bateria en kw
 	 * @return la capacidad de la bateria en kw
 	 */
+	@Override
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
 	}
@@ -96,17 +97,6 @@ public class ElectricMoto extends ElectricVehicle{
         }
         this.numeroOcupantes = numeroOcupantes;
     }
-	
-	/**
-	 * Devuelve los kw que se tienen que utilizar para recargar el vehiculo 
-	 * @return los kw para efectuar la recarga al maximo
-	 */ 
-	@Override
-	public double getRecarga() {
-		double estadoCargaBateriaPorcentaje = 100.0 - super.getPorcentajeCargaBateria();
-		double recarga = this.capacidadBateriaKW * ((100 - estadoCargaBateriaPorcentaje)/100);
-		return recarga;
-	}
 	
 	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100

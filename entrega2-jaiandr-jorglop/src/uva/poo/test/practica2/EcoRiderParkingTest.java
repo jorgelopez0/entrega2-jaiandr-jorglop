@@ -71,10 +71,10 @@ public class EcoRiderParkingTest {
         
         Cargador cargador = new CargadorSemiRapido("id",22,30);
         
-        vehiculo = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
-        vehiculoElectrico = new ElectricCar("id","marca","modelo","matricula",10000,34.0,40.0,3.2);
-        vehiculo2 = new GasolineVehicle("id","marca","modelo","matricula",10000,1.7);
-        vehiculoElectrico2 = new ElectricMoto("id","marca","modelo","matricula",10000,34.0,6.0,3.2);
+        vehiculo = new GasolineVehicle("id","marca","modelo","1234ABC",10000,1.7);
+        vehiculoElectrico = new ElectricCar("id","marca","modelo","1234ABC",10000,34.0,40.0,3.2);
+        vehiculo2 = new GasolineVehicle("id","marca","modelo","1234ABC",10000,1.7);
+        vehiculoElectrico2 = new ElectricMoto("id","marca","modelo","1234ABC",10000,34.0,6.0,3.2);
         
         p1.setVehiculoAparcado(vehiculo);
         p1.setOcupada(); 
@@ -491,7 +491,7 @@ public class EcoRiderParkingTest {
     	aparcamiento.devolverVehiculo("P_CC8", tarjetaConSaldo, vehiculoElectrico2);
     }
     
-    @Test (expected = IllegalArgumentException.class)
+    @Test
     public void testDevolverCocheElectricoEnPlazaConCargadorSemiRapido() {
     	aparcamiento.devolverVehiculo("P_CC9", tarjetaConSaldo, vehiculoElectrico);
     }

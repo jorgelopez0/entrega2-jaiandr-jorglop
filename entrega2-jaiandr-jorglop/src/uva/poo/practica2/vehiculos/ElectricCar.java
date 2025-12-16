@@ -11,6 +11,17 @@ public class ElectricCar extends ElectricVehicle{
 	private double consumoMedio100KmKW;
 	private int numeroOcupantes;
 
+	/**
+	 * Construye una coche electrico
+	 * @param id
+	 * @param marca
+	 * @param modelo
+	 * @param matricula
+	 * @param kmTotales
+	 * @param porcentajeCargaBateria
+	 * @param capacidadBateriaKW
+	 * @param consumoMedio100KmKW
+	 */
 	public ElectricCar(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
 		super(id, marca, modelo, matricula, kmTotales, porcentajeCargaBateria);
@@ -32,6 +43,7 @@ public class ElectricCar extends ElectricVehicle{
 	 * Devuelve la capacidad de la bateria en kw
 	 * @return la capacidad de la bateria en kw
 	 */
+	@Override
 	public double getCapacidadBateriaKW() {
 		return capacidadBateriaKW;
 	}
@@ -42,10 +54,6 @@ public class ElectricCar extends ElectricVehicle{
 	 */
 	public double getConsumoMedio100KmKW() {
 		return consumoMedio100KmKW;
-	}
-	
-	public double getTarifaEuroKWh() {
-		return 0.0;
 	}
 
 	/**
@@ -131,17 +139,6 @@ public class ElectricCar extends ElectricVehicle{
 	 */
 	public double calcularAutonomia() {
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
-	}
-	
-	/**
-	 * Devuelve los kw que se tienen que utilizar para recargar el vehiculo 
-	 * @return los kw para efectuar la recarga al maximo
-	 */ 
-	@Override
-	public double getRecarga() {
-		double estadoCargaBateriaPorcentaje = 100.0 - super.getPorcentajeCargaBateria();
-		double recarga = this.capacidadBateriaKW * (estadoCargaBateriaPorcentaje/100);
-		return recarga;
 	}
 	
 	/**

@@ -3,8 +3,8 @@ package uva.poo.practica2.vehiculos;
 /**
  * Representa un vehiculo electrico Coche o Moto
  * @author jaiandr, jorglop.
- *
  */
+
 public abstract class ElectricVehicle extends Vehiculo {
 	
 	private double porcentajeCargaBateria;
@@ -27,6 +27,18 @@ public abstract class ElectricVehicle extends Vehiculo {
 		}
         this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
+	
+	public abstract double getCapacidadBateriaKW();
+	
+	/**
+     * Implementación única de la recarga para todos los vehículos eléctricos.
+     * Basado en la fórmula: capacidad * (100 - porcentajeActual) / 100.
+     * @return la recarga en kw para que la bateria este al maximo
+     */
+    @Override
+    public double getRecarga() {
+        return getCapacidadBateriaKW() * (100.0 - getPorcentajeCargaBateria()) / 100.0;
+    }
 	
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual

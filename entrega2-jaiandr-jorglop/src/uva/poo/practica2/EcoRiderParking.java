@@ -17,7 +17,7 @@ import uva.poo.practica2.vehiculos.Vehiculo;
  *Representa un aparcamiento dentro de una ciudad
  * @author jaiandr, jorglop.
  **/
-public class EcoRiderParking {
+public class EcoRiderParking implements Cloneable{
 	
 	private String id;
 	private String nombre;
@@ -334,13 +334,13 @@ public class EcoRiderParking {
 		EstadoPlaza estado = plaza.getEstado();
 		if((estado == EstadoPlaza.OCUPADA || estado == EstadoPlaza.RESERVADA) && plaza.getVehiculoAparcado() != null) {
 			String credencialdeDescarga = "6Z1y00Nm31aA-571";
+			plaza.getVehiculoAparcado().setNumeroOcupantes(ocupantes);
 			double fianza = plaza.getVehiculoAparcado().getFianzaAPagar(this.fianza);
 			if (tarjetaCliente.getSaldoActual() < fianza) {
 				throw new IllegalArgumentException("Saldo insuficiente");
 		    }else {
 				tarjetaCliente.descontarDelSaldo(credencialdeDescarga, fianza);
 				plaza.setDisponible();
-				plaza.getVehiculoAparcado().setNumeroOcupantes(ocupantes);
 				plaza.setVehiculoAparcado(null);
 		    }
 		}else {
@@ -381,9 +381,6 @@ public class EcoRiderParking {
 		}
 		if((vehiculo.esCocheElectrico()||vehiculo.esMotoElectrica())&&!plaza.tieneCargador()) {
 			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
-		}
-		if(vehiculo.esCocheElectrico()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
-			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion del coche");
 		}
 		if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
 			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
@@ -507,8 +504,17 @@ public class EcoRiderParking {
         return Objects.equals(id, other.id); 
     }
   
+    /**
+     * 
+     */
     @Override
     public EcoRiderParking clone() {
-        return null;
+    	EcoRiderParking copia = null;
+		try {
+			copia =(EcoRiderParking) super.clone();
+		}catch(CloneNotSupportedException e){
+			//No sucede si la clase no es cloneable
+		}
+		return copia;
     }
 }

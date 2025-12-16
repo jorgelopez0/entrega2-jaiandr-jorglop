@@ -77,9 +77,47 @@ public class ElectricVehicleTest {
 	
 	@Test 
 	public void testGetPorcentajeBateria() {
-	
+		assertEquals(50.0,coche.getPorcentajeCargaBateria(),0.00001);
 	}
+	
 	//-------------------------Tests de set porcentaje--------------------------------------
+	
+	@Test
+	public void testSetPorcentaje() {
+		coche.setPorcentajeCargaBateria(30.0);
+		assertEquals(30.0,coche.getPorcentajeCargaBateria(),0.00001);
+	}
+	
+	@Test (expected = IllegalArgumentException.class)
+	public void testSetPorcentajeInferiorLimite() {
+		coche.setPorcentajeCargaBateria(-0.1);
+	}
+	
+	@Test (expected = IllegalArgumentException.class)
+	public void testSetPorcentajeSuperiorLimite() {
+		coche.setPorcentajeCargaBateria(100.1);
+	}
+	
+	@Test
+	public void testSetPorcentajeInferiorLimiteExacto() {
+		coche.setPorcentajeCargaBateria(0.0);
+	}
+	
+	@Test 
+	public void testSetPorcentajeSuperiorLimiteExacto() {
+		coche.setPorcentajeCargaBateria(100.0);
+	}
+	
+	@Test (expected = IllegalArgumentException.class)
+	public void testSetPorcentajeInferiorLimiteCerca() {
+		coche.setPorcentajeCargaBateria(-0.00000000001);
+	}
+	
+	@Test (expected = IllegalArgumentException.class)
+	public void testSetPorcentajeSuperiorLimiteCerca() {
+		coche.setPorcentajeCargaBateria(100.00000000001);
+	}
+	
 	
 	//-------------------------Tests de toString--------------------------------------
 	

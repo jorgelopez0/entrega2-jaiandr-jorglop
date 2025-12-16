@@ -52,8 +52,11 @@ public abstract class ElectricVehicle extends Vehiculo {
 		return porcentajeCargaBateria;
 	}
 	
-	public void setPorcentajeCargaBateria(double porcentaje) {
-		this.porcentajeCargaBateria = porcentaje;
+	public void setPorcentajeCargaBateria(double porcentajeCargaBateria) {
+		if(porcentajeCargaBateria < 0 || porcentajeCargaBateria > 100) {
+			throw new IllegalArgumentException("La bateria debe estar entre 0 y 100");
+		}
+		this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
 	
 	@Override

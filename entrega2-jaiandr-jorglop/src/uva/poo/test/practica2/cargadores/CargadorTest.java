@@ -13,7 +13,7 @@ import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
 import uva.poo.practica2.plazas.PlazaSinCargador;
 /**
- * 
+ * Test de Cargador
  * @author jaiandr, jorglop.
  *
  */

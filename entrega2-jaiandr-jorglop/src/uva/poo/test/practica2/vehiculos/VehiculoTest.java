@@ -112,43 +112,43 @@ public class VehiculoTest {
 	
 	@Test
 	public void getIdTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("ID",vehiculo.getId());
 	}
 	
 	@Test
 	public void getMarcaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("marca",vehiculo.getMarca());
 	}
 	
 	@Test
 	public void getModeloTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals("modelo",vehiculo.getModelo());
 	}
 	
 	@Test
 	public void getMatriculaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
-		assertEquals("matricula",vehiculo.getMatricula());
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
+		assertEquals("1234ABC",vehiculo.getMatricula());
 	}
 	
 	@Test
 	public void getKmAutonomiaTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals(vehiculo.calcularAutonomia(),vehiculo.getKmAutonomia(),0.0001);
 	}
 	
 	@Test
 	public void getKmTotalesTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","matricula",100000,7);
+		Vehiculo vehiculo = new GasolineVehicle("ID","marca","modelo","1234ABC",100000,7);
 		assertEquals(100000,vehiculo.getKmTotales(),0.0001);
 	}
 	
 	@Test
 	public void getKmPorAlquilerTest() {
-        Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "matricula", 100000, 7);
+        Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
         
         // Inicialmente, la lista debe estar vacía
         assertTrue(vehiculo.getKmPorAlquiler().isEmpty());
@@ -170,7 +170,7 @@ public class VehiculoTest {
 	
 	@Test
 	public void nuevoAlquilerTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "matricula", 100000, 7);
+		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
 		
 		// 1. Añadir el primer alquiler
 		vehiculo.nuevoAlquiler(10.5);

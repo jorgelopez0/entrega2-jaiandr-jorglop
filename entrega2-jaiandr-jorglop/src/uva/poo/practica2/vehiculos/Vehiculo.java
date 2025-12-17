@@ -18,7 +18,7 @@ public abstract class Vehiculo implements Cloneable{
 	private double kmRecorridos;
 	
 	/**
-	 * Construye un vehiculo ya sea de gasolina o electrico
+	 * Construye un vehiculo ya sea de gasolina o electrico 
 	 * @param id del vehiculo
 	 * @param marca del vehiculo
 	 * @param modelo del vehiculo

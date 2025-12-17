@@ -64,7 +64,11 @@ public class PlazaConCargador extends Plaza{
 	public Cargador getCargador() {
 		return cargador;
 	}
-	
+	/**
+	 * Sustituye el cargador de la plaza por uno nuevo.
+	 * @param cargador El nuevo cargador (no puede ser nulo).
+	 * @throws IllegalArgumentException si el cargador proporcionado es nulo.
+	 */
 	@Override
 	public void setCargador(Cargador cargador) {
 		if (cargador == null) {
@@ -72,6 +76,13 @@ public class PlazaConCargador extends Plaza{
         }
 		this.cargador = cargador;
 	}
+	/**
+	 * Asigna un vehiculo a la plaza controlando el tipo de motor.
+	 * Sobrescribe el metodo de la clase padre para garantizar que
+	 * solo se aparquen vehiculos electricos.
+	 * @param vehiculo El vehiculo a aparcar (o null para liberar la plaza).
+	 * @throws IllegalArgumentException si el vehiculo no es electrico.
+	 */
 	@Override
 	public void setVehiculoAparcado(Vehiculo vehiculo) {
 		if (vehiculo != null) {
@@ -81,7 +92,13 @@ public class PlazaConCargador extends Plaza{
 		}
 		super.setVehiculoAparcado(vehiculo);
 	}
-	
+	/**
+	 * Calcula el pago del alquiler para vehiculos de combustion.
+	 * La formula aplica un recargo basado en la recarga/consumo del vehiculo.
+	 * Formula: Tasa + (Recarga * 1.5).
+	 * @param tasaAlquiler La tasa base del parking.
+	 * @return El coste total del alquiler.
+	 */
 	@Override
 	public double getPagoAlquiler(double tasaAlquiler) {
 	    Vehiculo vehiculo = getVehiculoAparcado();
@@ -95,12 +112,20 @@ public class PlazaConCargador extends Plaza{
 
 	    return tasaAlquiler + costeRecarga;
 	}
-	
+	/**
+	 * Crea una copia superficial de la plaza.
+	 * @return Un nuevo objeto PlazaSinCargador clonado.
+	 */
 	@Override
     public PlazaConCargador clone() {
 		return (PlazaConCargador) super.clone();
 	}
-	
+	/**
+	 * Compara esta plaza con otro objeto.
+	 * Utiliza la comparacion del padre (por ID) y verifica que la clase sea exacta.
+	 * @param obj El objeto a comparar.
+	 * @return true si tienen el mismo ID y son de la misma clase.
+	 */
 	@Override
 	public boolean equals(Object obj) {
 		
@@ -112,7 +137,11 @@ public class PlazaConCargador extends Plaza{
         }
 		return true;
 	}
-	
+	/**
+	 * /**
+	 * Devuelve una representacion en texto de la plaza.
+	 * @return String con el formato "PlazaSinCargador [InfoPlaza]".
+	 */
 	@Override
 	public String toString() {
 		return "PlazaConCargador [" +super.toString()+"]"+cargador.toString();

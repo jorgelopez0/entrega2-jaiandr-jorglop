@@ -74,7 +74,7 @@ public abstract class Plaza implements Cloneable{
 	public abstract void setCargador(Cargador cargador);
 	/**
 	 * Calcula el coste total del alquiler de la plaza.
-	 * Incluye la tasa base más los costes adicionales (recarga eléctrica, penalizaciones, etc.)
+	 * Incluye la tasa base más los costes adicionales (recarga electrica, penalizaciones, etc.)
 	 * @param tasaAlquiler La tasa base por el uso de la plaza.
 	 * @return El importe total a pagar por el cliente.
 	 */
@@ -155,16 +155,16 @@ public abstract class Plaza implements Cloneable{
 	}
 	
 	/**
-	 * Devuelve el vehículo que está aparcado en la plaza.
-	 * @return El objeto Vehiculo, o null si la plaza está vacía.
+	 * Devuelve el vehiculo que está aparcado en la plaza.
+	 * @return El objeto Vehiculo, o null si la plaza está vacia.
 	 */
 	public Vehiculo getVehiculoAparcado() {
 	    return vehiculoAparcado;
 	}
 
 	/**
-	 * Establece el vehículo que aparca en la plaza.
-	 * @param vehiculo El vehículo a aparcar. Puede ser null para indicar que la plaza se libera.
+	 * Establece el vehiculo que aparca en la plaza.
+	 * @param vehiculo El vehiculo a aparcar. Puede ser null para indicar que la plaza se libera.
 	 */
 	public void setVehiculoAparcado(Vehiculo vehiculo) {
 	    this.vehiculoAparcado = vehiculo;
@@ -187,7 +187,7 @@ public abstract class Plaza implements Cloneable{
 	/**
 	 * Compara esta plaza con otro objeto para ver si son iguales.
 	 * La igualdad se basa exclusivamente en el identificador (ID) de la plaza,
-	 * ignorando el estado o el vehículo aparcado.
+	 * ignorando el estado o el vehiculo aparcado.
 	 * @param obj El objeto con el que comparar.
 	 * @return true si tienen el mismo ID, false en caso contrario.
 	 */
@@ -207,9 +207,9 @@ public abstract class Plaza implements Cloneable{
 	}
 	
 	/**
-     * Devuelve una representación en texto de la Plaza.
-     * Muestra ID, estado y el vehículo si lo hay.
-     * @return String con la información de la plaza.
+     * Devuelve una representacion en texto de la Plaza.
+     * Muestra ID, estado y el vehiculo si lo hay.
+     * @return String con la informacion de la plaza.
      */
     @Override
     public String toString() {

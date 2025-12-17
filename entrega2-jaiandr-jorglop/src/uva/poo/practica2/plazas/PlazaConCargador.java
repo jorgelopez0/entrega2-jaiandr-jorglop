@@ -49,6 +49,7 @@ public class PlazaConCargador extends Plaza{
 
 	/**
 	 * Indica que la plaza tiene cargador
+	 * @return true si tiene un cargador
 	 */
 	@Override
 	public boolean tieneCargador() {

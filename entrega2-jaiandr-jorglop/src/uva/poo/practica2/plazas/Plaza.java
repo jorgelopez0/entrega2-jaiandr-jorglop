@@ -56,15 +56,28 @@ public abstract class Plaza implements Cloneable{
 	}
 	
 	/**
-	 * Funcion abstracta que indica si la plaza tiene un cargador.
-	 * @return true si la plaza incluye un cargador, false en caso contrario.
+	 * Funcion abstracta que indica si la plaza tiene un cargador
+	 * @return true si la plaza incluye un cargador, false en caso contrario
 	 */
 	public abstract boolean tieneCargador();
-	
+	/**
+	 * Obtiene el cargador asociado a la plaza, si existe
+	 * @return El objeto Cargador asociado
+	 * @throws IllegalArgumentException si la plaza no admite cargadores.
+	 */
 	public abstract Cargador getCargador();
-	
+	/**
+	 * Asigna un cargador a la plaza.
+	 * @param cargador El cargador a asignar.
+	 * @throws IllegalArgumentException si la plaza no admite cargadores.
+	 */
 	public abstract void setCargador(Cargador cargador);
-	
+	/**
+	 * Calcula el coste total del alquiler de la plaza.
+	 * Incluye la tasa base más los costes adicionales (recarga eléctrica, penalizaciones, etc.)
+	 * @param tasaAlquiler La tasa base por el uso de la plaza.
+	 * @return El importe total a pagar por el cliente.
+	 */
 	public abstract double getPagoAlquiler(double tasaAlquiler);
 	
 	/**
@@ -156,6 +169,10 @@ public abstract class Plaza implements Cloneable{
 	public void setVehiculoAparcado(Vehiculo vehiculo) {
 	    this.vehiculoAparcado = vehiculo;
 	}
+	/**
+	 * Crea y devuelve una copia superficial de la Plaza
+	 * @return Un nuevo objeto Plaza con los mismos atributos
+	 */
 	@Override
     public Plaza clone() {
 		Plaza copia = null;
@@ -167,6 +184,13 @@ public abstract class Plaza implements Cloneable{
 		}
 		return copia;
 	}
+	/**
+	 * Compara esta plaza con otro objeto para ver si son iguales.
+	 * La igualdad se basa exclusivamente en el identificador (ID) de la plaza,
+	 * ignorando el estado o el vehículo aparcado.
+	 * @param obj El objeto con el que comparar.
+	 * @return true si tienen el mismo ID, false en caso contrario.
+	 */
 	@Override
 	public boolean equals(Object obj) {		
 		if(!(obj instanceof Plaza)) {

@@ -21,6 +21,8 @@ public class ElectricCar extends ElectricVehicle{
 	 * @param porcentajeCargaBateria
 	 * @param capacidadBateriaKW
 	 * @param consumoMedio100KmKW
+	 * @throws IllegalArgumentException si la capacidad es menor a 30 o mayor 65
+	 * @throws IllegalArgumentException si el cosumo es menor o igual a 0
 	 */
 	public ElectricCar(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {

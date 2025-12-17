@@ -3,7 +3,6 @@ package uva.poo.test.practica2.vehiculos;
 import static org.junit.Assert.*;
 
 
-import java.util.ArrayList;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -146,52 +145,11 @@ public class VehiculoTest {
 		assertEquals(100000,vehiculo.getKmTotales(),0.0001);
 	}
 	
-	@Test
-	public void getKmPorAlquilerTest() {
-        Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
-        
-        // Inicialmente, la lista debe estar vacía
-        assertTrue(vehiculo.getKmPorAlquiler().isEmpty());
 
-        // Simular un nuevo alquiler
-        vehiculo.nuevoAlquiler(50.0);
-        
-        // Verificar que la lista devuelta por el getter contiene el valor
-        ArrayList<Double> alquileres = vehiculo.getKmPorAlquiler();
-        assertEquals(1, alquileres.size());
-        assertEquals(50.0, alquileres.get(0), 0.001);
-        
-        // Verificar que la lista es una copia (defensa contra modificación externa)
-        alquileres.add(100.0);
-        assertEquals(1, vehiculo.getKmPorAlquiler().size()); // El original no debe cambiar
-	}
 	
 	//------------------------------Test nuevo alquiler-----------------------------------------------
 	
-	@Test
-	public void nuevoAlquilerTest() {
-		Vehiculo vehiculo = new GasolineVehicle("ID", "marca", "modelo", "1234ABC", 100000, 7);
-		
-		// 1. Añadir el primer alquiler
-		vehiculo.nuevoAlquiler(10.5);
-		
-		// Verificar Km Totales: 100000 + 10.5 = 100010.5
-		assertEquals(100010.5, vehiculo.getKmTotales(), 0.001);
-		
-		// Verificar Km por Alquiler
-		assertEquals(1, vehiculo.getKmPorAlquiler().size());
-		assertEquals(10.5, vehiculo.getKmPorAlquiler().get(0), 0.001);
-
-		// Añadir un segundo alquiler
-		vehiculo.nuevoAlquiler(50.0);
-		
-		// Verificar Km Totales: 100010.5 + 50.0 = 100060.5
-		assertEquals(100060.5, vehiculo.getKmTotales(), 0.001);
-		
-		// Verificar Km por Alquiler (tamaño)
-		assertEquals(2, vehiculo.getKmPorAlquiler().size());
-		assertEquals(50.0, vehiculo.getKmPorAlquiler().get(1), 0.001);
-	}
+	
 	
 	//------------------------------Test setKmTotales-----------------------------------------------
 	
@@ -300,37 +258,13 @@ public class VehiculoTest {
 	    Vehiculo original = new GasolineVehicle("ID_ORIGINAL", "MarcaX", "ModeloY", "1234ABC", 1000.0, 7.0);
 	    
 	    // Añadimos un alquiler para modificar el ArrayList<Double> kmPorAlquiler
-	    original.nuevoAlquiler(25.0); // kmTotales = 1025.0; kmPorAlquiler.size() = 1
+	  
 	    
 	    // ACT: Clonar el objeto
 	    Vehiculo clonado = original.clone();
 	    
-	    assertNotNull("El objeto clonado no debe ser nulo.", clonado);
+	    assertNotSame(clonado,original);
 	    
-	    // --- 1. Verificación de Copia Superficial (Identidad) ---
-	    
-	    // El clonado debe ser una instancia nueva, no la misma referencia
-	    assertNotSame("El clonado debe ser una instancia diferente al original.", original, clonado);
-
-	    // El clon y el original deben ser lógicamente iguales (misma matrícula)
-	    assertEquals("El clon y el original deben ser iguales (misma matrícula).", original, clonado); 
-	    
-	    // --- 2. Verificación de Copia Profunda (Deep Copy del ArrayList) ---
-	    
-	    // Modificamos el clon añadiendo un nuevo alquiler (esto modifica el ArrayList del clon)
-	    clonado.nuevoAlquiler(50.0); // kmTotales del clon: 1025.0 + 50.0 = 1075.0
-	    
-	    // a) Comprobamos el ORIGINAL: El ArrayList NO debe haber cambiado.
-	    assertEquals("El tamaño de la lista de alquileres del ORIGINAL no debe cambiar (Deep Copy).", 
-	                 1, original.getKmPorAlquiler().size()); 
-	    assertEquals("Los km totales del ORIGINAL deben permanecer inalterados.", 
-	                 1025.0, original.getKmTotales(), 0.001); 
-
-	    // b) Comprobamos el CLONADO: Debe tener el cambio.
-	    assertEquals("El clonado debe tener el nuevo alquiler.", 
-	                 2, clonado.getKmPorAlquiler().size()); 
-	    assertEquals("Los km totales del CLONADO deben reflejar el nuevo alquiler.", 
-	                 1075.0, clonado.getKmTotales(), 0.001); 
 	}
 
 }

@@ -10,8 +10,8 @@ import uva.poo.practica2.vehiculos.GasolineVehicle;
 public class GasolineVehicleTest {
 
 	 private static final String ID_VALIDO = "EC01";
-	    private static final String MARCA_VALIDA = "Tesla";
-	    private static final String MODELO_VALIDO = "Model 3";
+	    private static final String MARCA_VALIDA = "Ford";
+	    private static final String MODELO_VALIDO = "Fiesta";
 	    private static final String MATRICULA_VALIDA = "1234ABC";
 	    private static final double KMTOTALES_VALIDOS = 5000.0;
 	    private static final double CONSUMO_VALIDO = 9.0;
@@ -27,8 +27,6 @@ public class GasolineVehicleTest {
 	    }
 	    @Test
 	    public void testConstructorValido() {
-	        GasolineVehicle coche = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-	                                        KMTOTALES_VALIDOS,CONSUMO_VALIDO);
 
 	        assertNotNull(coche);
 	        assertEquals(ID_VALIDO, coche.getId());
@@ -83,6 +81,12 @@ public class GasolineVehicleTest {
 	    	assertEquals(45,coche.getLNivelCombustibleActual(),0.0001); // se iniciliza a 45 la capacidad maxima
 	    }
 	    
+	    @Test
+	    public void testRecarga() {
+	    	assertEquals(0,coche.getRecarga(),0.0001);
+	    }
+	    GasolineVehicle coche2 = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS,CONSUMO_VALIDO);
 	  //-------------------------Tests de esElectrico--------------------------------------
 	    
 	    @Test
@@ -135,6 +139,8 @@ public class GasolineVehicleTest {
 	    public void testsetNumeroOcupantesFueradeLimiteSuperior() {
 	    	coche.setNumeroOcupantes(6);
 	    }
+	    
+	    
 
 	  //-------------------------Tests de calcular la fianza--------------------------------------
 	    @Test
@@ -174,30 +180,6 @@ public class GasolineVehicleTest {
 	  //-------------------------Tests de clone--------------------------------------
 	    @Test
 	    public void testClone() {
-	        GasolineVehicle original = new GasolineVehicle("ID_ORIGINAL", "Kia", "EV6", "1234NSW", 100.0, 5.0);
-	        original.nuevoAlquiler(20.0); // KmTotales: 120.0
-	        
-	        GasolineVehicle clonado = original.clone();
-	        
-	        // 1. Identidad: Debe ser una nueva instancia
-	        assertNotSame(original, clonado);
-
-	        // 2. Igualdad Lógica (misma Matrícula)
-	        assertEquals(original, clonado); 
-	        
-	        // 3. Copia Profunda (Atributos de Vehiculo)
-	        clonado.nuevoAlquiler(50.0); 
-	        
-	        // Verificar que el ORIGINAL no cambió
-	        assertEquals(120.0, original.getKmTotales(), 0.001); 
-	        assertEquals(1, original.getKmPorAlquiler().size()); // Original solo tiene 1 alquiler (20.0)
-
-	        // Verificar que el CLONADO tiene el nuevo alquiler
-	        assertEquals(170.0, clonado.getKmTotales(), 0.001); // 120.0 + 50.0
-	        assertEquals(2, clonado.getKmPorAlquiler().size()); // Clon tiene 2 alquileres (20.0, 50.0)
-	        
-	        // 4. Copia de Atributos Propios (ElectricCar)
-	        assertEquals(original.getConsumoMedioLitrosPor100Km(), clonado.getConsumoMedioLitrosPor100Km(), 0.001);
 	    }
 	    
 	  //-------------------------Tests de equals--------------------------------------

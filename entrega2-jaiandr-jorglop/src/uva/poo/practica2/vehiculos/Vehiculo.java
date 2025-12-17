@@ -1,6 +1,6 @@
 package uva.poo.practica2.vehiculos;
 
-import java.util.ArrayList;
+
 
 import java.util.Objects;
 /**
@@ -14,7 +14,6 @@ public abstract class Vehiculo implements Cloneable{
 	private String modelo;
 	private String matricula;
 	private double kmAutonomia;
-	private ArrayList<Double> kmPorAlquiler;
 	private double kmTotales;
 	
 	/**
@@ -44,7 +43,6 @@ public abstract class Vehiculo implements Cloneable{
 		this.matricula = matricula;
 		this.modelo = modelo;
 		this.kmAutonomia = 0.0;
-		this.kmPorAlquiler = new ArrayList<>();
 		this.kmTotales = kmTotales;
 	}
 	
@@ -54,16 +52,22 @@ public abstract class Vehiculo implements Cloneable{
 	}
 	/**
 	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
+	 * y difereciar moto y coche electrica
 	 * @return true si es electrico, false si es de gasolina
 	 */
 	public abstract boolean esMotoElectrica();
 	
 	/**
 	 * Funcion para diferenciar si un vehiculo es electrico o de gasolina
+	 * y difereciar moto y coche electrica
 	 * @return true si es electrico, false si es de gasolina
 	 */
 	public abstract boolean esCocheElectrico();
 	
+	/**
+	 * Modifica el numero de ocupantes del vehiculo al alquilarse
+	 * @param numeroOcupantes
+	 */
 	public abstract void setNumeroOcupantes(int numeroOcupantes);
 	
 	/**
@@ -128,32 +132,11 @@ public abstract class Vehiculo implements Cloneable{
 	}
 	
 	/**
-	 * Devuelve una lista de los kilometros hechos en los alquileres del vehiculo
-	 * @return Los kilometros en el ultimo alquiler del vehiculo
-	 */
-	public ArrayList<Double> getKmPorAlquiler() {
-		ArrayList<Double> lista = new ArrayList<>();
-		for(int i = 0; i < this.kmPorAlquiler.size(); i++) {
-			lista.add(kmPorAlquiler.get(i));
-		}
-		return lista;
-	}
-	
-	/**
 	 * Devuelve los kilometros totales del vehiculo
 	 * @return Los kilometros totales del vehiculo
 	 */
 	public double getKmTotales() {
 		return kmTotales;
-	}
-	
-	/**
-	 * Introduce un nuevo alquiler la lista de los kilometros realizados por alquiler del vehiculo y suma los km a los km totales
-	 * @param kmRecorridos
-	 */
-	public void nuevoAlquiler(double kmRecorridos) {
-		this.kmPorAlquiler.add(kmRecorridos);
-		this.kmTotales = kmRecorridos + this.kmTotales;
 	}
 	
 	/**
@@ -192,7 +175,6 @@ public abstract class Vehiculo implements Cloneable{
 		Vehiculo copia = null;
 		try {
 			copia =(Vehiculo) super.clone();
-			copia.kmPorAlquiler = new ArrayList<>(this.kmPorAlquiler);
 		}catch(CloneNotSupportedException e){
 			//No sucede si la clase no es cloneable
 		}

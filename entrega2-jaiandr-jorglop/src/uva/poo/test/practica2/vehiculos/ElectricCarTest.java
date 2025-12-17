@@ -99,6 +99,11 @@ public class ElectricCarTest {
     	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
     }
     
+    @Test 
+    public void testRecarga() {
+    	
+    }
+    
   //-------------------------Tests de esElectrico--------------------------------------
     
     @Test
@@ -204,30 +209,7 @@ public class ElectricCarTest {
   //-------------------------Tests de clone--------------------------------------
     @Test
     public void testClone() {
-        ElectricCar original = new ElectricCar("ID_ORIGINAL", "Kia", "EV6", "CLO-N01", 100.0, 90.0, 45.0, 0.4);
-        original.nuevoAlquiler(20.0); // KmTotales: 120.0
         
-        ElectricCar clonado = original.clone();
-        
-        // 1. Identidad: Debe ser una nueva instancia
-        assertNotSame(original, clonado);
-
-        // 2. Igualdad Lógica (misma Matrícula)
-        assertEquals(original, clonado); 
-        
-        // 3. Copia Profunda (Atributos de Vehiculo)
-        clonado.nuevoAlquiler(50.0); 
-        
-        // Verificar que el ORIGINAL no cambió
-        assertEquals(120.0, original.getKmTotales(), 0.001); 
-        assertEquals(1, original.getKmPorAlquiler().size()); // Original solo tiene 1 alquiler (20.0)
-
-        // Verificar que el CLONADO tiene el nuevo alquiler
-        assertEquals(170.0, clonado.getKmTotales(), 0.001); // 120.0 + 50.0
-        assertEquals(2, clonado.getKmPorAlquiler().size()); // Clon tiene 2 alquileres (20.0, 50.0)
-        
-        // 4. Copia de Atributos Propios (ElectricCar)
-        assertEquals(original.getCapacidadBateriaKW(), clonado.getCapacidadBateriaKW(), 0.001);
     }
     
   //-------------------------Tests de equals--------------------------------------

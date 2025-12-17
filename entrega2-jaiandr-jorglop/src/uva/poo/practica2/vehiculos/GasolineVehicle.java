@@ -47,6 +47,22 @@ public class GasolineVehicle extends Vehiculo{
     }
 	
 	/**
+	 * Devuelve el nivel de combustible actual del vehiculo
+	 * @return el nivel de combustible actual del vehiculo
+	 */
+    public double getLNivelCombustibleActual() {
+        return litrosNivelCombustibleActual;
+    }
+    
+    /**
+     * Devuelve el numero de ocupantes que tiene el vehiculo, si no esta alquilado el numero es 0
+     * @return 
+     */
+    public int getNumeroOcupantes() {
+    	return this.numeroOcupantes;
+    }
+	
+	/**
 	 * Devuelve el consumo medio del vehiculo por 100km 
 	 * @param  el consumo medio del vehiculo por 100km
 	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
@@ -58,17 +74,7 @@ public class GasolineVehicle extends Vehiculo{
         this.consumoMedioPor100KmLitros = consumoMedioPor100KmLitros ;
     }
 
-	/**
-	 * Devuelve el nivel de combustible actual del vehiculo
-	 * @return el nivel de combustible actual del vehiculo
-	 */
-    public double getLNivelCombustibleActual() {
-        return litrosNivelCombustibleActual;
-    }
-    
-    public int getNumeroOcupantes() {
-    	return this.numeroOcupantes;
-    }
+	
     /**
      * Establece el número de ocupantes del vehículo.
      * @param numeroOcupantes Numero de personas (minimo 1)
@@ -83,14 +89,21 @@ public class GasolineVehicle extends Vehiculo{
     }
     
     /**
+     * 
+     * @param litrosNivelCombustibleActual
+     */
+    public void setLitrosNivelCombustibleActual(double litrosNivelCombustibleActual) {
+    	this.litrosNivelCombustibleActual = litrosNivelCombustibleActual;
+    }
+    
+    /**
      * Devuelve la automia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
      * @param consumoMedio
      * @return la autonomia del vehiculo
      */
     @Override
 	public double calcularAutonomia() {
-		double autonomia = (CAPACIDAD_DEPOSITO /this.consumoMedioPor100KmLitros) * 100;
-    	return autonomia;
+    	return (CAPACIDAD_DEPOSITO /this.consumoMedioPor100KmLitros) * 100;
 	}
 	
 	/**
@@ -102,9 +115,9 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
 	public double getRecarga() {
-		double recarga = CAPACIDAD_DEPOSITO - this.litrosNivelCombustibleActual;
-		return recarga;
+		return CAPACIDAD_DEPOSITO - this.litrosNivelCombustibleActual;
 	}
+	
 	/**
 	 * Comprueba que el vehiculo no es electrico
 	 * @return false

@@ -45,7 +45,7 @@ public abstract class Plaza implements Cloneable{
 			throw new IllegalArgumentException("El ID de la plaza no puede ser nulo o vacio.");
 		}
 		if(estado == EstadoPlaza.DISPONIBLE || estado == EstadoPlaza.INOPERATIVA || estado == EstadoPlaza.RESERVADA) {
-			throw new IllegalArgumentException("La Plaza debe estar ocupada");
+			throw new IllegalArgumentException("La Plaza debe estar ocupada por un vehiculo.");
 		}
 		if(vehiculoAparcado == null) {
 			throw new IllegalArgumentException("La Plaza requiere un vehiculo no nulo.");

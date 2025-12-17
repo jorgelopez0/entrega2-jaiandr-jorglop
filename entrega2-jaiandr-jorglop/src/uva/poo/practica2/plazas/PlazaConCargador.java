@@ -1,6 +1,7 @@
 package uva.poo.practica2.plazas;
 
 import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.TipoCorriente;
 import uva.poo.practica2.vehiculos.Vehiculo;
 
 /**
@@ -39,7 +40,7 @@ public class PlazaConCargador extends Plaza{
 	public PlazaConCargador(String id, EstadoPlaza estado, Cargador cargador, Vehiculo vehiculo) {
 		super(id, estado, vehiculo);
 		if(!vehiculo.esCocheElectrico() && !vehiculo.esMotoElectrica()) {
-			throw new IllegalArgumentException("El vehiculo debe ser a gasolina no puede ser electrico porque no hay cargador");
+			throw new IllegalArgumentException("El vehiculo debe ser electrico porque hay cargador");
 		}
 		if (cargador == null) {
             throw new IllegalArgumentException("La plaza con cargador requiere un cargador no nulo.");
@@ -88,6 +89,11 @@ public class PlazaConCargador extends Plaza{
 		if (vehiculo != null) {
 			if (!vehiculo.esCocheElectrico() && !vehiculo.esMotoElectrica()) {
 				throw new IllegalArgumentException("No se puede aparcar un vehiculo de gasolina en una plaza con cargador.");
+			}
+			if(vehiculo.esMotoElectrica()) {
+				if(getCargador().getCorriente().equals(TipoCorriente.CONTINUA)) {
+					throw new IllegalArgumentException("Una moto solo puede estar en una plaza con corriente alterna");
+				}
 			}
 		}
 		super.setVehiculoAparcado(vehiculo);

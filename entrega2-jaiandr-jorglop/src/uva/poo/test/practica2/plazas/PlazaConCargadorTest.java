@@ -6,6 +6,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.cargadores.Cargador;
+import uva.poo.practica2.cargadores.CargadorRapido;
 import uva.poo.practica2.cargadores.CargadorSemiRapido;
 import uva.poo.practica2.plazas.EstadoPlaza;
 import uva.poo.practica2.plazas.Plaza;
@@ -91,7 +92,6 @@ public class PlazaConCargadorTest {
         assertEquals(vehiculoElectrico, plaza.getVehiculoAparcado());
     }
 
-    // --- Test 2: Funciona para liberar la plaza (null) ---
     @Test
     public void testSetVehiculoAparcadoNulo() {
         plaza.setVehiculoAparcado(vehiculoElectrico);
@@ -100,10 +100,15 @@ public class PlazaConCargadorTest {
         assertNull(plaza.getVehiculoAparcado());
     }
 
-    // --- Test 3: Falla con gasolina (IMPORTANTE) ---
     @Test(expected = IllegalArgumentException.class)
     public void testSetVehiculoAparcadoInvalidoGasolina() {
         plaza.setVehiculoAparcado(vehiculoGasolina);
+    }
+    @Test(expected = IllegalArgumentException.class)
+    public void testSetVehiculoAparcadoInvalidoMotoALterna() {
+    	Cargador cargador = new CargadorRapido("C1", 50.4, 0.20);
+    	plaza.setCargador(cargador);
+        plaza.setVehiculoAparcado(motoElectrica);
     }
     // --- TEST DE PAGO DE ALQUILER ---
 

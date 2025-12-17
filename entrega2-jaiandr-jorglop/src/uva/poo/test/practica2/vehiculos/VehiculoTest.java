@@ -145,11 +145,35 @@ public class VehiculoTest {
 		assertEquals(100000,vehiculo.getKmTotales(),0.0001);
 	}
 	
+	@Test
+	public void getKmRecorridosInicializadosTest() {
+		assertEquals(0.0,vehiculoCombustion.getKmRecorridos(),0.0001);
+	}
+	
 
 	
-	//------------------------------Test nuevo alquiler-----------------------------------------------
+	//------------------------------Test setKmRecorridos-----------------------------------------------
 	
+	@Test
+	public void testKmRecorridos() {
+		vehiculoCombustion.setKmRecorridos(200.0);
+		assertEquals(200.0,vehiculoCombustion.getKmRecorridos(),0.0001);
+	}
 	
+	@Test (expected = IllegalArgumentException.class)
+	public void testKmRecorridosCero() {
+		vehiculoCombustion.setKmRecorridos(0.0);
+	}
+	
+	@Test (expected = IllegalArgumentException.class)
+	public void testKmRecorridosNegativo() {
+		vehiculoCombustion.setKmRecorridos(-0.1);
+	}
+	
+	@Test 
+	public void testKmRecorridosCeroCerca() {
+		vehiculoCombustion.setKmRecorridos(0.00001);
+	}
 	
 	//------------------------------Test setKmTotales-----------------------------------------------
 	
@@ -211,7 +235,7 @@ public class VehiculoTest {
 		vehiculoCombustion = new GasolineVehicle("V001", "Toyota", "Corolla", "1234ABC", 0, 8.5);
         assertNotSame(clon, vehiculoCombustion);       
         assertEquals(clon, vehiculoCombustion);
-        assertEquals(vehiculoCombustion.getId(), clon.getId(), 0.001);
+        assertEquals(vehiculoCombustion.getId(), clon.getId());
         assertEquals(vehiculoCombustion.getKmTotales(), clon.getKmTotales(), 0.001);
         assertEquals(vehiculoCombustion.getKmAutonomia(), clon.getKmAutonomia(), 0.001);
         assertEquals(vehiculoCombustion.getMarca(), clon.getMarca());

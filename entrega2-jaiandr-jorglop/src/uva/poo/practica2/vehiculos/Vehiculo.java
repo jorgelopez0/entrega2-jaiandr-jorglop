@@ -15,6 +15,7 @@ public abstract class Vehiculo implements Cloneable{
 	private String matricula;
 	private double kmAutonomia;
 	private double kmTotales;
+	private double kmRecorridos;
 	
 	/**
 	 * Construye un vehiculo ya sea de gasolina o electrico
@@ -44,6 +45,7 @@ public abstract class Vehiculo implements Cloneable{
 		this.modelo = modelo;
 		this.kmAutonomia = 0.0;
 		this.kmTotales = kmTotales;
+		this.kmRecorridos = 0;
 	}
 	
 	
@@ -140,6 +142,14 @@ public abstract class Vehiculo implements Cloneable{
 	}
 	
 	/**
+	 * Devuelve los kilometros recorridos en el alquiler del vehiculo
+	 * @return Los kilometros recorridos en el alquiler del vehiculo
+	 */
+	public double getKmRecorridos() {
+		return this.kmRecorridos;
+	}
+	
+	/**
 	 * Modifica los kilometros totales recorridos por el vehiculo
 	 * @param kmTotales
 	 * @throws IllegalArgumentException si los nuevos kilometros totales son menores a 0
@@ -153,6 +163,18 @@ public abstract class Vehiculo implements Cloneable{
 			throw new IllegalArgumentException("Los kilometros totales son menores de los que ya habia");
 		}
 		this.kmTotales = kmTotales;
+	}
+	
+	/**
+	 * Modifica los kmRecorridos, dato que se obtiene de cada vehiculo al devolver cada vehiculo
+	 * @param kmRecorridos
+	 * @throws IllegalArgumentException si los km son menores o iguales a 0
+	 */
+	public void setKmRecorridos(double kmRecorridos) {
+		if(kmRecorridos <= 0) {
+			throw new IllegalArgumentException("los kilometros no pueden ser 0 menor a 0");
+		}
+		this.kmRecorridos = kmRecorridos;
 	}
 	
 	/**

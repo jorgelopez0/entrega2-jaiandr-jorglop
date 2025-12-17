@@ -384,16 +384,7 @@ public class EcoRiderParking implements Cloneable{
 		if(estado != EstadoPlaza.DISPONIBLE) {
 			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
 		}
-		if(vehiculo.esCocheElectrico() && plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
-		    if(plaza.getCargador().getPotenciaRecarga() >= 9) {
-		        throw new IllegalArgumentException("El cargador alterna debe tener menos de 9 kWh para coches");
-		    }
-		}
-		if(vehiculo.esCocheElectrico() && plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
-		    if(plaza.getCargador().getPotenciaRecarga() < 100) {
-		        throw new IllegalArgumentException("El cargador continua debe tener al menos 100 kWh para coches");
-		    }
-		}
+		
 		if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
 			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
 		}

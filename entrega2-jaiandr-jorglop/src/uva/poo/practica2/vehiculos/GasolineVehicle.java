@@ -89,10 +89,14 @@ public class GasolineVehicle extends Vehiculo{
     }
     
     /**
-     * 
+     * Modifica el nivel de combustible del vehiculo
      * @param litrosNivelCombustibleActual
+     * @throws IllegalArgumentException si el combustible es menor que 0 o mayor a 45
      */
     public void setLitrosNivelCombustibleActual(double litrosNivelCombustibleActual) {
+    	if(litrosNivelCombustibleActual < 0 || litrosNivelCombustibleActual > 45) {
+    		throw new IllegalArgumentException("El nivel de combustible no puede ser ni menor a 0 ni mayor que la capacidad maxima");
+    	}
     	this.litrosNivelCombustibleActual = litrosNivelCombustibleActual;
     }
     

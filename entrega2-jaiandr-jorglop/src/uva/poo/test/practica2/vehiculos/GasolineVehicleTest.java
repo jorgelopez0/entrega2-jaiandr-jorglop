@@ -17,12 +17,16 @@ public class GasolineVehicleTest {
 	    private static final double CONSUMO_VALIDO = 9.0;
 	    private static final double FIANZA_BASE = 100.0;
 	    private GasolineVehicle coche;
+	    private GasolineVehicle coche2;
+	    
 
 	  //-------------------------Tests de constructor--------------------------------------
 	    
 	    @Before
 	    public void setUp() {
 	    	 coche = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+	                 KMTOTALES_VALIDOS,CONSUMO_VALIDO);
+	    	 coche2 = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
 	                 KMTOTALES_VALIDOS,CONSUMO_VALIDO);
 	    }
 	    @Test
@@ -84,9 +88,12 @@ public class GasolineVehicleTest {
 	    @Test
 	    public void testRecarga() {
 	    	assertEquals(0,coche.getRecarga(),0.0001);
+	    
+	    	
+	    	coche2.setLitrosNivelCombustibleActual(30.0);
+	    	assertEquals(15.0,coche2.getRecarga(),0.0001);
 	    }
-	    GasolineVehicle coche2 = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
-                KMTOTALES_VALIDOS,CONSUMO_VALIDO);
+	   
 	  //-------------------------Tests de esElectrico--------------------------------------
 	    
 	    @Test
@@ -121,6 +128,44 @@ public class GasolineVehicleTest {
 	    public void testsetConsumoMedioKWCeroCerca() {
 	    	coche.setConsumoMedioLitrosPor100Km(0.0000001);
 	    }
+	    
+	  //-------------------------Tests de setCombustibleActual--------------------------------------
+	    @Test
+	    public void testsetCombustible() {
+	    	coche2.setLitrosNivelCombustibleActual(30.0);
+	    	assertEquals(30.0,coche2.getLNivelCombustibleActual(),0.0001);
+	    }
+	    
+	    @Test 
+	    public void testsetCombustibleCero() {
+	    	coche2.setLitrosNivelCombustibleActual(0.0);
+	    }
+	    
+	    @Test (expected = IllegalArgumentException.class)
+	    public void testsetCombustibleNegativo() {
+	    	coche2.setLitrosNivelCombustibleActual(-0.1);
+	    }
+	    
+	    @Test (expected = IllegalArgumentException.class)
+	    public void testsetCombustibleNegativoCerca() {
+	    	coche2.setLitrosNivelCombustibleActual(-0000000.1);
+	    }
+	    
+	    @Test 
+	    public void testsetCombustibleMaximo() {
+	    	coche2.setLitrosNivelCombustibleActual(45.0);
+	    }
+	    
+	    @Test (expected = IllegalArgumentException.class)
+	    public void testsetCombustiblePasandoMaximo() {
+	    	coche2.setLitrosNivelCombustibleActual(45.1);
+	    }
+	    
+	    @Test (expected = IllegalArgumentException.class)
+	    public void testsetCombustiblePasandoMaximoCerca() {
+	    	coche2.setLitrosNivelCombustibleActual(45.0000001);
+	    }
+	    
 	    
 	  //-------------------------Tests de setNumeroOcupantes----------------------------------------
 	    
@@ -180,6 +225,17 @@ public class GasolineVehicleTest {
 	  //-------------------------Tests de clone--------------------------------------
 	    @Test
 	    public void testClone() {
+	    	GasolineVehicle clon = coche.clone(); 
+			coche = new GasolineVehicle(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+	                KMTOTALES_VALIDOS, CONSUMO_VALIDO);
+			double fianzaEjemplo = 200.0;
+	        assertNotSame(clon, coche);       
+	        assertEquals(clon, coche);
+	        assertEquals(coche.getLNivelCombustibleActual(), clon.getLNivelCombustibleActual(), 0.001);
+	        assertEquals(coche.getConsumoMedioLitrosPor100Km(), clon.getConsumoMedioLitrosPor100Km(), 0.001);
+	        assertEquals(coche.getNumeroOcupantes(), clon.getNumeroOcupantes(), 0.001);
+	        assertEquals(coche.calcularAutonomia(), clon.calcularAutonomia(), 0.001);
+	        assertEquals(coche.getFianzaAPagar(fianzaEjemplo), clon.getFianzaAPagar(fianzaEjemplo), 0.001);
 	    }
 	    
 	  //-------------------------Tests de equals--------------------------------------

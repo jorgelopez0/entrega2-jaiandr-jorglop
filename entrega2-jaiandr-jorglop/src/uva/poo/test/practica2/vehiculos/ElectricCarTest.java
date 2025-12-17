@@ -209,7 +209,18 @@ public class ElectricCarTest {
   //-------------------------Tests de clone--------------------------------------
     @Test
     public void testClone() {
-        
+    	ElectricCar clon = coche.clone(); 
+		coche = new ElectricCar(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+		double fianzaEjemplo = 200.0;
+        assertNotSame(clon, coche);       
+        assertEquals(clon, coche);
+        assertEquals(coche.getCapacidadBateriaKW(), clon.getCapacidadBateriaKW(), 0.001);
+        assertEquals(coche.getConsumoMedio100KmKW(), clon.getConsumoMedio100KmKW(), 0.001);
+        assertEquals(coche.getNumeroOcupantes(), clon.getNumeroOcupantes(), 0.001);
+        assertEquals(coche.calcularAutonomia(), clon.calcularAutonomia(), 0.001);
+        assertEquals(coche.getFianzaAPagar(fianzaEjemplo), clon.getFianzaAPagar(fianzaEjemplo), 0.001);
     }
     
   //-------------------------Tests de equals--------------------------------------

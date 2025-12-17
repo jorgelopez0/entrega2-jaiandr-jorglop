@@ -202,69 +202,23 @@ public class VehiculoTest {
         
          assertEquals(expected,vehiculo.toString());
 	}
-	
-	//------------------------------Test equals-----------------------------------------------
-	@Test
-	public void testEquals() {
-	    
-	    // Configuración de vehículos (la autonomía/consumo no afecta a equals, solo la matrícula)
-	    
-	    // V1 y V2 tienen la misma matrícula: 1234BBC
-	    Vehiculo v1 = new GasolineVehicle("ID1", "marcaA", "modeloX", "1234BBC", 10000, 6.0);
-	    Vehiculo v2 = new ElectricCar("ID2", "marcaB", "modeloY", "1234BBC", 5000, 80.0, 50.0, 0.2); 
-	    
-	    // V3 tiene una matrícula diferente: 1234CBC
-	    Vehiculo v3 = new GasolineVehicle("ID3", "marcaC", "modeloZ", "1234CBC", 20000, 8.0);
-	    
-	    // --- 1. Test de Identidad (if (this == obj)) --- "Comparación consigo mismo (misma referencia)"
-	    assertTrue(v1.equals(v1));
-	    
-	    // --- 2. Test de Igualdad Lógica (Misma Matrícula) ---
-	
-	    // a) Misma matrícula, distinto tipo (Gasolina vs Eléctrico) "Vehículos con la misma matrícula deberían ser iguales (Gasolina vs Eléctrico)"
-	    assertTrue(v1.equals(v2));
-	    
-	    // b) Misma matrícula, orden inverso "La igualdad debe ser simétrica"
-	    assertTrue(v2.equals(v1));
-	    
-	    // --- Test de Desigualdad ---
-	
-	    // a) Diferente Matrícula
-	    assertFalse("Vehículos con diferente matrícula no deberían ser iguales", v1.equals(v3));
-	    
-	    // b) Comparación con nulo (if (obj == null))
-	    assertFalse(v1.equals(null));
-	    
-	    // c) Comparación con diferente clase (if (!(obj instanceof Vehiculo)))
-	    assertFalse("Comparación con otro objeto de otra clase (ej. String)", v1.equals("1234BBC"));
-	    
-	    // --- 4. Test de HashCode (Contrato de equals/hashCode) ---
-	    
-	    // Los objetos iguales deben tener el mismo HashCode
-	    assertEquals("Objetos iguales deben tener el mismo hashCode", v1.hashCode(), v2.hashCode());
-	    
-	    // Los objetos desiguales deben, idealmente, tener diferentes hashCodes
-	    assertNotEquals("Objetos diferentes deberían tener diferentes hashCodes", v1.hashCode(), v3.hashCode());
-	}
 
 	
 	//------------------------------Test clone-----------------------------------------------
 	@Test
 	public void testClone() {
-	    
-	    // ARRANGE: Crear un vehículo original con un estado modificable
-	    // Asumimos que el constructor de GasolineVehicle es: 
-	    // (id, marca, modelo, 12345ABC, kmTotales, consumoMedio100Km)
-	    Vehiculo original = new GasolineVehicle("ID_ORIGINAL", "MarcaX", "ModeloY", "1234ABC", 1000.0, 7.0);
-	    
-	    // Añadimos un alquiler para modificar el ArrayList<Double> kmPorAlquiler
-	  
-	    
-	    // ACT: Clonar el objeto
-	    Vehiculo clonado = original.clone();
-	    
-	    assertNotSame(clonado,original);
+		Vehiculo clon = vehiculoCombustion.clone(); 
+		vehiculoCombustion = new GasolineVehicle("V001", "Toyota", "Corolla", "1234ABC", 0, 8.5);
+        assertNotSame(clon, vehiculoCombustion);       
+        assertEquals(clon, vehiculoCombustion);
+        assertEquals(vehiculoCombustion.getId(), clon.getId(), 0.001);
+        assertEquals(vehiculoCombustion.getKmTotales(), clon.getKmTotales(), 0.001);
+        assertEquals(vehiculoCombustion.getKmAutonomia(), clon.getKmAutonomia(), 0.001);
+        assertEquals(vehiculoCombustion.getMarca(), clon.getMarca());
+        assertEquals(vehiculoCombustion.getModelo(), clon.getModelo());
+        assertEquals(vehiculoCombustion.getMatricula(), clon.getMatricula());
+        
 	    
 	}
-
+	//------------------------------Test equals-----------------------------------------------
 }

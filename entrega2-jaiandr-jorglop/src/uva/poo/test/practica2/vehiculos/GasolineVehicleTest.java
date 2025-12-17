@@ -6,7 +6,11 @@ import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.vehiculos.GasolineVehicle;
-
+/**
+ * Test Gasolina
+ * @author jaiandr, jorglop.
+ *
+ */
 public class GasolineVehicleTest {
 
 	 private static final String ID_VALIDO = "EC01";

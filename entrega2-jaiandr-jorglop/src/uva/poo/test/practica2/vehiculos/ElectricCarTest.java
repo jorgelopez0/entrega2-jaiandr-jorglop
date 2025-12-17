@@ -7,7 +7,11 @@ import org.junit.Test;
 
 import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
-
+/**
+ * Test electric car
+ * @author jaiandr, jorglop.
+ *
+ */
 public class ElectricCarTest {
 
     private static final String ID_VALIDO = "EC01";

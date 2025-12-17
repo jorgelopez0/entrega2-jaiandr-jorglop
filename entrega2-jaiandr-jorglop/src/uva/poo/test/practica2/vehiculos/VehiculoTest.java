@@ -11,7 +11,11 @@ import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
-
+/**
+ * Test Vehiculo
+ * @author jaiandr, jorglop.
+ *
+ */
 public class VehiculoTest {
 	
 	private GasolineVehicle vehiculoCombustion;

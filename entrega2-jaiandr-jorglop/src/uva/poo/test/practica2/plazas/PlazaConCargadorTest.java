@@ -16,7 +16,11 @@ import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
-
+/**
+ * Test Plaza con Cargador
+ * @author jaiandr, jorglop.
+ *
+ */
 public class PlazaConCargadorTest {
 	private Cargador cargador;
 	private Plaza plaza;

@@ -6,7 +6,11 @@ import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.vehiculos.ElectricMoto;
-
+/**
+ * Test Moto
+ * @author jaiandr, jorglop.
+ *
+ */
 public class ElectricMotoTest {
 
     private static final String ID_VALIDO = "EC01";

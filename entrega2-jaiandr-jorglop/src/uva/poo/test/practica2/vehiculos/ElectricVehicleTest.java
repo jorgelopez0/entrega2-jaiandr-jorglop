@@ -7,7 +7,11 @@ import uva.poo.practica2.vehiculos.ElectricMoto;
 
 import org.junit.Test;
 import org.junit.Before;
-
+/**
+ * Test electric vehicle
+ * @author jaiandr, jorglop.
+ *
+ */
 public class ElectricVehicleTest {
 	private ElectricVehicle coche;
 	private ElectricVehicle moto;

@@ -15,7 +15,11 @@ import uva.poo.practica2.vehiculos.ElectricCar;
 import uva.poo.practica2.vehiculos.ElectricMoto;
 import uva.poo.practica2.vehiculos.GasolineVehicle;
 import uva.poo.practica2.vehiculos.Vehiculo;
-
+/**
+ * Test Plaza sin cargador
+ * @author jaiandr, jorglop.
+ *
+ */
 public class PlazaSinCargadorTest {
 	private Plaza plaza;
 	private Vehiculo vehiculoGasolina;

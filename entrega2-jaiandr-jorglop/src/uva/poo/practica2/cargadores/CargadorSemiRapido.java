@@ -20,23 +20,31 @@ public class CargadorSemiRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores semirapidos es siempre menor o igual a 22 kw y mayor o igual que 3.7 kw");
 		}
 	}
+	/**
+	 * Devuelve una representacion en texto del cargador semirapido.
+	 * @return String con el formato "CargadorSemiRapido [InfoBase]".
+	 */
 	@Override
 	public String toString() {
 		return "CargadorSemiRapido [" +super.toString()+"]";
 	}
+	/**
+	 * Crea y devuelve una copia exacta de este cargador semirapido.
+	 * @return Un nuevo objeto CargadorSemiRapido con los mismos datos.
+	 */
 	@Override
 	public CargadorSemiRapido clone() {
 		return (CargadorSemiRapido) super.clone();
 	}
+	/**
+	 * Compara este cargador con otro objeto.
+	 * Verifica la identidad del padre (ID) y asegura que la clase sea exacta.
+	 * @param obj El objeto a comparar.
+	 * @return true si coinciden ID y tipo de clase.
+	 */
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!super.equals(obj)) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
             return false;
         }
       return true;

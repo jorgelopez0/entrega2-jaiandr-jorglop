@@ -66,8 +66,12 @@ public abstract class Cargador implements Cloneable {
 		return corriente;
 	}
 	/**
-	 * 
-	 * @param corriente
+	 * Establece el tipo de corriente validando la potencia actual.
+	 * Para corriente ALTERNA la potencia debe estar entre 3.7 y 22 kW.
+	 * Para corriente CONTINUA la potencia debe ser mayor de 22 kW.
+	 * @param corriente El nuevo tipo de corriente.
+	 * @throws IllegalArgumentException si la corriente es nula.
+	 * @throws IllegalArgumentException si la potencia actual no es compatible con la corriente solicitada.
 	 */
 	public void setCorriente(TipoCorriente corriente) {
 		if(corriente == null){
@@ -153,7 +157,11 @@ public abstract class Cargador implements Cloneable {
                ", Potencia=" + potenciaRecarga + " kW" + 
                ", Tarifa=" + tarifaPorKWh + " €]"; 
     }
-	
+    /**
+	 * Compara si dos cargadores son iguales basandose en su ID.
+	 * @param obj El objeto con el que comparar.
+	 * @return true si los IDs coinciden y son de la misma clase.
+	 */
 	@Override
     public boolean equals(Object obj) {
         if (this == obj) {

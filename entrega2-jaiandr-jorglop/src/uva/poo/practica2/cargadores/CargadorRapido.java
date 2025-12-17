@@ -20,23 +20,32 @@ public class CargadorRapido extends Cargador{
 			throw new IllegalArgumentException("La potencia de recarga de los cargadores rapidos es siempre mayor a 22 kw.");
 		}
 	}
+	/**
+	 * Crea y devuelve una copia exacta de este cargador rapido.
+	 * @return Un nuevo objeto CargadorRapido con los mismos datos.
+	 */
 	@Override
 	public CargadorRapido clone() {
 		return (CargadorRapido) super.clone();
 	}
+	/**
+	 * Devuelve una representacion en texto del cargador rapido.
+	 * @return String con el formato "CargadorRapido [InfoBase]".
+	 */
 	@Override
 	public String toString() {
 		return "CargadorRapido [" +super.toString()+"]";
 	}
+	/**
+	 * Compara este cargador con otro objeto.
+	 * Verifica la identidad del padre (ID) y asegura que la clase sea exacta.
+	 * @param obj El objeto a comparar.
+	 * @return true si coinciden ID y tipo de clase.
+	 */
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
+      
         if (!super.equals(obj)) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
             return false;
         }
       return true;

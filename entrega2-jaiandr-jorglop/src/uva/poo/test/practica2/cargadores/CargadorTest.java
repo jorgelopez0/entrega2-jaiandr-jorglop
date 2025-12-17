@@ -35,7 +35,10 @@ public class CargadorTest {
     public void testConstructorIdNulo() {
         new CargadorSemiRapido(null, 22.0, 0.30);
     }
-	
+	@Test(expected = IllegalArgumentException.class)
+    public void testConstructorIdVacio() {
+        new CargadorSemiRapido("", 22.0, 0.30);
+    }
 	@Test(expected = IllegalArgumentException.class)
     public void testConstructorPotenciaRecargaMenorIgualACero() {
         new CargadorSemiRapido("C2", -2, 0.30);
@@ -116,6 +119,7 @@ public class CargadorTest {
     public void testSetTarifaCero() {
         cargador.setTarifaPorKWh(0);
     }
+	
 	@Test
     public void testEqualsIgualId() {
         Cargador otroCargador = new CargadorSemiRapido("C1", 22.0, 0.30);

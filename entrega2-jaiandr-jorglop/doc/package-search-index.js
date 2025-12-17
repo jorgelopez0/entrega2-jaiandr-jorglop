@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"uva.poo.practica2"},{"l":"uva.poo.practica2.cargadores"},{"l":"uva.poo.practica2.plazas"},{"l":"uva.poo.practica2.vehiculos"},{"l":"uva.poo.test.practica2"},{"l":"uva.poo.test.practica2.cargadores"},{"l":"uva.poo.test.practica2.plazas"},{"l":"uva.poo.test.practica2.vehiculos"}]

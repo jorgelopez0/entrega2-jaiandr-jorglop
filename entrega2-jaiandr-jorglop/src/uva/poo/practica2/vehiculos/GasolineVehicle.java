@@ -21,7 +21,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param modelo del vehiculo
 	 * @param matricula del vehiculo
 	 * @param kmTotales del vehiculo
-	 * @param consumoMedioPor100kmLitros consumo del vehiculo cada 100km
+	 * @param consumoMedioPor100KmLitros consumo del vehiculo cada 100km
 	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,

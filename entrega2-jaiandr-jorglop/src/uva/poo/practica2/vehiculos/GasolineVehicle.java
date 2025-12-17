@@ -172,16 +172,12 @@ public class GasolineVehicle extends Vehiculo{
         if (!super.equals(obj)) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
+        
         GasolineVehicle otro = (GasolineVehicle) obj;
 
-        if (this.getConsumoMedioLitrosPor100Km() != otro.getConsumoMedioLitrosPor100Km()) {
-            return false;
-        }
+        return Math.abs(this.getConsumoMedioLitrosPor100Km() - 
+                otro.getConsumoMedioLitrosPor100Km()) < 0.0001;
         
-        return true;
     }
 	
 }

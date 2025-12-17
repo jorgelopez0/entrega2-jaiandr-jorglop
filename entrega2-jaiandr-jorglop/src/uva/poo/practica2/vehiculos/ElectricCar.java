@@ -159,11 +159,8 @@ public class ElectricCar extends ElectricVehicle{
             return false;
         }
         ElectricCar otro = (ElectricCar) obj;
-
-        if (this.getConsumoMedio100KmKW() != otro.getConsumoMedio100KmKW()) {
-            return false;
-        }
-        return true;
+        return Math.abs(this.getConsumoMedio100KmKW() - 
+                otro.getConsumoMedio100KmKW()) < 0.0001;
     }
 	
 	/**

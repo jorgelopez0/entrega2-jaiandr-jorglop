@@ -45,6 +45,18 @@ public class GasolineVehicle extends Vehiculo{
 	public double getConsumoMedioLitrosPor100Km() {
         return consumoMedioPor100KmLitros;
     }
+	
+	/**
+	 * Devuelve el consumo medio del vehiculo por 100km 
+	 * @param  el consumo medio del vehiculo por 100km
+	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
+	 */
+	public void setConsumoMedioLitrosPor100Km(double consumoMedioPor100KmLitros ) {
+		if(consumoMedioPor100KmLitros <= 0) {
+			throw new IllegalArgumentException("El consumo medio no puede ser menor o igual a 0");
+		}
+        this.consumoMedioPor100KmLitros = consumoMedioPor100KmLitros ;
+    }
 
 	/**
 	 * Devuelve el nivel de combustible actual del vehiculo
@@ -53,6 +65,10 @@ public class GasolineVehicle extends Vehiculo{
     public double getLNivelCombustibleActual() {
         return litrosNivelCombustibleActual;
     }
+    
+    public int getNumeroOcupantes() {
+    	return this.numeroOcupantes;
+    }
     /**
      * Establece el número de ocupantes del vehículo.
      * @param numeroOcupantes Numero de personas (minimo 1)
@@ -60,7 +76,7 @@ public class GasolineVehicle extends Vehiculo{
      */
     @Override
     public void setNumeroOcupantes(int numeroOcupantes) {
-        if (numeroOcupantes < 1) {
+        if (numeroOcupantes < 1 || numeroOcupantes > 5) {
             throw new IllegalArgumentException("Debe haber al menos 1 ocupante.");
         }
         this.numeroOcupantes = numeroOcupantes;

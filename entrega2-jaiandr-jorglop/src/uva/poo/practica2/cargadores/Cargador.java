@@ -26,8 +26,8 @@ public abstract class Cargador implements Cloneable {
 		if(id == null || id.isEmpty()) {
 			throw new IllegalArgumentException("El ID del cargador no puede ser nulo o vacio.");
 		}
-		if(potenciaRecarga <= 0) {
-			throw new IllegalArgumentException("La potencia de Recarga nunca es menor o igual a 0");
+		if(potenciaRecarga < 3.7) {
+			throw new IllegalArgumentException("La potencia de Recarga nunca es menor a 3.7");
 		}
 		if(tarifaPorKWh <= 0) {
 			throw new IllegalArgumentException("La tarifa no puede ser menor o igual a 0");
@@ -78,7 +78,7 @@ public abstract class Cargador implements Cloneable {
             throw new IllegalArgumentException("La corriente no puede ser nula.");
         }
         if (corriente.equals(TipoCorriente.ALTERNA)) {
-        	if (this.potenciaRecarga > 22 || this.potenciaRecarga < 3.7) {
+        	if (this.potenciaRecarga >= 22 || this.potenciaRecarga < 3.7) {
                 throw new IllegalArgumentException("No se puede establecer corriente ALTERNA.");
             }
         } else if (corriente.equals(TipoCorriente.CONTINUA)) {
@@ -101,7 +101,7 @@ public abstract class Cargador implements Cloneable {
 	 * @param potenciaRecarga
 	 */
 	public void setPotenciaRecarga(double potenciaRecarga) {
-        if (potenciaRecarga <= 0) {
+        if (potenciaRecarga < 3.7) {
             throw new IllegalArgumentException("La potencia de Recarga nunca es menor o igual a 0.");
         }
         if (potenciaRecarga >= 3.7 && potenciaRecarga <= 22) {

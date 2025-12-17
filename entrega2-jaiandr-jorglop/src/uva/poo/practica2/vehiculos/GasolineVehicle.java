@@ -113,10 +113,14 @@ public class GasolineVehicle extends Vehiculo{
 	/**
 	 * Modifica el nivel de combustible actual cuando el deposito se vuelve a llenar 
 	 */
+    @Override
 	public void rellenarDeposito() {
 		this.litrosNivelCombustibleActual = CAPACIDAD_DEPOSITO;
 	}
 	
+    /**
+     * Devuelve la cantidad de litros de combustible a rellenar
+     */
 	@Override
 	public double getRecarga() {
 		return CAPACIDAD_DEPOSITO - this.litrosNivelCombustibleActual;
@@ -131,10 +135,15 @@ public class GasolineVehicle extends Vehiculo{
 		return false;
 	}
 	
+	/**
+	 * Comprueba que el vehiculo no es electrico
+	 * @return false
+	 */
 	@Override 
 	public boolean esCocheElectrico() {
 		return false;
 	}
+	
 	/**
 	 * Calcula la fianza que hay que pagar sumandole a la fianza inicial el porcentaje 
 	 * correstpondiente a este tipo de vehiculo

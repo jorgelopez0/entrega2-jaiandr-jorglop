@@ -43,6 +43,14 @@ public abstract class ElectricVehicle extends Vehiculo {
     public double getRecarga() {
         return getCapacidadBateriaKW() * (100.0 - getPorcentajeCargaBateria()) / 100.0;
     }
+    
+    /**
+     * Indica que se recarga la bateria del vehiculo
+     */
+    @Override
+   	public void rellenarDeposito() {
+   		this.porcentajeCargaBateria = 100.0;
+   	}
 	
 	/**
 	 * Devuelve el porcentaje de carga de la bateria actual

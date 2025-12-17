@@ -93,6 +93,12 @@ public abstract class Vehiculo implements Cloneable{
 	 */
 	public abstract double getFianzaAPagar(double fianza);
 	
+	
+	/**
+	 * Indica que se recarga la bateria o se llena en deposito
+	 */
+	public abstract void rellenarDeposito();
+	
 	/**
 	 * Devuelve el id del vehiculo
 	 * @return El identificador del vehiculo

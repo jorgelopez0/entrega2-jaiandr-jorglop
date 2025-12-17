@@ -387,15 +387,18 @@ public class EcoRiderParking implements Cloneable{
 		}
 		String credencialdeDescarga = "6Z1y00Nm31aA-571";
 		double alquiler = plaza.getPagoAlquiler(tasaAlquiler);
+		double fianza = vehiculo.getFianzaAPagar(this.fianza);
 		if (tarjetaCliente.getSaldoActual() < alquiler) {
 	        throw new IllegalArgumentException("Saldo insuficiente");
 	    }else {
 			tarjetaCliente.descontarDelSaldo(credencialdeDescarga, alquiler);
-			plaza.setOcupada();
+			
 	    }
 		String credencialdeCarga = "A156Bv09_1zXo894";
 		tarjetaCliente.recargaSaldo(credencialdeCarga, fianza);
 		plaza.setVehiculoAparcado(vehiculo);
+		plaza.setOcupada();
+		vehiculo.rellenarDeposito();
 	}
 	
 	/**
@@ -413,6 +416,7 @@ public class EcoRiderParking implements Cloneable{
 		}
 		throw new IllegalArgumentException("El id no corresponde a ninguna plaza existente");
 	}
+
 	
 	
 	/**

@@ -40,12 +40,19 @@ public class ElectricMoto extends ElectricVehicle{
 		super.setKmAutonomia(calcularAutonomia());
 	}
 	
-	
+	/**
+	 * Indica si es una moto electrica
+	 * @return true
+	 */
 	@Override
 	public boolean esMotoElectrica() {
 		return true;
 	}
 	
+	/**
+	 * Indica si es un coche electrico
+	 * @return false
+	 */
 	@Override 
 	public boolean esCocheElectrico() {
 		return false;
@@ -68,13 +75,17 @@ public class ElectricMoto extends ElectricVehicle{
 		return consumoMedio100KmKW;
 	}
 	
+	/**
+	 * Devuelve el numero de Ocupantes del vehiculo
+	 * @return el numero de Ocupantes del vehiculo
+	 */
 	public double getNumeroOcupantes() {
 		return numeroOcupantes;
 	}
 	
 	/**
 	 * Modifica la capacidad de la bateria en kw
-	 * @param capacidadBateriaKW
+	 * @param capacidadBateriaKW nueva para cambiar
 	 * @throws IllegalArgumentException si la capacidad de la bateria de las motos no esta entre 4 y 11 kw
 	 */
 	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
@@ -86,7 +97,7 @@ public class ElectricMoto extends ElectricVehicle{
 
 	/**
 	 * Modifica el consumo medio cada 100 km en kw
-	 * @param consumoMedio100KmKW
+	 * @param consumoMedio100KmKW nuevo para cambiar
 	 * @throws IllegalArgumentException si el consumo medio no puede ser menor o igual a 0
 	 */
 	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
@@ -112,8 +123,6 @@ public class ElectricMoto extends ElectricVehicle{
 	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
 	 * @return la autonomia del vehiculo
-	 * @throws IllegalArgumentException si el consumo medio es menor o igual a 0
-	 * @throws IllegalArgumentException si la capacidad de la bateria es menor o igual a 0
 	 */
 	public double calcularAutonomia() {
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
@@ -131,6 +140,10 @@ public class ElectricMoto extends ElectricVehicle{
 		return fianza;
 	}
 	
+	/**
+	 * Convierte en un String el objeto ElectricMoto
+	 * @return string de moto
+	 */
 	@Override
 	public String toString() {
 		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
@@ -152,6 +165,10 @@ public class ElectricMoto extends ElectricVehicle{
                 otro.getConsumoMedio100KmKW()) < 0.0001;
     }
 	
+	/**
+	 * Clona un objeto ElectricMoto
+	 * @return objeto ElectricMoto identico al original
+	 */
 	@Override
 	public ElectricMoto clone() {
 	    return (ElectricMoto) super.clone();

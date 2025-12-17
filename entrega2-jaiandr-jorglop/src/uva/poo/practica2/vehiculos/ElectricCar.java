@@ -59,7 +59,7 @@ public class ElectricCar extends ElectricVehicle{
 
 	/**
 	 * Modifica la capacidad de la bateria en kw
-	 * @param capacidadBateriaKW
+	 * @param capacidadBateriaKW nuevo para cambiarlo
 	 * @throws IllegalArgumentException si la capacidad de la bateria de los coches no esta entre 30 y 65 kw
 	 */
 	public void setCapacidadBateriaKW(double capacidadBateriaKW) {
@@ -71,7 +71,7 @@ public class ElectricCar extends ElectricVehicle{
 
 	/**
 	 * Modifica el consumo medio cada 100 km en kw
-	 * @param consumoMedio100KmKW
+	 * @param consumoMedio100KmKW nuevo para cambiarlo
 	 * @throws IllegalArgumentException si el consumo medio no puede ser menor o igual a 0
 	 */
 	public void setConsumoMedio100KmKW(double consumoMedio100KmKW) {
@@ -104,6 +104,7 @@ public class ElectricCar extends ElectricVehicle{
     
     /**
      * Indica que el vehiculo es una moto electrica
+     * @return false
      */
 	@Override
 	public boolean esMotoElectrica() {
@@ -112,6 +113,7 @@ public class ElectricCar extends ElectricVehicle{
 	
 	/**
      * Indica que el vehiculo es un coche electrico
+     * @return true
      */
 	@Override 
 	public boolean esCocheElectrico() {
@@ -132,9 +134,9 @@ public class ElectricCar extends ElectricVehicle{
 	
 	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
-	 * @param kwCapacidadBateria
-	 * @param consumoMedio
-	 * @return la autonomia del vehiculo
+	 * @param kwCapacidadBateria del vehiculo
+	 * @param consumoMedio del vehiculo
+	 * @return la autonomia del vehiculo 
 	 */
 	public double calcularAutonomia() {
 		return  (this.capacidadBateriaKW / consumoMedio100KmKW) * 100;
@@ -142,6 +144,7 @@ public class ElectricCar extends ElectricVehicle{
 	
 	/**
 	 * Crea un String con los datos de un coche electrico
+	 * @return string de la clase ElectricCar
 	 */
 	@Override
 	public String toString() {

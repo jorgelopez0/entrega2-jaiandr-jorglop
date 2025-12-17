@@ -77,18 +77,9 @@ public class PlazaSinCargador extends Plaza{
 	
 	@Override
 	public boolean equals(Object obj) {
-		if (this == obj) {
-			return true;
-		}
-		if(obj == null) {
-			return false;
-		}
 		if (!super.equals(obj)) {
             return false;
         }
-		if(!(obj instanceof Plaza)) {
-			return false;
-		}
 		if (getClass() != obj.getClass()) {
             return false;
         }

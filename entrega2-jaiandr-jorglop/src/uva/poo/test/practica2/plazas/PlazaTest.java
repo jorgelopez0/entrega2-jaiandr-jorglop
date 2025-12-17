@@ -240,6 +240,19 @@ public class PlazaTest {
 		Plaza plaza = new PlazaSinCargador("V01", EstadoPlaza.OCUPADA, vehiculo);
 		assertEquals(vehiculo, plaza.getVehiculoAparcado());
     }
+    @Test
+    public void testSetVehiculoAparcadoNulo() {
+        Plaza plaza = new PlazaSinCargador("I03", EstadoPlaza.DISPONIBLE);
+        assertNull(plaza.getVehiculoAparcado());
+    }
+    @Test
+    public void testSetVehiculoAparcado() {
+        plaza.setVehiculoAparcado(vehiculo);
+        assertEquals(vehiculo, plaza.getVehiculoAparcado());
+        
+        plaza.setVehiculoAparcado(null);
+        assertNull(plaza.getVehiculoAparcado());
+    }
    // --- Test para equals ---
     @Test
     public void testEqualsIgualId() {
@@ -277,9 +290,17 @@ public class PlazaTest {
         assertFalse(plaza.equals(plaza1));
     }
 	@Test
+    public void testEqualsDiferenteIdMismoEstado() {
+        Plaza p1 = new PlazaSinCargador("P1", EstadoPlaza.DISPONIBLE);
+        Plaza p2 = new PlazaSinCargador("P2", EstadoPlaza.DISPONIBLE);
+        
+        assertFalse("Plazas con distinto ID no deben ser iguales", p1.equals(p2));
+    }
+	@Test
     public void testEqualsOtraClase() {
         assertFalse(plaza.equals("Un String"));
     }
+
 	@Test
     public void testToStringVacio() {
 		plaza = new PlazaSinCargador("P1",EstadoPlaza.DISPONIBLE);

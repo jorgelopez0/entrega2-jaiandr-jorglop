@@ -260,5 +260,123 @@ public class EcoRiderCityTest {
 		EcoRiderCity ciudad = new EcoRiderCity(1.0);
 		ciudad.getAparcamientosCercanos(null,10);
 	}
-	
+	// -----------------------------------------------------------------
+		// 5. Tests de Lógica Interna y Encapsulamiento
+		// -----------------------------------------------------------------
+
+		@Test
+		public void testSetFianzaActualizaParkingsInternos() {
+			EcoRiderCity ciudad = new EcoRiderCity(10.0);
+			ciudad.agregarAparcamiento(parkingOperativo);
+			ciudad.agregarAparcamiento(parkingCompleto);			
+			// Cambiamos la fianza de la ciudad
+			ciudad.setFianza(50.0);
+			
+			// Verificamos que la ciudad cambió
+			assertEquals(50.0, ciudad.getFianza(), ERROR_ADMISIBLE);
+			
+			// Verificamos que LA ORDEN SE PROPAGÓ a los parkings individuales
+			assertEquals(50.0, parkingOperativo.getFianza(), ERROR_ADMISIBLE);
+			assertEquals(50.0, parkingCompleto.getFianza(), ERROR_ADMISIBLE);
+		}
+
+		@Test
+		public void testGetAparcamientosEsCopiaDefensiva() {
+			EcoRiderCity ciudad = new EcoRiderCity(10.0);
+			ciudad.agregarAparcamiento(parkingOperativo);
+			
+			// Obtenemos la lista
+			ArrayList<EcoRiderParking> listaExterna = ciudad.getAparcamientos();
+			
+			// Borramos el parking de la lista EXTERNA
+			listaExterna.clear();
+			
+			// La ciudad NO debe haberse enterado (su lista interna sigue llena)
+			assertEquals(1, ciudad.getAparcamientos().size());
+		}
+
+		// -----------------------------------------------------------------
+		// 6. Tests de toString, Clone y Equals
+		// -----------------------------------------------------------------
+
+		@Test
+		public void testToString() {
+			EcoRiderCity ciudad = new EcoRiderCity(20.5);
+			ciudad.agregarAparcamiento(parkingOperativo);
+			
+			String resultado = ciudad.toString();
+			
+			// Verificamos que contiene la información clave
+			assertTrue(resultado.contains("fianza=20.5"));
+			assertTrue(resultado.contains("numAparcamientos=1"));
+			assertTrue(resultado.contains("EcoRiderCity"));
+		}
+		
+		@Test
+		public void testClone() {
+			EcoRiderCity ciudad = new EcoRiderCity(15.0);
+			ciudad.agregarAparcamiento(parkingOperativo);
+			
+			EcoRiderCity copia = ciudad.clone();
+			
+			// 1. No son el mismo objeto en memoria
+			assertNotSame(copia, ciudad);
+			
+			// 2. Son iguales en contenido (usando equals)
+			assertEquals(copia, ciudad);
+			
+			// 3. Verificamos que los datos primitivos están bien
+			assertEquals(ciudad.getFianza(), copia.getFianza(), ERROR_ADMISIBLE);
+			
+			// 4. Verificamos que la lista tiene el mismo tamaño
+			assertEquals(ciudad.getAparcamientos().size(), copia.getAparcamientos().size());
+		}
+		
+		@Test
+		public void testEqualsIdentidad() {
+			EcoRiderCity ciudad = new EcoRiderCity(10.0);
+			assertTrue(ciudad.equals(ciudad));
+		}
+		
+		@Test
+		public void testEqualsNulo() {
+			EcoRiderCity ciudad = new EcoRiderCity(10.0);
+			assertFalse(ciudad.equals(null));
+		}
+		
+		@Test
+		public void testEqualsOtraClase() {
+			EcoRiderCity ciudad = new EcoRiderCity(10.0);
+			assertFalse(ciudad.equals("Soy un String"));
+		}
+		
+		@Test
+		public void testEqualsDistintaFianza() {
+			EcoRiderCity c1 = new EcoRiderCity(10.0);
+			EcoRiderCity c2 = new EcoRiderCity(20.0);
+			
+			assertFalse(c1.equals(c2));
+		}
+		
+		@Test
+		public void testEqualsDistintosParkings() {
+			EcoRiderCity c1 = new EcoRiderCity(10.0);
+			EcoRiderCity c2 = new EcoRiderCity(10.0);
+			
+			c1.agregarAparcamiento(parkingOperativo);
+			// c2 está vacía
+			
+			assertFalse(c1.equals(c2));
+		}
+		
+		@Test
+		public void testEqualsIguales() {
+			EcoRiderCity c1 = new EcoRiderCity(10.0);
+			c1.agregarAparcamiento(parkingOperativo);
+			
+			EcoRiderCity c2 = new EcoRiderCity(10.0);
+			c2.agregarAparcamiento(parkingOperativo);
+			
+			assertTrue(c1.equals(c2));
+		}
 }

@@ -72,27 +72,25 @@ public abstract class Vehiculo implements Cloneable{
 	
 	/**
 	 * Modifica el numero de ocupantes del vehiculo al alquilarse
-	 * @param numeroOcupantes
+	 * @param numeroOcupantes numero de ocupantes en el vehiculo
 	 */
 	public abstract void setNumeroOcupantes(int numeroOcupantes);
 	
 	/**
 	 * Funcion para calcular los km de autonomia del vehiculo
-	 * @param consumoMedio
 	 * @return la autonomia del vehiculo en km
 	 */
 	public abstract double calcularAutonomia();
 	
 	/**
 	 * Funcion para obtener el valor del alquiler
-	 * @param tasaAlquiler
 	 * @return el valor del alquiler
 	 */
 	public abstract double getRecarga();
 	
 	/**
 	 * Devuelve la fianza a pagar correspondiente a cada vehiculo
-	 * @param fianza
+	 * @param fianza pago
 	 * @return la fianza a pagar correspondiente a cada vehiculo
 	 */
 	public abstract double getFianzaAPagar(double fianza);
@@ -161,7 +159,7 @@ public abstract class Vehiculo implements Cloneable{
 	
 	/**
 	 * Modifica los kilometros totales recorridos por el vehiculo
-	 * @param kmTotales
+	 * @param kmTotales kilometros que tiene el vehiculo
 	 * @throws IllegalArgumentException si los nuevos kilometros totales son menores a 0
 	 * @throws IllegalArgumentException si los kilometros totales nuevos son inferiores a los anteriores
 	 */
@@ -177,7 +175,7 @@ public abstract class Vehiculo implements Cloneable{
 	
 	/**
 	 * Modifica los kmRecorridos, dato que se obtiene de cada vehiculo al devolver cada vehiculo
-	 * @param kmRecorridos
+	 * @param kmRecorridos kilometros recorridos por el vehiculo
 	 * @throws IllegalArgumentException si los km son menores o iguales a 0
 	 */
 	public void setKmRecorridos(double kmRecorridos) {

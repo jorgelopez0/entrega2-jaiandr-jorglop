@@ -21,7 +21,7 @@ public class GasolineVehicle extends Vehiculo{
 	 * @param modelo del vehiculo
 	 * @param matricula del vehiculo
 	 * @param kmTotales del vehiculo
-	 * @param consumoMedioPor100kmLitros
+	 * @param consumoMedioPor100kmLitros consumo del vehiculo cada 100km
 	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
 	 */
 	public GasolineVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
@@ -56,7 +56,7 @@ public class GasolineVehicle extends Vehiculo{
     
     /**
      * Devuelve el numero de ocupantes que tiene el vehiculo, si no esta alquilado el numero es 0
-     * @return 
+     * @return devuelve el numero de ocupantes
      */
     public int getNumeroOcupantes() {
     	return this.numeroOcupantes;
@@ -64,7 +64,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	/**
 	 * Devuelve el consumo medio del vehiculo por 100km 
-	 * @param  el consumo medio del vehiculo por 100km
+	 * @param consumoMedioPor100KmLitros el consumo medio del vehiculo por 100km
 	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
 	 */
 	public void setConsumoMedioLitrosPor100Km(double consumoMedioPor100KmLitros ) {
@@ -90,7 +90,7 @@ public class GasolineVehicle extends Vehiculo{
     
     /**
      * Modifica el nivel de combustible del vehiculo
-     * @param litrosNivelCombustibleActual
+     * @param litrosNivelCombustibleActual litros del deposito actual
      * @throws IllegalArgumentException si el combustible es menor que 0 o mayor a 45
      */
     public void setLitrosNivelCombustibleActual(double litrosNivelCombustibleActual) {
@@ -102,7 +102,6 @@ public class GasolineVehicle extends Vehiculo{
     
     /**
      * Devuelve la automia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
-     * @param consumoMedio
      * @return la autonomia del vehiculo
      */
     @Override
@@ -120,6 +119,7 @@ public class GasolineVehicle extends Vehiculo{
 	
     /**
      * Devuelve la cantidad de litros de combustible a rellenar
+     * @return recarga que recibe el vehiculo
      */
 	@Override
 	public double getRecarga() {
@@ -128,7 +128,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	/**
 	 * Comprueba que el vehiculo no es electrico
-	 * @return false
+	 * @return false no puede ser electrico
 	 */
 	@Override
 	public boolean esMotoElectrica() {
@@ -137,7 +137,7 @@ public class GasolineVehicle extends Vehiculo{
 	
 	/**
 	 * Comprueba que el vehiculo no es electrico
-	 * @return false
+	 * @return false no puede ser electrico
 	 */
 	@Override 
 	public boolean esCocheElectrico() {

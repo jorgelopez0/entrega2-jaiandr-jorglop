@@ -18,9 +18,9 @@ public class ElectricCar extends ElectricVehicle{
 	 * @param modelo del vehiculo 
 	 * @param matricula del vehiculo
 	 * @param kmTotales del vehiculo
-	 * @param porcentajeCargaBateria
-	 * @param capacidadBateriaKW
-	 * @param consumoMedio100KmKW
+	 * @param porcentajeCargaBateria porcentaje de la bateria del vehiculo
+	 * @param capacidadBateriaKW capacidad total de la bateria
+	 * @param consumoMedio100KmKW consumo medio del vehiculo
 	 * @throws IllegalArgumentException si la capacidad es menor a 30 o mayor 65
 	 * @throws IllegalArgumentException si el cosumo es menor o igual a 0
 	 */
@@ -134,8 +134,6 @@ public class ElectricCar extends ElectricVehicle{
 	
 	/**
 	 * Devuelve la autonomia del vehiculo calculada como: kmAutonomia (km) = (capacidad / consumoMedio (litros cada 100km)) * 100
-	 * @param kwCapacidadBateria del vehiculo
-	 * @param consumoMedio del vehiculo
 	 * @return la autonomia del vehiculo 
 	 */
 	public double calcularAutonomia() {

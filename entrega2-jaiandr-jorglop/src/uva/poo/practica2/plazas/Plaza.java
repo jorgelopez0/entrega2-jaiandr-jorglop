@@ -38,6 +38,7 @@ public abstract class Plaza implements Cloneable{
 	 * Construye la plaza con vehiculo
 	 * @param id El identificador unico de la plaza
 	 * @param estado El estado inicial de la plaza (Solo OCUPADA)
+	 * @param vehiculoAparcado vehiculo que esta en la plaza
 	 * @throws IllegalArgumentException si el ID es nulo o vacio
 	 */
 	public Plaza(String id, EstadoPlaza estado, Vehiculo vehiculoAparcado) {

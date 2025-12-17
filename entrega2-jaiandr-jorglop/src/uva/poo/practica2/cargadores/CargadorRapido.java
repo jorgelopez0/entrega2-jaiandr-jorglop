@@ -9,10 +9,9 @@ public class CargadorRapido extends Cargador{
 
 	/**
 	 * Construye un cargador rapido con corriente continua y potencia mayor a 22 kw
-	 * @param id
-	 * @param potenciaRecarga
-	 * @param tarifaPorKWh
-	 * @throws si la potencia es menor o igual a 22 kw
+	 * @param id identificador del cargador rapido
+	 * @param potenciaRecarga potencia del cargador
+	 * @param tarifaPorKWh tarifa impuesta por el coste de luz
 	 */
 	public CargadorRapido(String id, double potenciaRecarga, double tarifaPorKWh) {
 		super(id, TipoCorriente.CONTINUA, potenciaRecarga, tarifaPorKWh);

@@ -14,13 +14,10 @@ public abstract class Cargador implements Cloneable {
 	
 	/**
 	 * Construye un cargador de cualquier tipo rapido o semirapido
-	 * @param id
-	 * @param corriente
-	 * @param potenciaRecarga
-	 * @param tarifaPorKWh
-	 * @throws si el id es nulo o vacio
-	 * @throws si la potencia de recarga es menor o igual a 0
-	 * @throws si la tarifa por kwH es menor o igual a 0
+	 * @param id identificador del cargador
+	 * @param corriente que da el cargador
+	 * @param potenciaRecarga que tiene el cargador
+	 * @param tarifaPorKWh que se impone por la luz
 	 */
 	public Cargador(String id, TipoCorriente corriente, double potenciaRecarga, double tarifaPorKWh) {
 		if(id == null || id.isEmpty()) {
@@ -48,7 +45,7 @@ public abstract class Cargador implements Cloneable {
 
 	/**
 	 * Modifica el id del cargador
-	 * @param id
+	 * @param id nueva ide que se pone
 	 * @throws IllegalArgumentException si el id es nulo o vacio
 	 */
 	public void setId(String id) {
@@ -98,7 +95,7 @@ public abstract class Cargador implements Cloneable {
 
 	/**
 	 * Modifica la potencia de recarga del cargador
-	 * @param potenciaRecarga
+	 * @param potenciaRecarga potencia que tiene el cargador
 	 */
 	public void setPotenciaRecarga(double potenciaRecarga) {
         if (potenciaRecarga < 3.7) {
@@ -122,7 +119,7 @@ public abstract class Cargador implements Cloneable {
 
 	/**
 	 * Modifica la tarifa por KWh de la tarifa
-	 * @param tarifaPorKWh
+	 * @param tarifaPorKWh tarifa impuesta
 	 */
 	public void setTarifaPorKWh(double tarifaPorKWh) {
 		if (tarifaPorKWh <= 0) {

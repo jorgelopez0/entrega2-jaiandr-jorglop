@@ -9,10 +9,9 @@ public class CargadorSemiRapido extends Cargador{
 
 	/**
 	 * Construye un cargador semirapido con corriente alterna y potencia entre 3.7 kw y 22 kw
-	 * @param id
-	 * @param potenciaRecarga
-	 * @param tarifaPorKWh
-	 * @throws si la potencia es mayor a 22 kw
+	 * @param id identificador del cargador semirapido
+	 * @param potenciaRecarga potencia del cargador
+	 * @param tarifaPorKWh tarifa por coste de luz
 	 */
 	public CargadorSemiRapido(String id, double potenciaRecarga, double tarifaPorKWh) {
 		super(id, TipoCorriente.ALTERNA, potenciaRecarga, tarifaPorKWh);

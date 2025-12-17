@@ -15,8 +15,8 @@ public class PlazaSinCargador extends Plaza{
 	
 	/**
 	 * Construye una plaza sin cargador y vacia
-	 * @param id
-	 * @param estado
+	 * @param id identficador de la plaza sin cargador
+	 * @param estado de la plaza
 	 */
 	public PlazaSinCargador(String id, EstadoPlaza estado) {
 		super(id, estado);
@@ -25,9 +25,9 @@ public class PlazaSinCargador extends Plaza{
 	/**
 	 * Construye una plaza sin cargador pero con vehiculo
 	 * El vehiculo debe ser a gasolina no puede ser electrico
-	 * @param id
-	 * @param estado
-	 * @param vehiculo
+	 * @param id identficador de la plaza sin cargador y con vehiculo
+	 * @param estado de la plaza
+	 * @param vehiculo vehiculo aparcado
 	 * @throws IllegalArgumentException si el vehiculo es electrico porque en la plaza no hay cargador
 	 */
 	public PlazaSinCargador(String id, EstadoPlaza estado, Vehiculo vehiculo) {

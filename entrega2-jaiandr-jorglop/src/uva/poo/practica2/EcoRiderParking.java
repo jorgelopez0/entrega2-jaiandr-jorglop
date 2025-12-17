@@ -38,6 +38,7 @@ public class EcoRiderParking implements Cloneable{
 	 * @param plazasSinCargador Numero inicial de plazas en el aparcamiento sin cargador
 	 * @param plazasConCargador  Numero inicial de plazas en el aparcamiento con cargador
 	 * @param fianza Cantidad de dinero que se requiere como fianza por el alquiler
+	 * @param tasaAlquiler tasa que se impone
 	 * @throws IllegalArgumentException si el ID, nombre o direccion son nulos o vacios
 	 * @throws IllegalArgumentException si las coordenadas son nulas
 	 * @throws IllegalArgumentException si el bloque de expansion es negativo

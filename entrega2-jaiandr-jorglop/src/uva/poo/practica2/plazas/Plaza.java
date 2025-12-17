@@ -199,9 +199,6 @@ public abstract class Plaza implements Cloneable{
 		if (this == obj) {
 			return true;
 		}
-		if (!(obj instanceof Plaza)) {
-			return false;
-		}
 		Plaza otra = (Plaza) obj;
 		return Objects.equals(this.id, otra.id);
 	}

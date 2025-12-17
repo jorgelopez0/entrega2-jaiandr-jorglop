@@ -169,15 +169,18 @@ public class GasolineVehicle extends Vehiculo{
 	
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!super.equals(obj)) {
             return false;
         }
         if (getClass() != obj.getClass()) {
             return false;
         }
+        GasolineVehicle otro = (GasolineVehicle) obj;
+
+        if (this.getConsumoMedioLitrosPor100Km() != otro.getConsumoMedioLitrosPor100Km()) {
+            return false;
+        }
+        
         return true;
     }
 	

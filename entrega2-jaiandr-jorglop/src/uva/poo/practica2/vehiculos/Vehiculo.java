@@ -227,6 +227,16 @@ public abstract class Vehiculo implements Cloneable{
 			return false;
 		}
 		Vehiculo otro = (Vehiculo) obj;
+
+        if (this.getKmAutonomia() != otro.getKmAutonomia()) {
+            return false;
+        }
+        if (this.getKmTotales() != otro.getKmTotales()) {
+            return false;
+        }
+        if (this.getKmRecorridos() != otro.getKmRecorridos()) {
+            return false;
+        }
 		return Objects.equals(this.matricula, otro.matricula);
 	}
 

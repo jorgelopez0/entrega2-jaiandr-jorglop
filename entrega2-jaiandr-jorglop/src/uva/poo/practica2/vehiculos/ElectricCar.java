@@ -151,13 +151,15 @@ public class ElectricCar extends ElectricVehicle{
 	 */
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!super.equals(obj)) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        ElectricCar otro = (ElectricCar) obj;
+
+        if (this.getCapacidadBateriaKW() != otro.getCapacidadBateriaKW()) {
+            return false;
+        }
+        if (this.getConsumoMedio100KmKW() != otro.getConsumoMedio100KmKW()) {
             return false;
         }
         return true;

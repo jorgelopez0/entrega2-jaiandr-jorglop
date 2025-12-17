@@ -132,17 +132,20 @@ public class ElectricMoto extends ElectricVehicle{
 	 */
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!super.equals(obj)) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        ElectricMoto otro = (ElectricMoto) obj;
+        
+        if (this.getCapacidadBateriaKW() != otro.getCapacidadBateriaKW()) {
+            return false;
+        }
+        if (this.getConsumoMedio100KmKW() != otro.getConsumoMedio100KmKW()) {
             return false;
         }
         return true;
     }
+	
 	@Override
 	public ElectricMoto clone() {
 	    return (ElectricMoto) super.clone();

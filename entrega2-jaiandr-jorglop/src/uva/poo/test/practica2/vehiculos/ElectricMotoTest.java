@@ -215,4 +215,26 @@ public class ElectricMotoTest {
     }
     
   //-------------------------Tests de equals--------------------------------------
+    @Test
+    public void testEqualsDiferenteCapacidadBateria() {
+        ElectricMoto otraMoto = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                4.0, CONSUMO_VALIDO); 
+        assertFalse(moto.equals(otraMoto));
+    }
+    @Test
+    public void testEqualsDiferenteConsumo() {       
+        ElectricMoto otraMoto = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                CAPACIDAD_VALIDA, 0.5); 
+        assertFalse(moto.equals(otraMoto));
+    }
+    @Test
+    public void testEqualsExactamenteIguales() {
+        ElectricMoto clon = new ElectricMoto(ID_VALIDO, MARCA_VALIDA, MODELO_VALIDO, MATRICULA_VALIDA, 
+                KMTOTALES_VALIDOS, PORCENTAJE_CARGA_VALIDO, 
+                CAPACIDAD_VALIDA, CONSUMO_VALIDO);
+       assertTrue( moto.equals(clon));
+    }
+    
 }

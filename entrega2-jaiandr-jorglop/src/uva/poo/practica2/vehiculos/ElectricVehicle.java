@@ -79,9 +79,6 @@ public abstract class ElectricVehicle extends Vehiculo {
 	
 	@Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!super.equals(obj)) {
             return false;
         }

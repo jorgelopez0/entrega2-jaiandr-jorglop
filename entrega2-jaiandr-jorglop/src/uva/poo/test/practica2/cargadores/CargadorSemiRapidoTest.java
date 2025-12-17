@@ -6,9 +6,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.cargadores.Cargador;
-import uva.poo.practica2.cargadores.CargadorRapido;
 import uva.poo.practica2.cargadores.CargadorSemiRapido;
-import uva.poo.practica2.cargadores.TipoCorriente;
 /**
  * Test de Cargador Semirapido
  * @author jaiandr, jorglop.

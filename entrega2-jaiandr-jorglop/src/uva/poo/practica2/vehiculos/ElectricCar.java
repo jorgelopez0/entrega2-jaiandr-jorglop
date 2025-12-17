@@ -13,11 +13,11 @@ public class ElectricCar extends ElectricVehicle{
 
 	/**
 	 * Construye una coche electrico
-	 * @param id
-	 * @param marca
-	 * @param modelo
-	 * @param matricula
-	 * @param kmTotales
+	 * @param id identificador del vehiculo
+	 * @param marca del vehiculo
+	 * @param modelo del vehiculo 
+	 * @param matricula del vehiculo
+	 * @param kmTotales del vehiculo
 	 * @param porcentajeCargaBateria
 	 * @param capacidadBateriaKW
 	 * @param consumoMedio100KmKW
@@ -36,7 +36,6 @@ public class ElectricCar extends ElectricVehicle{
 		this.capacidadBateriaKW = capacidadBateriaKW; 
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 		this.numeroOcupantes = 0;
-		// Potencia de recarga con corriente continua: 100kwH y alterna: inferior a 9kwH
 		
 		super.setKmAutonomia(calcularAutonomia());
 	}
@@ -84,7 +83,7 @@ public class ElectricCar extends ElectricVehicle{
 	
 	/**
 	 * Devuelve el numero de ocupantes cuando el vehiculo esta alquilado
-	 * @return numero de ocupantes
+	 * @return numero de ocupantes del vehiculo
 	 */
 	public double getNumeroOcupantes() {
 		return numeroOcupantes;

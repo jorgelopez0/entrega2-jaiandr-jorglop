@@ -10,13 +10,13 @@ public abstract class ElectricVehicle extends Vehiculo {
 	private double porcentajeCargaBateria;
 	
 	/**
-	 * Construye un vehiculo electrico ya sea coche o moto
-	 * @param id
-	 * @param marca
-	 * @param modelo
-	 * @param matricula
-	 * @param kmTotales
-	 * @param porcentajeCargaBateria
+	 * Construye un vehiculo electrico ya sea coche o moto le añade al vehiculo base el porcentaje de bateria
+	 * @param id del vehiculo
+	 * @param marca del vehiculo
+	 * @param modelo del vehiculo
+	 * @param matricula del vehiculo
+	 * @param kmTotales del vehiculo
+	 * @param porcentajeCargaBateria del vehiculo
 	 * @throws IllegalArgumentException si la bateria no esta entre 0 y 100
 	 */
 	public ElectricVehicle(String id, String marca, String modelo, String matricula, double kmTotales,
@@ -70,6 +70,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 		}
 		this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
+	
 	/**
 	 * Devuelve una representacion en texto del vehiculo electrico.
 	 * Añade el porcentaje de bateria a la informacion del vehiculo base.
@@ -87,6 +88,7 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public ElectricVehicle clone() {
 	    return (ElectricVehicle) super.clone();
 	}
+	
 	/**
 	 * Compara si este vehiculo electrico es igual a otro objeto.
 	 * Se basa en la igualdad de la clase padre y verifica que ambos objetos

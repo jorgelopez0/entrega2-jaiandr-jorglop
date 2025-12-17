@@ -12,6 +12,18 @@ public class ElectricMoto extends ElectricVehicle{
 	private double consumoMedio100KmKW;
 	private int numeroOcupantes;
 	
+	/**
+	 * @param id del vehiculo
+	 * @param marca del vehiculo
+	 * @param modelo del vehiculo
+	 * @param matricula del vehiculo
+	 * @param kmTotales del vehiculo
+	 * @param porcentajeCargaBateria del vehiculo
+	 * @param capacidadBateriaKW del vehiculo
+	 * @param consumoMedio100KmKW del vehiculo
+	 * @throws IllegalArgumentException La capacidad de la bateria de las motos esta entre 4 y 11 kw
+	 * @throws IllegalArgumentException El consumo medio no puede ser menor o igual a 0
+	 */
 	public ElectricMoto(String id, String marca, String modelo, String matricula, double kmTotales,
 			double porcentajeCargaBateria, double capacidadBateriaKW, double consumoMedio100KmKW) {
 		super(id, marca, modelo, matricula,kmTotales, porcentajeCargaBateria);
@@ -24,7 +36,6 @@ public class ElectricMoto extends ElectricVehicle{
 		this.capacidadBateriaKW = capacidadBateriaKW;
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 		this.numeroOcupantes = 0;
-		// Potencia de recarga de 6,9 kwH con corriente alterna
 		
 		super.setKmAutonomia(calcularAutonomia());
 	}

@@ -19,13 +19,14 @@ public abstract class Vehiculo implements Cloneable{
 	
 	/**
 	 * Construye un vehiculo ya sea de gasolina o electrico
-	 * @param id
-	 * @param marca
-	 * @param modelo
-	 * @param matricula
-	 * @param kmTotales
+	 * @param id del vehiculo
+	 * @param marca del vehiculo
+	 * @param modelo del vehiculo
+	 * @param matricula del vehiculo
+	 * @param kmTotales del vehiculo
 	 * @throws IllegalArgumentException si el id, marca o matricula son nulos o vacios
 	 * @throws IllegalArgumentException si los kilometros totales son menores a 0
+	 * @throws IllegalArgumentException La matricula solo puede tener 4 numeros y 3 letras
 	 */
 	public Vehiculo(String id, String marca, String modelo, String matricula, double kmTotales){
 		if(id == null || marca == null || modelo == null || matricula == null ||
@@ -48,7 +49,10 @@ public abstract class Vehiculo implements Cloneable{
 		this.kmRecorridos = 0;
 	}
 	
-	
+	/**
+	 * calcula la autonomia del vehiculo
+	 * @param kmAutonomia del vehiculo
+	 */
 	protected void setKmAutonomia(double kmAutonomia) {
 		this.kmAutonomia = kmAutonomia;
 	}

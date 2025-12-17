@@ -15,12 +15,12 @@ public class GasolineVehicle extends Vehiculo{
 	private int numeroOcupantes;
 	
 	/**
-	 * Construye un vehiculo de gasolina
-	 * @param id
-	 * @param marca
-	 * @param modelo
-	 * @param matricula
-	 * @param kmTotales
+	 * Construye un vehiculo de gasolina a partir de la clase y vehiculo y añadiendole el consumo medio
+	 * @param id del vehiculo
+	 * @param marca del vehiculo
+	 * @param modelo del vehiculo
+	 * @param matricula del vehiculo
+	 * @param kmTotales del vehiculo
 	 * @param consumoMedioPor100kmLitros
 	 * @throws IllegalArgumentException si el consumo Medio es menor o igual 0
 	 */

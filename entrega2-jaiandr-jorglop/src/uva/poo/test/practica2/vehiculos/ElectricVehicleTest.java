@@ -157,5 +157,28 @@ public class ElectricVehicleTest {
     }
 	
 	//-------------------------Tests de equals--------------------------------------
+	@Test
+	public void testEqualsElectricVehicleMismoObjeto() {
+	    ElectricCar c1 = new ElectricCar("ID1", "Tesla", "M3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+	    ElectricCar c2 = new ElectricCar("ID1", "Tesla", "M3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+	    
+	    assertTrue("Objetos con mismos atributos deben ser iguales", c1.equals(c2));
+	}
+
+	@Test
+	public void testEqualsElectricVehicleDiferenteMatricula() {
+	    ElectricCar c1 = new ElectricCar("ID1", "Tesla", "M3", "1111AAA", 1000.0, 80.0, 50.0, 15.0);
+	    ElectricCar c2 = new ElectricCar("ID1", "Tesla", "M3", "2222BBB", 1000.0, 80.0, 50.0, 15.0);
+	    
+	    assertFalse("Debe ser false si super.equals falla por matrícula", c1.equals(c2));
+	}
+
+	@Test
+	public void testEqualsElectricVehicleDiferenteCapacidad() {
+	    ElectricCar c1 = new ElectricCar("C1", "T", "M", "1234BBB", 1000.0, 80.0, 40.0, 10.0);
+	    ElectricCar c2 = new ElectricCar("C1", "T", "M", "1234BBB", 1000.0, 80.0, 60.0, 15.0);
+	    
+	    assertFalse("Misma autonomía pero distinta capacidad", c1.equals(c2));
+	}
 
 }

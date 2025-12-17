@@ -8,7 +8,7 @@ import uva.poo.practica2.Coordenadas;
 import org.junit.Test;
 
 /**
- * Test unitario de la clase CoordenadasTest.
+ * Test unitario de la clase CoordenadasTest.	
  * @author jaiandr, jorglop.
  */
 public class CoordenadasTest {
@@ -241,7 +241,66 @@ public class CoordenadasTest {
 		}
 		
 		//--------------------Test equals----------------------------------
+		@Test
+	    public void testEqualsValido() {
+	        // Dos objetos distintos en memoria con los mismos valores
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        Coordenadas c2 = new Coordenadas(-4.72, 41.65);
+	        
+	        assertTrue("Deben ser iguales porque tienen los mismos valores", c1.equals(c2));
+	    }
+	    
+	    @Test
+	    public void testEqualsIdentidad() {
+	        // El mismo objeto
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        
+	        assertTrue("Un objeto debe ser igual a si mismo", c1.equals(c1));
+	    }
+	    
+	    @Test
+	    public void testEqualsNulo() {
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        assertFalse("No puede ser igual a null", c1.equals(null));
+	    }
+	    
+	    @Test
+	    public void testEqualsOtraClase() {
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        String noCoordenada = "Soy un String";
+	        
+	        assertFalse("No puede ser igual a un objeto de otra clase", c1.equals(noCoordenada));
+	    }
+	    
+	    @Test
+	    public void testEqualsDiferenteLongitud() {
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        Coordenadas c2 = new Coordenadas(-5.00, 41.65); // Longitud distinta
+	        
+	        assertFalse("Deben ser distintos si la longitud cambia", c1.equals(c2));
+	    }
+	    
+	    @Test
+	    public void testEqualsDiferenteLatitud() {
+	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
+	        Coordenadas c2 = new Coordenadas(-4.72, 42.00); // Latitud distinta
+	        
+	        assertFalse("Deben ser distintos si la latitud cambia", c1.equals(c2));
+	    }
 		
 		//--------------------Test clone----------------------------------
+	    @Test
+	    public void testClone() {
+	        Coordenadas original = new Coordenadas(-4.5, 40.5);
+	        Coordenadas copia = original.clone();
+	        
+	        // 1. Verificamos que no sean el mismo objeto en memoria
+	        assertNotSame("El clon debe ser una nueva instancia", original, copia);
+	        
+	        // 2. Verificamos que tengan los mismos valores (usando equals o getters)
+	        assertEquals("El clon debe ser igual al original", original, copia);
+	        assertEquals(original.getLatitudGD(), copia.getLatitudGD(), ERROR_ADMISIBLE);
+	        assertEquals(original.getLongitudGD(), copia.getLongitudGD(), ERROR_ADMISIBLE);
+	    }
 		
 }

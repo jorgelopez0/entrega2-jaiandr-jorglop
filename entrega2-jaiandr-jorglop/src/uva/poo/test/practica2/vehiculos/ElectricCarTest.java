@@ -6,6 +6,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import uva.poo.practica2.vehiculos.ElectricCar;
+import uva.poo.practica2.vehiculos.ElectricMoto;
 
 public class ElectricCarTest {
 
@@ -97,11 +98,6 @@ public class ElectricCarTest {
     @Test
     public void testConsumoMedio100KmKW() {
     	assertEquals(CONSUMO_VALIDO, coche.getConsumoMedio100KmKW(), 0.001);
-    }
-    
-    @Test 
-    public void testRecarga() {
-    	
     }
     
   //-------------------------Tests de esElectrico--------------------------------------
@@ -224,4 +220,49 @@ public class ElectricCarTest {
     }
     
   //-------------------------Tests de equals--------------------------------------
+    @Test
+    public void testEqualsElectricCarCochesIguales() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+        ElectricCar cocheIgual = new ElectricCar("C2", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+        assertTrue(coche1.equals(cocheIgual));
+
+    }
+    
+    @Test
+    public void testEqualsElectricCarCochesDistintaCapacidad() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+        ElectricCar cocheDistintaCapacidad = new ElectricCar("C3", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 60.0, 15.0);
+        assertFalse(coche1.equals(cocheDistintaCapacidad));
+    }
+    
+    @Test
+    public void testEqualsElectricCarCochesDistintaMatricula() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BCB", 1000.0, 80.0, 60.0, 15.0);
+        ElectricCar cocheDistintaCapacidad = new ElectricCar("C3", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 60.0, 15.0);
+        assertFalse(coche1.equals(cocheDistintaCapacidad));
+    }
+    
+    @Test
+    public void testEqualsElectricCarCochesDistintaCapacidadYConsumo() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 40.0, 10.0);
+        ElectricCar cocheDistintaCapacidad = new ElectricCar("C3", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 60.0, 15.0);
+        assertFalse(coche1.equals(cocheDistintaCapacidad));
+    }
+    
+    @Test
+    public void testEqualsElectricCarCochesDistintaConsumo() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+        ElectricCar cocheDistintoConsumo = new ElectricCar("C4", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 20.0);
+        assertFalse(coche1.equals(cocheDistintoConsumo));
+    }
+    
+    @Test
+    public void testEqualsElectricCarCochesConMoto() {
+        ElectricCar coche1 = new ElectricCar("C1", "Tesla", "Model 3", "1234BBB", 1000.0, 80.0, 50.0, 15.0);
+        ElectricMoto moto = new ElectricMoto("M1", "Yamaha", "Neo", "1234BBB", 1000.0, 80.0, 10.0, 5.0);
+        assertFalse(coche1.equals(moto));
+    }
+    
+    
+    
 }

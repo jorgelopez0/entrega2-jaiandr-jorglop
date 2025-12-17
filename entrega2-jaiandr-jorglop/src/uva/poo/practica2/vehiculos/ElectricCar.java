@@ -80,6 +80,10 @@ public class ElectricCar extends ElectricVehicle{
 		this.consumoMedio100KmKW = consumoMedio100KmKW;
 	}
 	
+	/**
+	 * Devuelve el numero de ocupantes cuando el vehiculo esta alquilado
+	 * @return numero de ocupantes
+	 */
 	public double getNumeroOcupantes() {
 		return numeroOcupantes;
 	}
@@ -156,9 +160,6 @@ public class ElectricCar extends ElectricVehicle{
         }
         ElectricCar otro = (ElectricCar) obj;
 
-        if (this.getCapacidadBateriaKW() != otro.getCapacidadBateriaKW()) {
-            return false;
-        }
         if (this.getConsumoMedio100KmKW() != otro.getConsumoMedio100KmKW()) {
             return false;
         }

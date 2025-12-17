@@ -239,5 +239,29 @@ public class GasolineVehicleTest {
 	    }
 	    
 	  //-------------------------Tests de equals--------------------------------------
+	    
+	    @Test
+	    public void testEqualsGasolineVehicleDiferenteConsumo() {
+	        GasolineVehicle g1 = new GasolineVehicle("G1", "Fiat", "500", "1234AAA", 1000.0, 5.0);
+	        GasolineVehicle g2 = new GasolineVehicle("G1", "Fiat", "500", "1234AAA", 1000.0, 8.0);
+	        
+	        assertFalse(g1.equals(g2));
+	    }
+
+	    @Test
+	    public void testEqualsDiferenteClase() {
+	        GasolineVehicle g1 = new GasolineVehicle("G1", "Fiat", "500", "1234AAA", 1000.0, 5.0);
+	        String noEsUnVehiculo = "Soy un String";
+	        
+	        assertFalse(g1.equals(noEsUnVehiculo));
+	    }
+
+	    @Test
+	    public void testEqualsMismoObjeto() {
+	        GasolineVehicle g1 = new GasolineVehicle("G1", "Fiat", "500", "1234AAA", 1000.0, 5.0);
+	        GasolineVehicle g2 = new GasolineVehicle("G1", "Fiat", "500", "1234AAA", 1000.0, 5.0);
+	        
+	        assertTrue("Objetos idénticos en atributos", g1.equals(g2));
+	    }
 
 }

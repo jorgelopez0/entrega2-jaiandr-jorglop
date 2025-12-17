@@ -136,10 +136,7 @@ public class ElectricMoto extends ElectricVehicle{
             return false;
         }
         ElectricMoto otro = (ElectricMoto) obj;
-        
-        if (this.getCapacidadBateriaKW() != otro.getCapacidadBateriaKW()) {
-            return false;
-        }
+       
         if (this.getConsumoMedio100KmKW() != otro.getConsumoMedio100KmKW()) {
             return false;
         }

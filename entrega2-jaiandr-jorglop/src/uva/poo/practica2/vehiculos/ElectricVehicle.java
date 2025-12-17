@@ -99,9 +99,12 @@ public abstract class ElectricVehicle extends Vehiculo {
         if (!super.equals(obj)) {
             return false;
         }
-        if (getClass() != obj.getClass()) {
+        ElectricVehicle otro = (ElectricVehicle) obj;
+
+        if (this.getCapacidadBateriaKW() != otro.getCapacidadBateriaKW()) {
             return false;
         }
+        
         return true;
     }
 }

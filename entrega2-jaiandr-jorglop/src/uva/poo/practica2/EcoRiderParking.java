@@ -472,7 +472,7 @@ public class EcoRiderParking implements Cloneable{
 	}
 	
 	/**
-     * Devuelve una representación en cadena del objeto EcoRiderParking.
+     * Devuelve una representacion en cadena del objeto EcoRiderParking.
      * @return Una cadena informativa del estado del aparcamiento.
      */
     @Override
@@ -504,10 +504,10 @@ public class EcoRiderParking implements Cloneable{
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        // 3. Conversión de tipo
+        // 3. Conversion de tipo
         EcoRiderParking other = (EcoRiderParking) obj;
         
-        // 4. Comparación por el atributo clave (ID)
+        // 4. Comparacion por el atributo clave (ID)
         return Objects.equals(id, other.id); 
     }
   

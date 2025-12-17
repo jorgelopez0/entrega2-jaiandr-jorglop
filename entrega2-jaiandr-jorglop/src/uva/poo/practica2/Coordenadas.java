@@ -171,7 +171,7 @@ public class Coordenadas {
     }
 
     /**
-     * Devuelve una representación en cadena de la posición GPS en Grados Decimales (GD).
+     * Devuelve una representacion en cadena de la posicion GPS en Grados Decimales (GD).
      * @return Una cadena que muestra la Latitud y Longitud.
      */
     @Override

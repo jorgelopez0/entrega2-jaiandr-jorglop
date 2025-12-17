@@ -76,7 +76,7 @@ public class GasolineVehicle extends Vehiculo{
 
 	
     /**
-     * Establece el número de ocupantes del vehículo.
+     * Establece el numero de ocupantes del vehículo.
      * @param numeroOcupantes Numero de personas (minimo 1)
      * @throws IllegalArgumentException si es menor que 1
      */

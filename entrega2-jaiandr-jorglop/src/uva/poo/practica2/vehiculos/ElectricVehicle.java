@@ -35,8 +35,8 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public abstract double getCapacidadBateriaKW();
 	
 	/**
-     * Implementación única de la recarga para todos los vehículos eléctricos.
-     * Basado en la fórmula: capacidad * (100 - porcentajeActual) / 100.
+     * Implementación unica de la recarga para todos los vehículos electricos.
+     * Basado en la formula: capacidad * (100 - porcentajeActual) / 100.
      * @return la recarga en kw para que la bateria este al maximo
      */
     @Override
@@ -59,24 +59,41 @@ public abstract class ElectricVehicle extends Vehiculo {
 	public double getPorcentajeCargaBateria() {
 		return porcentajeCargaBateria;
 	}
-	
+	/**
+	 * Modifica el porcentaje de carga actual de la bateria.
+	 * @param porcentajeCargaBateria El nuevo porcentaje de carga (entre 0 y 100).
+	 * @throws IllegalArgumentException si el porcentaje es menor que 0 o mayor que 100.
+	 */
 	public void setPorcentajeCargaBateria(double porcentajeCargaBateria) {
 		if(porcentajeCargaBateria < 0 || porcentajeCargaBateria > 100) {
 			throw new IllegalArgumentException("La bateria debe estar entre 0 y 100");
 		}
 		this.porcentajeCargaBateria = porcentajeCargaBateria;
 	}
-	
+	/**
+	 * Devuelve una representacion en texto del vehiculo electrico.
+	 * Añade el porcentaje de bateria a la informacion del vehiculo base.
+	 * @return String con la informacion del vehiculo y su carga actual.
+	 */
 	@Override
 	public String toString() {
 		return super.toString() + " Porcentaje de Bateria actual: " + porcentajeCargaBateria;
 	}
-	
+	/**
+	 * Crea y devuelve una copia exacta de este vehiculo electrico.
+	 * @return Una nueva instancia de ElectricVehicle clonada.
+	 */
 	@Override
 	public ElectricVehicle clone() {
 	    return (ElectricVehicle) super.clone();
 	}
-	
+	/**
+	 * Compara si este vehiculo electrico es igual a otro objeto.
+	 * Se basa en la igualdad de la clase padre y verifica que ambos objetos
+	 * sean exactamente de la misma clase (evita mezclar coches y motos).
+	 * @param obj El objeto con el que comparar.
+	 * @return true si son iguales, false en caso contrario.
+	 */
 	@Override
     public boolean equals(Object obj) {
         if (!super.equals(obj)) {

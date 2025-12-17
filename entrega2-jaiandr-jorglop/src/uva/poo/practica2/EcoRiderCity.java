@@ -19,7 +19,7 @@ public class EcoRiderCity {
 	
 	/**
 	 * Construye una nueva instancia de con una fianza inicial
-	 * Inicializa la lista de aparcamientos como vacía
+	 * Inicializa la lista de aparcamientos como vacia
 	 * @param fianzaInicial La cantidad de fianza que se establecera por defecto
 	 * @throws IllegalArgumentException si la fianza inicial es 0 o menor que 0
 	 */

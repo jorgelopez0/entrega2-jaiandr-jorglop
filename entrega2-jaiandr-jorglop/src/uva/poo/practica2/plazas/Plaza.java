@@ -74,7 +74,7 @@ public abstract class Plaza implements Cloneable{
 	public abstract void setCargador(Cargador cargador);
 	/**
 	 * Calcula el coste total del alquiler de la plaza.
-	 * Incluye la tasa base más los costes adicionales (recarga electrica, penalizaciones, etc.)
+	 * Incluye la tasa base mas los costes adicionales (recarga electrica, penalizaciones, etc.)
 	 * @param tasaAlquiler La tasa base por el uso de la plaza.
 	 * @return El importe total a pagar por el cliente.
 	 */
@@ -155,8 +155,8 @@ public abstract class Plaza implements Cloneable{
 	}
 	
 	/**
-	 * Devuelve el vehiculo que está aparcado en la plaza.
-	 * @return El objeto Vehiculo, o null si la plaza está vacia.
+	 * Devuelve el vehiculo que esta aparcado en la plaza.
+	 * @return El objeto Vehiculo, o null si la plaza esta vacia.
 	 */
 	public Vehiculo getVehiculoAparcado() {
 	    return vehiculoAparcado;

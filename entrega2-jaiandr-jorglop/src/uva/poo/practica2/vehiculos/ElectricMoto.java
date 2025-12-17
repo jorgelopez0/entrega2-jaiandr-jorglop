@@ -125,7 +125,24 @@ public class ElectricMoto extends ElectricVehicle{
 		return super.toString() + " Capacidad de la bateria: " + capacidadBateriaKW + " kw" + " Consumo medio cada 100 km: " 
 				+ consumoMedio100KmKW + " kw";
 	}
-	
+	/**
+	 * Verifica si otro objeto es igual a este
+	 * @param obj Un objeto cualquiera
+	 * @return true si el objeto es el mismo
+	 */
+	@Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!super.equals(obj)) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        return true;
+    }
 	@Override
 	public ElectricMoto clone() {
 	    return (ElectricMoto) super.clone();

@@ -245,4 +245,57 @@ public class VehiculoTest {
 	    
 	}
 	//------------------------------Test equals-----------------------------------------------
+	@Test
+	public void testEqualsCompleto() {
+	    // V1 y V2: Misma matrícula pero distintos kilómetros
+	    Vehiculo v1 = new GasolineVehicle("ID1", "Marca", "Modelo", "1234ABC", 1000.0, 7.0);
+	    Vehiculo v2 = new GasolineVehicle("ID1", "Marca", "Modelo", "1234ABC", 2000.0, 7.0);
+	    
+	    // V3: Misma matrícula y mismos kilómetros que V1
+	    Vehiculo v3 = new GasolineVehicle("ID1", "Marca", "Modelo", "1234ABC", 1000.0, 7.0);
+	    assertTrue(v1.equals(v1));
+
+	    assertFalse(v1.equals(null));
+
+	    assertFalse(v1.equals("1234ABC"));
+
+	    assertFalse(v1.equals(v2));
+
+	    assertTrue(v1.equals(v3));
+	}
+
+	@Test
+	public void testEqualsDiferenteMatricula() {
+	    Vehiculo v1 = new GasolineVehicle("ID1", "Marca", "Modelo", "1234ABC", 1000.0, 7.0);
+	    Vehiculo v2 = new GasolineVehicle("ID2", "Marca", "Modelo", "9999XYZ", 1000.0, 7.0);
+	    
+	    assertFalse(v1.equals(v2));
+	}
+	
+	@Test
+	public void testEqualsDiferenteAutonomia() {
+	    Vehiculo v1 = new GasolineVehicle("ID1", "Marca", "Modelo", "9999XYZ", 1000.0, 6.0);
+	    Vehiculo v2 = new GasolineVehicle("ID2", "Marca", "Modelo", "9999XYZ", 1000.0, 7.0);
+	    
+	    assertFalse(v1.equals(v2));
+	}
+	
+	@Test
+	public void testEqualsDiferenteKmTotales() {
+	    Vehiculo v1 = new GasolineVehicle("ID1", "Marca", "Modelo", "9999XYZ", 1010.0, 7.0);
+	    Vehiculo v2 = new GasolineVehicle("ID2", "Marca", "Modelo", "9999XYZ", 1000.0, 7.0);
+	    
+	    assertFalse(v1.equals(v2));
+	}
+	
+	@Test
+	public void testEqualsDiferenteKmRecorridos() {
+	    Vehiculo v1 = new GasolineVehicle("ID1", "Marca", "Modelo", "9999XYZ", 1000.0, 7.0);
+	    Vehiculo v2 = new GasolineVehicle("ID2", "Marca", "Modelo", "9999XYZ", 1000.0, 7.0);
+	    v2.setKmRecorridos(1000.0);
+	    
+	    assertFalse(v1.equals(v2));
+	}
+	
+	
 }

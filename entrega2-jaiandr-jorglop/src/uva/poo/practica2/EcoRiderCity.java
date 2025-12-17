@@ -6,7 +6,7 @@ package uva.poo.practica2;
  **/
 
 import java.util.ArrayList;
-
+import java.util.Objects;
 
 /**
  * Representa una ciudad con aparcamientos EcoRiderSharing.
@@ -180,7 +180,52 @@ public class EcoRiderCity {
 		
 		return cercanos;
 	}
+	/**
+	 * Devuelve una representacion en texto de la ciudad.
+	 * Incluye el valor de la fianza actual y el numero total de aparcamientos registrados.
+	 * @return String con el formato EcoRiderCity{fianza=X, numAparcamientos=Y}.
+	 */
+	@Override
+	public String toString() {
+	    return "EcoRiderCity{fianza=" + fianza + 
+	           ", numAparcamientos=" + aparcamientos.size() + "}";
+	}
+	/**
+	 * Crea y devuelve una copia de esta ciudad.
+	 * Genera una nueva instancia con la misma fianza y clona individualmente 
+	 * cada aparcamiento de la lista para asegurar la independencia de la copia.
+	 * @return Una nueva instancia de EcoRiderCity con los mismos datos.
+	 */
+	@Override
+	public EcoRiderCity clone() {
+	    EcoRiderCity copia = new EcoRiderCity(this.fianza);
+	    for(EcoRiderParking p : this.aparcamientos) {
+	        copia.agregarAparcamiento(p.clone());
+	    }
+	    return copia;
+	}
 
-	//TODO: toString, equals, clone
-
+	/**
+     * Compara si esta ciudad es igual a otro objeto.
+     * Se considera igualdad si tienen la misma fianza y la misma lista de aparcamientos
+     * (con los mismos parkings en el mismo orden).
+     * @param obj El objeto a comparar.
+     * @return true si son iguales, false en caso contrario.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }        
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        
+        EcoRiderCity otra = (EcoRiderCity) obj;
+        
+        if (this.fianza != otra.fianza) {
+			return false;
+		}
+        return Objects.equals(this.aparcamientos, otra.aparcamientos);    
+    }
 }

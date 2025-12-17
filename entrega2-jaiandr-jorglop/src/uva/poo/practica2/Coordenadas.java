@@ -1,5 +1,7 @@
 package uva.poo.practica2;
 
+import java.util.Objects;
+
 /**
  * Representa las coordenadas GPS de un punto especifico, como un aparcamiento.
  * Almacena la posicion en Grados Decimales (GD) e implementa metodos para
@@ -176,15 +178,24 @@ public class Coordenadas {
     public String toString() {
         return "Long: " + this.longitud + " GD, Lat: " + this.latitud + " GD";
     }
+    /**
+	 * Crea y devuelve una nueva instancia de Coordenadas con los mismos valores.
+	 * Genera una copia exacta de la longitud y la latitud sin compartir referencia.
+	 * @return Una nueva instancia de Coordenadas clonada.
+	 */
     @Override
     public Coordenadas clone(){
     	return new Coordenadas(this.longitud, this.latitud);
     }
+    /**
+	 * Compara si estas coordenadas son iguales a otro objeto.
+	 * Se considera igualdad si el objeto es de la misma clase y 
+	 * contiene exactamente los mismos valores de longitud y latitud.
+	 * @param obj El objeto con el que se va a comparar.
+	 * @return true si los valores coinciden, false en caso contrario.
+	 */
     @Override
     public boolean equals(Object obj) {
-    	if(this == null) {
-    		return false;
-    	}
     	if(this == obj) {
     		return true;
     	}
@@ -192,7 +203,6 @@ public class Coordenadas {
             return false;
         }
     	Coordenadas other = (Coordenadas) obj;
-    	return Double.compare(other.longitud, longitud) == 0 &&
-                Double.compare(other.latitud, latitud) == 0;
+    	return Objects.equals(other.longitud, longitud) && Objects.equals(other.latitud, latitud);
     }
 }

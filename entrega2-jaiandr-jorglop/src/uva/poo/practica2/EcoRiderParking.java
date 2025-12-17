@@ -58,7 +58,12 @@ public class EcoRiderParking implements Cloneable{
 	    if (plazasSinCargador < 0 | plazasConCargador < 0) {
 	        throw new IllegalArgumentException("Las plazas iniciales no pueden ser negativas.");
 	    }
-	    
+	    if(fianza <= 0) {
+	        throw new IllegalArgumentException("La fianza debe ser mayor que 0");
+	    }
+	    if(tasaAlquiler <= 0) {
+	        throw new IllegalArgumentException("La tasa de alquiler debe ser mayor que 0");
+	    }
 		this.id = id;
 		this.nombre = nombre;
 		this.direccion = direccion;
@@ -379,10 +384,17 @@ public class EcoRiderParking implements Cloneable{
 		if(estado != EstadoPlaza.DISPONIBLE) {
 			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
 		}
-		if((vehiculo.esCocheElectrico()||vehiculo.esMotoElectrica())&&!plaza.tieneCargador()) {
-			throw new IllegalArgumentException("La plaza no cumple las condiciones para efectuar la devolucion");
+		if(vehiculo.esCocheElectrico() && plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
+		    if(plaza.getCargador().getPotenciaRecarga() >= 9) {
+		        throw new IllegalArgumentException("El cargador alterna debe tener menos de 9 kWh para coches");
+		    }
 		}
-		if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
+		if(vehiculo.esCocheElectrico() && plaza.getCargador().getCorriente() == TipoCorriente.CONTINUA) {
+		    if(plaza.getCargador().getPotenciaRecarga() < 100) {
+		        throw new IllegalArgumentException("El cargador continua debe tener al menos 100 kWh para coches");
+		    }
+		}
+		if(vehiculo.esMotoElectrica()&&plaza.getCargador().getCorriente() == TipoCorriente.ALTERNA) {
 			throw new IllegalArgumentException("El cargador de la plaza no cumple las condiciones para efectuar la devolucion de la moto");
 		}
 		String credencialdeDescarga = "6Z1y00Nm31aA-571";
@@ -509,8 +521,9 @@ public class EcoRiderParking implements Cloneable{
     }
   
     /**
-     * clone
-     */
+	 * Crea y devuelve una copia superficial de este aparcamiento.
+	 * @return Una nueva instancia de EcoRiderParking clonada.
+	 */
     @Override
     public EcoRiderParking clone() {
     	EcoRiderParking copia = null;

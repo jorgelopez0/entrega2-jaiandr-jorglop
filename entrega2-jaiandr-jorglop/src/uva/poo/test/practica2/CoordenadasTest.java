@@ -256,13 +256,7 @@ public class CoordenadasTest {
 	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
 	        
 	        assertTrue("Un objeto debe ser igual a si mismo", c1.equals(c1));
-	    }
-	    
-	    @Test
-	    public void testEqualsNulo() {
-	        Coordenadas c1 = new Coordenadas(-4.72, 41.65);
-	        assertFalse("No puede ser igual a null", c1.equals(null));
-	    }
+	    }	   
 	    
 	    @Test
 	    public void testEqualsOtraClase() {

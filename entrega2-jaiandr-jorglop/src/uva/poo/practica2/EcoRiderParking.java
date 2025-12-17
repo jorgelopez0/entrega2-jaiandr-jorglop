@@ -173,8 +173,9 @@ public class EcoRiderParking implements Cloneable{
 	}
 	
 	/**
-	 * Modifica la fianza del aparcamiento
-	 * @param fianza
+	 * Modifica la fianza establecida para el aparcamiento.
+	 * @param fianza La nueva cantidad a establecer como fianza.
+	 * @throws IllegalArgumentException si la fianza es menor o igual a 0.
 	 */
 	public void setFianzaAparcamiento(double fianza) {
 		if(fianza <= 0) {
@@ -302,7 +303,7 @@ public class EcoRiderParking implements Cloneable{
 
 	/**
 	 * Modifica la tasa de alquiler relacionada al parking
-	 * @param tasaAlquiler
+	 * @param tasaAlquiler El nuevo valor de la tasa de alquiler a establecer.
 	 * @throws IllegalArgumentException si la tasa es 0 o menor que 0
 	 */
 	public void setTasaAlquiler(double tasaAlquiler) {
@@ -318,8 +319,6 @@ public class EcoRiderParking implements Cloneable{
 	 * @param idPlaza El identificador de la plaza donde se intenta alquilar
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
 	 * @param ocupantes numero de personas que alquilan el vehiculo
-	 * @return true si el alquiler fue exitoso (la plaza estaba OCUPADA o RESERVADA y el saldo es suficiente),
-	 * false en caso contrario (saldo insuficiente, plaza ocupada/inoperativa, o ID no encontrado)
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 * @throws IllegalArgumentException si el estado de la plaza no es OCUPADA o RESERVADA
@@ -359,7 +358,6 @@ public class EcoRiderParking implements Cloneable{
 	 * @param idPlaza El identificador de la plaza donde se intenta devolver
 	 * @param tarjetaCliente La tarjeta monedero del cliente para gestionar la fianza
 	 * @param vehiculo El vehiculo que se devuelve
-	 * @return true si la devolucion fue exitosa, false en caso contrario.
 	 * @throws IllegalArgumentException si el ID de la plaza o la tarjeta cliente son nulos o vacios
 	 * @throws IllegalArgumentException si la tarjetaCliente es nula
 	 * @throws IllegalArgumentException si el vehiculo es nulo
